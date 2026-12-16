@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F7F2EA">
+<title>Trastienda · Estética Avanzada Aysa</title>
+<link rel="icon" href="media/logo-aysa.png">
+<style>@font-face { font-family: 'Allura'; font-style: normal; font-weight: 400; font-display: swap; src: url(../media/fuentes/allura-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; font-display: swap; src: url(../media/fuentes/montserrat-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 500; font-display: swap; src: url(../media/fuentes/montserrat-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600; font-display: swap; src: url(../media/fuentes/montserrat-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: swap; src: url(../media/fuentes/playfair-display-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 500; font-display: swap; src: url(../media/fuentes/playfair-display-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600; font-display: swap; src: url(../media/fuentes/playfair-display-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Paleta Aysa: marfil cálido, salvia (sus botones), espresso y champán */
+:root{
+  --fondo:#F7F2EA;--panel:#EFE7DA;--tarjeta:#FFFCF7;--tarjeta-2:#F4EDE2;--linea:#E6DBCB;--linea-2:#D4C5AF;
+  --salvia:#8E9A7E;--salvia-btn:#6E7A5E;--salvia-osc:#55613F;--salvia-suave:rgba(142,154,126,.17);
+  --champan:#C9A97A;--champan-osc:#8A6A3C;--champan-suave:rgba(201,169,122,.2);
+  --champan-metal:linear-gradient(135deg,#B8935C 0%,#DCC39A 42%,#F2E6CF 52%,#CDB07F 70%,#A9844F 100%);
+  --texto:#3B2F2A;--texto-2:#6B5C52;--texto-3:#968779;
+  --bien:#557A45;--aviso:#9A6516;--alerta:#A8414B;--wa:#25D366;
+  --serif:"Playfair Display",Georgia,serif;--sans:Montserrat,"Segoe UI",system-ui,sans-serif;--firma:Allura,"Segoe Script",cursive;
+  --ease:cubic-bezier(.22,1,.36,1);--r:18px;--lado:16px;
+  /* Alto de la barra común «Presentación | Web | Trastienda» que se añadirá encima.
+     Cuando exista, poner aquí su alto (p. ej. 44px) y todo lo fijo se recoloca solo. */
+  --pest:38px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 15px/1.5 var(--sans);min-height:100vh;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--salvia-osc)}
+:focus-visible{outline:2px solid var(--salvia-btn);outline-offset:2px;border-radius:8px}
+.oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.2;color:var(--texto)}
+.versal{font:600 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--champan-osc)}
+.firma{font-family:var(--firma);font-weight:400;line-height:1}
+.champan{color:var(--champan-osc)}
+.suave{color:var(--texto-2)}
+.mini{font-size:12px;color:var(--texto-3)}
+
+/* ---------- estructura ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+.app>div{min-width:0}
+.lateral{display:none}
+.cabeza{position:sticky;top:var(--pest);z-index:30;display:flex;align-items:center;gap:10px;padding:10px var(--lado);background:rgba(247,242,234,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+.cabeza .logo{height:40px;width:auto}
+.cabeza .marca{font:500 15px/1.15 var(--serif)}
+.cabeza .marca small{display:block;font:600 9.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--texto-3)}
+.cabeza .yo{margin-left:auto}
+.yo{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:italic 500 14px var(--serif);color:var(--champan-osc);background:var(--tarjeta);border:1.5px solid var(--champan);letter-spacing:.02em}
+main{padding:18px var(--lado) 110px;max-width:1180px;width:100%;margin:0 auto}
+.demo-aviso{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--texto-2);border:1px dashed var(--linea-2);border-radius:12px;padding:8px 12px;margin-bottom:16px;background:rgba(255,252,247,.6)}
+.demo-aviso b{color:var(--champan-osc);font-weight:600;letter-spacing:.04em}
+
+/* barra inferior (móvil) */
+.abajo{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,252,247,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--linea-2);border-radius:22px;padding:6px;box-shadow:0 14px 40px rgba(59,47,42,.16)}
+.abajo button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:16px;font-size:10.5px;font-weight:600;color:var(--texto-3);position:relative}
+.abajo button svg{width:22px;height:22px}
+.abajo button.on{color:var(--salvia-osc);background:var(--salvia-suave)}
+.punto{position:absolute;top:3px;right:calc(50% - 20px);min-width:17px;height:17px;border-radius:9px;background:var(--alerta);color:#fff;font-size:10px;line-height:17px;text-align:center;padding:0 4px}
+
+@media(min-width:1024px){
+  :root{--lado:34px}
+  .app{grid-template-columns:268px minmax(0,1fr);background:linear-gradient(90deg,var(--panel) 267px,var(--linea) 267px,var(--linea) 268px,transparent 268px)}
+  .lateral{display:flex;flex-direction:column;position:sticky;top:var(--pest);height:calc(100vh - var(--pest));padding:22px 18px;border-right:1px solid var(--linea);background:var(--panel);overflow:auto}
+  .lateral .logo{width:132px;margin:0 auto 2px}
+  .lateral .quien{display:flex;align-items:center;gap:12px;margin:14px 6px 16px;padding:12px;border-radius:16px;background:var(--tarjeta);border:1px solid var(--linea)}
+  .lateral .quien .yo{width:44px;height:44px;font-size:16px}
+  .lateral nav{display:flex;flex-direction:column;gap:3px}
+  .lateral nav button{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--texto-2);font-weight:500;text-align:left;position:relative}
+  .lateral nav button svg{width:20px;height:20px;flex:none}
+  .lateral nav button:hover{background:var(--tarjeta);color:var(--texto)}
+  .lateral nav button.on{background:var(--salvia-suave);color:var(--salvia-osc);font-weight:600}
+  .lateral nav button.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--salvia)}
+  .lateral nav .cuenta{margin-left:auto;background:var(--alerta);color:#fff;font-size:11px;font-weight:600;border-radius:9px;padding:1px 7px}
+  .lateral .pie-lat{margin-top:auto;padding:14px 8px 0;font-size:11.5px;color:var(--texto-3)}
+  .cabeza{display:none}
+  .abajo{display:none}
+  main{padding:26px var(--lado) 60px}
+}
+
+/* ---------- piezas comunes ---------- */
+.seccion{display:none;animation:entra .45s var(--ease)}
+.seccion.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.titulo{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:4px 0 18px}
+.titulo h1{font-size:28px}
+.titulo p{margin:4px 0 0;color:var(--texto-2);font-size:14px;max-width:62ch}
+.titulo .acciones{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+@media(min-width:1024px){.titulo h1{font-size:34px}}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--r);padding:18px;box-shadow:0 1px 2px rgba(59,47,42,.04)}
+.tarjeta h2{font-size:19px;margin-bottom:4px}
+.tarjeta h3{font-size:16px}
+.tarjeta .cab-t{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tarjeta .cab-t .der{margin-left:auto}
+.rejilla{display:grid;gap:14px}
+@media(min-width:700px){.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:repeat(3,1fr)}.r4{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:699px){.r4{grid-template-columns:1fr 1fr}}
+.r-21{display:grid;gap:14px}
+@media(min-width:1024px){.r-21{grid-template-columns:1.6fr 1fr}}
+.mt{margin-top:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:13.5px;border:1px solid var(--linea-2);background:var(--tarjeta);color:var(--texto);transition:transform .2s var(--ease),background .2s;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--tarjeta-2)}
+.btn:active{transform:scale(.97)}
+.btn.prin{background:var(--salvia-btn);color:#fff;border-color:transparent}
+.btn.prin:hover{background:var(--salvia-osc)}
+.btn.wa{background:var(--wa);color:#08361a;border-color:transparent}
+.btn.peq{padding:7px 12px;font-size:12.5px}
+.btn svg{width:16px;height:16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--tarjeta-2);color:var(--texto-2);border:1px solid var(--linea);white-space:nowrap}
+.chip.acento{color:var(--salvia-osc);border-color:rgba(110,122,94,.4);background:var(--salvia-suave)}
+.chip.champ{color:var(--champan-osc);border-color:rgba(201,169,122,.55);background:var(--champan-suave)}
+.chip.bien{color:var(--bien);border-color:rgba(85,122,69,.4);background:rgba(85,122,69,.07)}
+.chip.aviso{color:var(--aviso);border-color:rgba(154,101,22,.4);background:rgba(154,101,22,.07)}
+.chip.alerta{color:var(--alerta);border-color:rgba(168,65,75,.4);background:rgba(168,65,75,.07)}
+.chip svg{width:13px;height:13px}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-bottom:14px}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{padding:8px 14px;border-radius:999px;border:1px solid var(--linea);background:var(--tarjeta);font-size:13px;font-weight:500;color:var(--texto-2);white-space:nowrap}
+.filtros button.on{background:var(--salvia-suave);border-color:rgba(110,122,94,.5);color:var(--salvia-osc);font-weight:600}
+.filtros button .n{opacity:.7;margin-left:4px}
+
+/* pestañas internas */
+.pestanas{display:flex;gap:4px;background:var(--tarjeta-2);border:1px solid var(--linea);border-radius:14px;padding:4px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.pestanas::-webkit-scrollbar{display:none}
+.pestanas button{flex:1;padding:9px 12px;border-radius:10px;font-weight:600;font-size:13px;color:var(--texto-2);white-space:nowrap}
+.pestanas button.on{background:var(--tarjeta);color:var(--salvia-osc);box-shadow:0 1px 3px rgba(59,47,42,.08),inset 0 0 0 1px var(--linea)}
+.panel-p{display:none}.panel-p.on{display:block;animation:entra .35s var(--ease)}
+
+/* ---------- HOY ---------- */
+.saludo{position:relative;overflow:hidden;border-radius:24px;padding:22px;background:radial-gradient(120% 140% at 100% 0%,rgba(201,169,122,.3),transparent 55%),linear-gradient(160deg,#FFFCF7,#F0E7D9);border:1px solid var(--linea-2);display:flex;gap:16px;align-items:center}
+.saludo .yo{width:64px;height:64px;border-width:2px;font-size:22px}
+.saludo h1{font-size:26px}
+.saludo p{margin:4px 0 0;color:var(--texto-2);font-size:14px}
+.saludo .sello{position:absolute;right:-30px;top:-30px;width:190px;opacity:.09;pointer-events:none}
+@media(min-width:1024px){.saludo h1{font-size:32px}.saludo{padding:28px}}
+.kpi{padding:16px;border-radius:18px;background:var(--tarjeta);border:1px solid var(--linea);text-align:left;width:100%;transition:transform .25s var(--ease),border-color .25s}
+.kpi:hover{transform:translateY(-2px);border-color:var(--linea-2)}
+.kpi .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--salvia-suave);color:var(--salvia-osc);margin-bottom:10px}
+.kpi .ic svg{width:18px;height:18px}
+.kpi .num{font:500 30px/1 var(--serif);color:var(--texto)}
+.kpi .que{font-size:12.5px;color:var(--texto-2);margin-top:4px}
+.kpi .var{font-size:11.5px;margin-top:6px;color:var(--bien)}
+.tareas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tareas li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--tarjeta-2);border:1px solid var(--linea)}
+.tareas li .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--champan-suave);color:var(--champan-osc)}
+.tareas li .ic svg{width:18px;height:18px}
+.tareas li .tx{flex:1;min-width:0}
+.tareas li .tx b{display:block;font-size:14px;font-weight:600}
+.tareas li .tx span{font-size:12.5px;color:var(--texto-2)}
+.tareas li.hecha{opacity:.45}
+.tareas li.hecha b{text-decoration:line-through}
+.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linea)}
+.agenda li:last-child{border:0}
+.agenda .h{font:500 17px/1 var(--serif);color:var(--champan-osc)}
+.agenda .q b{display:block;font-weight:600;font-size:14px}
+.agenda .q span{font-size:12.5px;color:var(--texto-2)}
+.agenda li.libre .q b{color:var(--texto-3);font-weight:500}
+.agenda li.ahora{background:linear-gradient(90deg,var(--salvia-suave),transparent);border-radius:10px;padding-left:8px;margin-left:-8px}
+
+/* web en vivo */
+.web-vivo{display:grid;gap:16px;align-items:center}
+@media(min-width:700px){.web-vivo{grid-template-columns:auto 1fr}}
+.movil{width:200px;height:400px;border-radius:30px;padding:8px;background:#2B2420;border:1px solid #1d1815;box-shadow:0 20px 50px rgba(59,47,42,.25);margin:0 auto;position:relative;overflow:hidden}
+.movil .pant{width:100%;height:100%;border-radius:23px;overflow:hidden;background:var(--fondo);position:relative}
+.movil .pant img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.32);transform-origin:50% 64%}
+.movil .pant .sobre{position:absolute;inset:auto 0 0 0;padding:30px 12px 16px;background:linear-gradient(rgba(247,242,234,0),rgba(247,242,234,.97) 40%);text-align:center}
+.movil .pant .sobre .firma{font-size:28px;color:var(--champan-osc)}
+.movil .pant .sobre small{display:block;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-2);margin-bottom:4px}
+.movil .pant .sobre .pill{display:inline-block;margin-top:8px;font-size:9px;white-space:nowrap;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--salvia-btn);color:#fff}
+.movil iframe{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border:0;border-radius:23px;background:var(--fondo)}
+.estado-web{display:flex;flex-direction:column;gap:10px}
+.estado-web .fila{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--tarjeta-2);border:1px solid var(--linea)}
+.estado-web .fila .ic{font-size:20px;width:30px;text-align:center}
+.estado-web .fila b{display:block;font-size:14px}
+.estado-web .fila span{font-size:12.5px;color:var(--texto-2)}
+.estado-web .fila .der{margin-left:auto}
+
+/* barras (una sola serie) */
+.barras{display:flex;flex-direction:column;gap:9px}
+.barra-f{display:grid;grid-template-columns:minmax(110px,38%) 1fr 44px;gap:10px;align-items:center;font-size:13px;position:relative}
+.barra-f .et{color:var(--texto-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barra-f .pista{height:10px;border-radius:0 4px 4px 0;background:transparent;position:relative}
+.barra-f .relleno{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--salvia);width:0;transition:width 1s var(--ease)}
+.barra-f.yo-b .relleno{background:var(--champan)}
+.barra-f.yo-b .et{color:var(--texto);font-weight:600}
+.barra-f:hover .relleno{background:var(--salvia-btn)}
+.barra-f .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.barra-f:hover .et{color:var(--texto)}
+.base-eje{border-left:1px solid var(--linea-2)}
+/* columnas por día */
+.cols{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:18px;border-bottom:1px solid var(--linea-2);position:relative}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.cols .c i{display:block;width:100%;max-width:26px;border-radius:4px 4px 0 0;background:var(--salvia);transition:height 1s var(--ease);height:0}
+.cols .c:hover i,.cols .c.hoy i{background:var(--champan)}
+.cols .c .tip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--texto);color:var(--fondo);border-radius:8px;padding:4px 8px;font-size:11.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
+.cols .c:hover .tip{opacity:1}
+.cols-et{display:flex;gap:6px;margin-top:6px}
+.cols-et span{flex:1;text-align:center;font-size:11px;color:var(--texto-3)}
+.tooltip-b{position:absolute;right:0;top:-24px;background:var(--texto);color:var(--fondo);border-radius:8px;padding:3px 8px;font-size:11.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.barra-f:hover .tooltip-b{opacity:1}
+
+/* ---------- MENSAJES ---------- */
+.chat-app{display:grid;gap:14px}
+@media(min-width:1024px){.chat-app{grid-template-columns:330px minmax(0,1fr);height:calc(100vh - 210px - var(--pest));min-height:560px}}
+.bandeja{display:flex;flex-direction:column;gap:6px;overflow:auto;min-width:0}
+.bandeja>*{flex:none}
+.chat{min-width:0}
+.conv{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--tarjeta);border:1px solid var(--linea);text-align:left;width:100%}
+.conv.on{border-color:var(--salvia);background:#F5F6F0}
+.ini{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 14px var(--sans);color:#3B2F2A;background:var(--champan-metal)}
+.ini.b{background:linear-gradient(135deg,#B9C2AC,#8E9A7E);color:#2a3121}
+.ini.c{background:linear-gradient(135deg,#E9CFC4,#C99E8E);color:#3d261e}
+.ini.d{background:linear-gradient(135deg,#DCD3C6,#B3A491);color:#2f261f}
+.conv .tx{flex:1;min-width:0}
+.conv .tx b{display:flex;gap:6px;align-items:center;font-size:14px}
+.conv .tx b .hora{margin-left:auto;font-weight:400;font-size:11px;color:var(--texto-3)}
+.conv .tx .ult{display:block;font-size:12.5px;color:var(--texto-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv .estado{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.chat{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;min-height:520px}
+.chat .cab-chat{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--linea);background:var(--tarjeta)}
+.chat .cab-chat b{display:block}
+.chat .cab-chat span{font-size:12px;color:var(--texto-2)}
+.chat .cab-chat .volver{display:none}
+.hilo{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 20% 10%,rgba(201,169,122,.1),transparent 40%)}
+.burbuja{max-width:82%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.45;position:relative;white-space:pre-line}
+.burbuja small{display:block;font-size:10.5px;opacity:.6;margin-top:3px;text-align:right}
+.burbuja.ella{align-self:flex-start;background:var(--tarjeta);border:1px solid var(--linea);border-bottom-left-radius:4px}
+.burbuja.mia{align-self:flex-end;background:#E4E9DB;border:1px solid rgba(110,122,94,.28);border-bottom-right-radius:4px}
+.burbuja.auto{align-self:flex-end;background:#FBF6EE;border:1px dashed var(--linea-2);border-bottom-right-radius:4px;color:var(--texto-2)}
+.dia-sep{align-self:center;font-size:11px;color:var(--texto-3);padding:3px 10px;border-radius:999px;background:var(--tarjeta);border:1px solid var(--linea)}
+.propuesta{margin:0 12px 12px;border-radius:16px;border:1px solid rgba(110,122,94,.45);background:linear-gradient(160deg,#F2F4EC,#FFFCF7);padding:12px}
+.propuesta .cab-p{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--salvia-osc);margin-bottom:8px}
+.propuesta textarea{width:100%;min-height:124px;resize:vertical;background:#fff;border:1px solid var(--linea-2);border-radius:12px;padding:10px;font-size:14px;line-height:1.45}
+.propuesta .bots{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.propuesta .ojo{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--aviso);background:rgba(154,101,22,.07);border:1px solid rgba(154,101,22,.3);border-radius:10px;padding:7px 10px;margin-bottom:8px}
+.propuesta.bloqueo{border-color:rgba(168,65,75,.45);background:linear-gradient(160deg,#F8ECEB,#FFFCF7)}
+.propuesta.bloqueo .cab-p{color:var(--alerta)}
+.escritura{display:inline-flex;gap:4px;padding:12px 14px}
+.escritura i{width:7px;height:7px;border-radius:50%;background:var(--salvia);opacity:.4;animation:pp 1s infinite}
+.escritura i:nth-child(2){animation-delay:.15s}.escritura i:nth-child(3){animation-delay:.3s}
+@keyframes pp{50%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:1023px){
+  .chat-app.abierto .bandeja{display:none}
+  .chat-app:not(.abierto) .chat{display:none}
+  .chat .cab-chat .volver{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tarjeta-2)}
+  .chat{min-height:calc(100vh - 190px - var(--pest))}
+}
+.reglas{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.reglas li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:10px 12px;border-radius:12px;background:var(--tarjeta-2)}
+.reglas li .ic{flex:none;font-size:16px;line-height:1.3}
+.interruptor{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--tarjeta-2);border:1px solid var(--linea)}
+.interruptor .tx{flex:1}
+.interruptor .tx b{display:block;font-size:14px}
+.interruptor .tx span{font-size:12.5px;color:var(--texto-2)}
+.sw{position:relative;width:46px;height:26px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#D9CDBB;transition:background .25s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:transform .25s var(--ease)}
+.sw input:checked+i{background:var(--salvia-btn)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:2px solid var(--salvia-btn);outline-offset:2px}
+
+/* ---------- CLIENTES ---------- */
+.buscador{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;background:var(--tarjeta);border:1px solid var(--linea);margin-bottom:12px}
+.buscador svg{width:18px;height:18px;color:var(--texto-3);flex:none}
+.buscador input{flex:1;border:0;background:none;padding:13px 0;outline:none;font-size:15px}
+.lista-c{display:grid;gap:8px}
+@media(min-width:1024px){.lista-c{grid-template-columns:1fr 1fr}}
+.cli{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--tarjeta);border:1px solid var(--linea);text-align:left;width:100%;transition:border-color .2s,transform .2s var(--ease)}
+.cli:hover{border-color:var(--linea-2);transform:translateY(-1px)}
+.cli .tx{flex:1;min-width:0}
+.cli .tx b{display:block;font-size:14.5px}
+.cli .tx span{display:block;font-size:12.5px;color:var(--texto-2)}
+.cli .lado{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.hoja{position:fixed;inset:0;z-index:60;display:none}
+.hoja.on{display:block}
+.hoja .velo{position:absolute;inset:0;background:rgba(59,47,42,.35);backdrop-filter:blur(3px);animation:fundido .3s}
+.hoja .caja{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--fondo);border-left:1px solid var(--linea-2);overflow:auto;animation:desliza .45s var(--ease);padding:0 0 40px}
+@keyframes desliza{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fundido{from{opacity:0}}
+.hoja .cab-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(247,242,234,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.hoja .cab-h .cerrar{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--tarjeta-2);display:grid;place-items:center;font-size:18px}
+.hoja .cuerpo-h{padding:18px;display:flex;flex-direction:column;gap:14px}
+.ficha-top{display:flex;gap:14px;align-items:center}
+.ficha-top .ini{width:62px;height:62px;font-size:20px}
+.ficha-top h2{font-size:24px}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.datos div{padding:10px 12px;border-radius:12px;background:var(--tarjeta);border:1px solid var(--linea)}
+.datos small{display:block;font-size:11px;color:var(--texto-3);text-transform:uppercase;letter-spacing:.08em}
+.datos b{font-size:14px;font-weight:600}
+.bono-barra{display:flex;gap:5px;margin:10px 0 6px}
+.bono-barra i{flex:1;height:10px;border-radius:5px;background:var(--linea)}
+.bono-barra i.u{background:var(--salvia)}
+.linea-t{list-style:none;margin:0;padding:0 0 0 16px;border-left:1px solid var(--linea-2)}
+.linea-t li{position:relative;padding:0 0 14px 10px;font-size:13.5px}
+.linea-t li::before{content:"";position:absolute;left:-21px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--champan);box-shadow:0 0 0 3px var(--tarjeta)}
+.linea-t li span{display:block;font-size:12px;color:var(--texto-3)}
+.protegido{border:1px solid rgba(201,169,122,.55);border-radius:16px;padding:14px;background:repeating-linear-gradient(135deg,rgba(201,169,122,.07) 0 10px,transparent 10px 20px)}
+.protegido .cab-t{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--champan-osc);font-size:13px;margin-bottom:8px}
+.siluetas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.siluetas figure{margin:0;border-radius:12px;background:var(--tarjeta-2);aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--linea)}
+.siluetas figure svg{width:58%;opacity:.45;color:var(--texto-3)}
+.siluetas figcaption{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:var(--texto-2)}
+.permisos{display:flex;flex-wrap:wrap;gap:6px}
+.medidas{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.medidas th,.medidas td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--linea)}
+.medidas th:first-child,.medidas td:first-child{text-align:left;color:var(--texto-2)}
+.medidas th{font-weight:600;font-size:11.5px;color:var(--texto-3);text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- CAPTACIÓN ---------- */
+.embudo{display:flex;flex-direction:column;gap:12px}
+.paso-e{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px}
+.paso-e .t{font-size:13.5px;font-weight:600}
+.paso-e .t small{display:block;margin:2px 0 0;font-weight:400;color:var(--texto-3)}
+.paso-e .pista-e{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;border-left:1px solid var(--linea-2)}
+.paso-e .pista-e i{display:block;height:100%;width:0;border-radius:0 4px 4px 0;background:var(--salvia);transition:width 1.1s var(--ease)}
+.paso-e:hover .pista-e i{background:var(--salvia-btn)}
+.paso-e .n{font:500 20px/1 var(--serif);min-width:56px;text-align:right;color:var(--champan-osc)}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.kanban .col{background:var(--tarjeta-2);border:1px solid var(--linea);border-radius:16px;padding:10px;scroll-snap-align:start;min-height:200px;transition:background .2s}
+.kanban .col.sobre{background:#EEF1E8;border-color:var(--salvia)}
+.kanban .col h3{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--texto-2);display:flex;gap:8px;align-items:center;padding:4px 4px 10px}
+.kanban .col h3 .n{margin-left:auto;color:var(--champan-osc)}
+.lead{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:grab;user-select:none}
+.lead:active{cursor:grabbing}
+.lead.arrastra{opacity:.4}
+.lead b{display:block;font-size:13.5px}
+.lead .meta{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.lead .sig{font-size:12px;color:var(--texto-2);display:flex;gap:6px;align-items:center}
+.lead .mover{display:flex;gap:6px;margin-top:8px}
+.palabras{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:700px){.palabras{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.palabra{padding:14px;border-radius:14px;background:var(--tarjeta-2);border:1px solid var(--linea);text-align:center}
+.palabra code{display:inline-block;font:700 15px var(--sans);letter-spacing:.12em;color:var(--salvia-osc);padding:4px 10px;border-radius:8px;background:var(--salvia-suave)}
+.palabra .de{font-size:12px;color:var(--texto-2);margin:6px 0}
+.palabra .n{font:500 24px/1 var(--serif)}
+.palabra .n small{font:400 11px var(--sans);color:var(--texto-3);display:block;margin-top:4px}
+.qr{width:120px;height:120px;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--linea);flex:none}
+
+/* ---------- REDES ---------- */
+.semana{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px}
+.dia{background:var(--tarjeta-2);border:1px solid var(--linea);border-radius:14px;padding:8px;min-height:170px}
+.dia.hoy{border-color:var(--salvia);background:#F2F4EC}
+.dia h4{margin:0 0 8px;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--texto-2)}
+.dia h4 span{display:block;font:500 18px var(--serif);letter-spacing:0;text-transform:none;color:var(--texto)}
+.post{border-radius:10px;overflow:hidden;background:var(--tarjeta);border:1px solid var(--linea);margin-bottom:6px;font-size:11.5px;cursor:pointer;transition:transform .2s var(--ease)}
+.post:hover{transform:translateY(-2px)}
+.post img{aspect-ratio:9/12;object-fit:cover;width:100%}
+.post .p-tx{padding:6px 7px}
+.post .p-tx b{display:block;font-size:11.5px;line-height:1.3}
+.post .red{font-size:10px;color:var(--champan-osc);font-weight:600}
+.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:1024px){.videos{grid-template-columns:repeat(4,1fr)}}
+.video{border-radius:16px;overflow:hidden;background:var(--tarjeta);border:1px solid var(--linea);cursor:pointer;text-align:left;width:100%;transition:transform .25s var(--ease),border-color .25s}
+.video:hover{transform:translateY(-3px);border-color:var(--linea-2)}
+.video .cover{position:relative;aspect-ratio:9/13;overflow:hidden;background:var(--tarjeta-2)}
+.video .cover img{width:100%;height:100%;object-fit:cover}
+.video .nota{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--serif);background:rgba(255,252,247,.92);border:2px solid var(--salvia);color:var(--salvia-osc)}
+.video .nota.media{border-color:var(--champan);color:var(--champan-osc)}
+.video .play{position:absolute;inset:0;display:grid;place-items:center}
+.video .play i{width:44px;height:44px;border-radius:50%;background:rgba(59,47,42,.45);display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.video .v-tx{padding:10px 12px}
+.video .v-tx b{display:block;font-size:13.5px}
+.video .v-tx span{font-size:12px;color:var(--texto-2)}
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.check li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:9px 11px;border-radius:11px;background:var(--tarjeta-2)}
+.check li .m{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.check li.si .m{background:rgba(85,122,69,.15);color:var(--bien)}
+.check li.no .m{background:rgba(168,65,75,.13);color:var(--alerta)}
+.check li.mas .m{background:rgba(201,169,122,.25);color:var(--champan-osc)}
+.campo{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.campo label{font-size:12px;font-weight:600;color:var(--texto-2);letter-spacing:.04em}
+.campo input,.campo select,.campo textarea{background:#fff;border:1px solid var(--linea-2);border-radius:12px;padding:11px 12px;font-size:14px;outline:none;width:100%}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--salvia-btn)}
+.campo textarea{min-height:110px;resize:vertical;line-height:1.45}
+.resultado-ia{white-space:pre-line;font-size:14px;line-height:1.55;padding:14px;border-radius:14px;background:#fff;border:1px solid rgba(110,122,94,.4);min-height:120px}
+.ideas{display:grid;gap:10px}
+@media(min-width:700px){.ideas{grid-template-columns:repeat(3,1fr)}}
+.idea{padding:14px;border-radius:14px;background:var(--tarjeta);border:1px solid var(--linea)}
+.idea .tipo{font-size:11px;font-weight:600;color:var(--champan-osc);letter-spacing:.1em;text-transform:uppercase}
+.idea b{display:block;margin:6px 0 4px;font-family:var(--serif);font-weight:500;font-size:16px}
+.idea p{margin:0;font-size:13px;color:var(--texto-2)}
+.idea .de-donde{display:block;margin-top:8px;font-size:11.5px;color:var(--salvia-osc);font-weight:600}
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:8px}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:13.5px;padding:10px 12px;border-radius:12px;background:var(--tarjeta-2)}
+.pasos li::before{content:counter(p);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--serif);background:var(--champan-suave);color:var(--champan-osc)}
+.pasos li b{display:block}
+.cifra{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:12px;background:var(--tarjeta-2);border:1px solid var(--linea)}
+.cifra b{font:500 24px/1.1 var(--serif)}
+.cifra small{font-size:11.5px;color:var(--texto-3)}
+.cifra.mal b{color:var(--alerta)}
+.bio{white-space:pre-line;font-size:13.5px;line-height:1.5;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--linea)}
+
+/* ---------- CAMPAÑAS ---------- */
+.anio{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.anio{grid-template-columns:repeat(4,1fr)}}
+.temp{position:relative;padding:14px;border-radius:16px;background:var(--tarjeta);border:1px solid var(--linea);text-align:left;width:100%;overflow:hidden;transition:transform .25s var(--ease),border-color .25s}
+.temp:hover{transform:translateY(-2px);border-color:var(--linea-2)}
+.temp.activa{border-color:var(--salvia);background:linear-gradient(160deg,rgba(142,154,126,.18),var(--tarjeta) 60%)}
+.temp.sel{box-shadow:0 0 0 2px var(--champan)}
+.temp .em{font-size:24px}
+.temp b{display:block;font-family:var(--serif);font-weight:500;font-size:16px;margin:6px 0 2px;padding-right:4px}
+.temp span{font-size:12px;color:var(--texto-2)}
+.temp .chip{position:absolute;top:12px;right:12px}
+.promo-prev{border-radius:20px;padding:20px;background:var(--tarjeta);border:1px solid rgba(201,169,122,.6);position:relative;overflow:hidden;text-align:center}
+.promo-prev::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 0%,rgba(201,169,122,.22),transparent 70%);pointer-events:none}
+.promo-prev .versal{display:block;margin-bottom:6px}
+.promo-prev h3{font-size:24px;margin-bottom:6px}
+.promo-prev .precio{font:500 44px/1 var(--serif);margin:8px 0;color:var(--champan-osc)}
+.promo-prev .antes{font-size:13px;color:var(--texto-3);text-decoration:line-through}
+.promo-prev .hasta{font-size:12.5px;color:var(--texto-2)}
+.promo-prev .pill{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:999px;background:var(--salvia-btn);color:#fff;font-weight:600;font-size:13px}
+.slider-f{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.slider-f label{font-size:13px;color:var(--texto-2)}
+.slider-f output{font:500 18px var(--serif);color:var(--champan-osc)}
+.slider-f input{grid-column:1/-1;width:100%;accent-color:var(--salvia-btn)}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.calc{grid-template-columns:repeat(4,1fr)}}
+.calc div{padding:12px;border-radius:12px;background:var(--tarjeta-2);border:1px solid var(--linea)}
+.calc small{display:block;font-size:11.5px;color:var(--texto-3)}
+.calc b{font:500 22px var(--serif)}
+.piezas{display:grid;gap:10px}
+@media(min-width:700px){.piezas{grid-template-columns:repeat(2,1fr)}}
+.pieza{padding:14px;border-radius:14px;background:var(--tarjeta-2);border:1px solid var(--linea)}
+.pieza .cab-t{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600;font-size:13.5px}
+.pieza p{margin:0;font-size:13.5px;color:var(--texto-2);white-space:pre-line}
+
+/* ---------- RESEÑAS ---------- */
+.nota-g{display:flex;align-items:center;gap:16px}
+.nota-g .grande{font:500 54px/1 var(--serif)}
+.estrellas{color:#C9962E;letter-spacing:2px;font-size:15px}
+.resena{padding:14px;border-radius:16px;background:var(--tarjeta);border:1px solid var(--linea);margin-bottom:10px}
+.resena .cab-r{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.resena .cab-r b{font-size:14px}
+.resena .cab-r .der{margin-left:auto}
+.resena p{margin:0 0 10px;font-size:14px;color:var(--texto)}
+.resena .resp{border-left:2px solid var(--salvia);padding:8px 12px;border-radius:0 12px 12px 0;background:var(--tarjeta-2);font-size:13.5px;color:var(--texto-2);white-space:pre-line}
+.resena .resp textarea{width:100%;min-height:90px;background:transparent;border:0;outline:none;color:var(--texto);font-size:13.5px;line-height:1.5;resize:vertical}
+.resena .ojo{font-size:12.5px;color:var(--aviso);margin:0 0 8px}
+.revision{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.objetivo{height:12px;border-radius:6px;background:var(--linea);overflow:hidden;margin:10px 0 6px}
+.objetivo i{display:block;height:100%;width:0;background:var(--champan-metal);border-radius:6px;transition:width 1.2s var(--ease)}
+.ficha-g{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ficha-g li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:13.5px;padding:10px 12px;border-radius:12px;background:var(--tarjeta-2)}
+.ficha-g li .est{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ficha-g li .est.mal{background:rgba(168,65,75,.1);color:var(--alerta)}
+.ficha-g li .est.mej{background:rgba(154,101,22,.1);color:var(--aviso)}
+.ficha-g li .est.bien{background:rgba(85,122,69,.1);color:var(--bien)}
+.ficha-g li b{display:block}
+.ficha-g li span.s{color:var(--texto-2);font-size:12.5px}
+
+/* ---------- avisos y menú de marketing ---------- */
+#aviso{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);z-index:80;background:var(--texto);color:var(--fondo);padding:12px 18px;border-radius:999px;font-size:13.5px;font-weight:500;opacity:0;pointer-events:none;transition:all .35s var(--ease);max-width:calc(100% - 30px);text-align:center;box-shadow:0 10px 30px rgba(59,47,42,.3)}
+#aviso.on{opacity:1;transform:translateX(-50%)}
+@media(min-width:1024px){#aviso{bottom:30px}}
+.menu-mk{position:fixed;inset:0;z-index:55;display:none}
+.menu-mk.on{display:block}
+.menu-mk .velo{position:absolute;inset:0;background:rgba(59,47,42,.3)}
+.menu-mk .caja{position:absolute;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));background:var(--tarjeta);border:1px solid var(--linea-2);border-radius:20px;padding:10px;display:grid;gap:6px;animation:sube .35s var(--ease);box-shadow:0 14px 40px rgba(59,47,42,.2)}
+@keyframes sube{from{transform:translateY(16px);opacity:0}}
+.menu-mk .caja button{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--tarjeta-2);font-weight:600;text-align:left}
+.menu-mk .caja button svg{width:22px;height:22px;color:var(--salvia-osc)}
+.menu-mk .caja button span{display:block;font-weight:400;font-size:12px;color:var(--texto-2)}
+.nota-real{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--texto-2);padding:10px 12px;border-radius:12px;background:rgba(201,169,122,.12);border:1px solid rgba(201,169,122,.4);margin-top:12px}
+.nota-real b{color:var(--champan-osc)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:699px){
+  .semana{grid-template-columns:1fr;overflow:visible}
+  .dia{min-height:0;display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:start}
+  .dia h4{margin:0}
+  .post{display:grid;grid-template-columns:64px 1fr;align-items:center}
+  .post img{aspect-ratio:1;height:64px}
+  .post .p-tx b{font-size:13px}
+  .saludo{padding:18px;gap:12px}
+  .saludo .yo{width:52px;height:52px;font-size:18px}
+  .saludo h1{font-size:23px}
+}
+.hilo{min-height:0}#zonaProp,.chat .cab-chat{flex:none}
+
+.pestanas{position:fixed;top:0;left:0;right:0;height:var(--pest);z-index:120;display:flex;align-items:center;justify-content:center;gap:4px;background:#2A221E;font:600 12px/1 "Montserrat",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pestanas a{color:#CDBFAF;text-decoration:none;padding:8px 14px;border-radius:99px}
+.pestanas a[aria-current]{background:#C9A97A;color:#2A221E}
+.pestanas .demo{position:absolute;right:14px;color:#8F8175;font-weight:500;text-transform:none;letter-spacing:0}
+@media(max-width:640px){.pestanas .demo{display:none}.pestanas a{padding:8px 10px}}
+body{padding-top:var(--pest)}
+</style>
+</head>
+<body>
+<nav class="pestanas" aria-label="Partes de la propuesta"><a href="../">Presentación</a><a href="../web/">Web</a><a href="./" aria-current="page">Trastienda</a><span class="demo">Demo · datos de ejemplo</span></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-hoy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 11h7M8.5 14h4"/></symbol>
+    <symbol id="i-cli" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.4.1 4.3 1.6 5 4.3"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-redes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-camp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-ia" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5zM18.5 14c.3 2 1.3 3 3.3 3.3-2 .3-3 1.3-3.3 3.3-.3-2-1.3-3-3.3-3.3 2-.3 3-1.3 3.3-3.3z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 0 0 6.7 6.7L16 13.9l4 1.6V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-atras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10 4 6.5 4.5 7.5 7c.5 1.2 2.6 1.5 4.5 1.5zM12 8.5c2-4.5 5.5-4 4.5-1.5-.5 1.2-2.6 1.5-4.5 1.5z"/></symbol>
+    <symbol id="i-ceja" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 34c18-14 50-20 92-6" stroke-width="7"/><path d="M20 56c14-10 30-14 40-14s26 4 40 14"/><path d="M20 56c14 8 30 11 40 11s26-3 40-11"/><circle cx="60" cy="55" r="9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-laser" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="16" width="34" height="18" rx="6"/><path d="M52 25h20M72 25l26 26M84 51h28M98 51v18"/><path d="M28 34v30M42 34v30" stroke-dasharray="3 6"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="lateral" aria-label="Menú">
+    <img class="logo" src="media/logo-aysa.png" alt="Ángela Estévez · Estética Avanzada Aysa" width="500" height="500">
+    <div class="quien">
+      <span class="yo" aria-hidden="true">AE</span>
+      <div><b style="font-family:var(--serif);font-weight:500;font-size:16px">Ángela</b><div class="mini">Tu trastienda</div></div>
+    </div>
+    <nav id="navLat"></nav>
+    <div class="pie-lat">Solo la ves tú. Tus clientas ven <a href="../web/index.html">tu web</a>.<br><span style="display:inline-block;margin-top:6px" class="chip champ">Demo · datos de ejemplo</span></div>
+  </aside>
+
+  <div>
+    <header class="cabeza">
+      <img class="logo" src="media/logo-aysa.png" alt="Ángela Estévez · Estética Avanzada Aysa" width="500" height="500">
+      <span class="marca">Trastienda<small>Estética Avanzada Aysa</small></span>
+      <span class="yo" aria-hidden="true">AE</span>
+    </header>
+
+    <main id="main">
+      <div class="demo-aviso"><b>Demo · datos de ejemplo</b><span>Clientes, mensajes, citas y reseñas de esta demo son inventados. Las cifras de tu Google y tu Instagram son reales (16-12-2026).</span></div>
+
+      <!-- ================= HOY ================= -->
+      <section class="seccion" id="s-hoy" aria-labelledby="t-hoy">
+        <div class="saludo">
+          <img class="sello" src="media/logo-aysa.png" alt="" width="500" height="500">
+          <span class="yo" aria-hidden="true">AE</span>
+          <div>
+            <div class="versal" id="fechaHoy"></div>
+            <h1 id="t-hoy"><span id="saludoTx">Buenos días</span>, <span class="firma champan" style="font-size:1.4em">Ángela</span></h1>
+            <p id="resumenHoy"></p>
+          </div>
+        </div>
+
+        <div class="rejilla r4 mt" id="kpis"></div>
+
+        <div class="r-21 mt">
+          <div class="tarjeta">
+            <div class="cab-t"><span style="color:var(--champan-osc)"><svg width="20" height="20"><use href="#i-ia"/></svg></span><div><h2>Tu asistente te ha preparado</h2><div class="mini">Tú decides: nada sale sin que lo copies y lo envíes tú.</div></div></div>
+            <ul class="tareas" id="tareas"></ul>
+          </div>
+          <div class="tarjeta">
+            <div class="cab-t"><div><h2>Tu agenda de hoy</h2><div class="mini" id="horarioHoy"></div></div><span class="der chip" id="huecos"></span></div>
+            <ul class="agenda" id="agenda"></ul>
+            <div class="mini" style="margin-top:8px">Las citas se siguen dando en tu agenda de reservas de siempre.</div>
+          </div>
+        </div>
+
+        <div class="tarjeta mt">
+          <div class="cab-t"><div><div class="versal">Tu web, ahora mismo</div><h2>Lo que ven tus clientas</h2></div></div>
+          <div class="web-vivo">
+            <div class="movil" id="movilWeb">
+              <div class="pant">
+                <img src="media/microblading-phibrows.jpg" alt="" width="512" height="640">
+                <div class="sobre"><small id="movilVersal">Felices fiestas · Aysa</small><div class="firma">Ángela Estévez</div><span class="pill" id="movilPill">Vales regalo · 50 · 70 · 95 €</span></div>
+              </div>
+            </div>
+            <div class="estado-web">
+              <div class="fila"><span class="ic" id="ewEm">🎄</span><div><b id="ewTemp">Temporada: Navidad</b><span id="ewTempSub"></span></div></div>
+              <div class="fila"><span class="ic">🎁</span><div><b id="ewOfe">Destacado: vales regalo de 50, 70 y 95 €</b><span id="ewOfeSub">Con pago online. Se quita solo el 7 de enero.</span></div><button class="btn peq der" data-ir="campanas">Cambiar</button></div>
+              <div class="fila"><span class="ic">🏖️</span><div><b>Vacaciones del 10 al 24 de enero</b><span>Una franja pequeña arriba («Vuelvo el 25»), sin ventanas que tapen la web.</span></div></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn prin" id="verWeb"><svg><use href="#i-web"/></svg>Ver tu web aquí</button><a class="btn" href="../web/index.html">Ir a tu web</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rejilla r2 mt">
+          <div class="tarjeta">
+            <div class="cab-t"><div><div class="versal">Últimos 7 días</div><h2>Visitas a tu web</h2></div><span class="der chip bien" id="visitasTotal"></span></div>
+            <div class="cols" id="colsVisitas"></div>
+            <div class="cols-et" id="colsEt"></div>
+            <table class="oculto" id="tablaVisitas"></table>
+          </div>
+          <div class="tarjeta">
+            <div class="cab-t"><div><div class="versal">Lo que más miran</div><h2>Tratamientos más vistos</h2></div></div>
+            <div class="barras" id="barTrat"></div>
+          </div>
+          <div class="tarjeta">
+            <div class="cab-t"><div><div class="versal">Lo que hacen</div><h2>De la visita al WhatsApp</h2></div></div>
+            <div class="barras" id="barAcc"></div>
+            <div class="mini" style="margin-top:10px">Se cuenta sin cookies y sin saber quién es cada persona: solo números.</div>
+          </div>
+          <div class="tarjeta">
+            <div class="cab-t"><div><div class="versal">De dónde llegan</div><h2>Por dónde te encuentran</h2></div></div>
+            <div class="barras" id="barOrigen"></div>
+            <div class="mini" style="margin-top:10px">TikTok sale a cero porque la cuenta aún no existe (tu web ya la enlaza).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MENSAJES ================= -->
+      <section class="seccion" id="s-mensajes" aria-labelledby="t-men">
+        <div class="titulo"><div><h1 id="t-men">Mensajes</h1><p>Tu asistente te deja escrita la respuesta a cada WhatsApp, con tu forma de hablar. Tú la revisas, la copias y la envías a mano: nunca sale nada solo.</p></div></div>
+        <div class="pestanas" role="tablist">
+          <button class="on" data-pp="m-bandeja">Bandeja</button>
+          <button data-pp="m-auto">Recordatorios y seguimiento</button>
+          <button data-pp="m-asis">Cómo contesta</button>
+        </div>
+        <div class="panel-p on" id="m-bandeja">
+          <div class="chat-app" id="chatApp">
+            <div class="bandeja">
+              <div class="filtros" id="filtrosMsg" style="margin-bottom:4px"></div>
+              <div id="listaConv" style="display:flex;flex-direction:column;gap:6px"></div>
+            </div>
+            <div class="chat" id="chat"></div>
+          </div>
+        </div>
+        <div class="panel-p" id="m-auto">
+          <div class="rejilla r2" id="autos"></div>
+          <div class="nota-real"><span>ℹ️</span><div><b>Cómo se envían.</b> Cada día te dejo preparados los mensajes que tocan y los mandas tú, uno a uno, desde tu WhatsApp Business: copiar y enviar a mano. Las promociones solo se preparan para quien dio permiso.</div></div>
+        </div>
+        <div class="panel-p" id="m-asis">
+          <div class="rejilla r2">
+            <div class="tarjeta">
+              <h2>Tu forma de hablar</h2>
+              <p class="suave" style="font-size:13.5px;margin:4px 0 14px">Escribe como tú: de tú, en primera persona y con cariño. Elige cuánto.</p>
+              <div class="slider-f"><label for="tono">Más profesional ⟷ Muy cercana</label><output id="tonoOut">Cercana</output><input type="range" id="tono" min="0" max="2" value="2"></div>
+              <div class="mini" style="margin-bottom:8px">Así contestaría a Inma, que pregunta por el microblading:</div>
+              <div class="burbuja mia" id="tonoEj" style="max-width:100%"></div>
+              <div class="interruptor mt"><div class="tx"><b>Respuestas rápidas</b><span>Horario, dónde está la cabina (dentro de Salón Aysa) y precios de tu carta, listos para copiar.</span></div><label class="sw"><input type="checkbox" id="swSola" checked aria-label="Respuestas rápidas"><i></i></label></div>
+              <div class="interruptor mt"><div class="tx"><b>Mensaje de ausencia</b><span>El de WhatsApp Business, fuera de tu horario: «Te contesto el lunes y miércoles de 10 a 18, martes de 10 a 13 y jueves de 9:30 a 13:30 y de 16 a 20».</span></div><label class="sw"><input type="checkbox" checked aria-label="Mensaje de ausencia"><i></i></label></div>
+              <div class="interruptor mt"><div class="tx"><b>Vacaciones · 10 al 24 de enero</b><span>Un texto fijo que apruebas tú antes: «¡Hola! ❤️ Estoy de vacaciones hasta el 24 de enero. El lunes 25 vuelvo a la cabina y te contesto en cuanto llegue. ¡Un besito! 😘 Ángela»</span></div><label class="sw"><input type="checkbox" id="swVac" checked aria-label="Mensaje de vacaciones"><i></i></label></div>
+            </div>
+            <div class="tarjeta">
+              <h2>Lo que nunca te propone</h2>
+              <p class="suave" style="font-size:13.5px;margin:4px 0 14px">En estas conversaciones no escribe la respuesta: te avisa con «Responde tú».</p>
+              <ul class="reglas">
+                <li><span class="ic">🩺</span><div><b>Salud</b>: embarazo, lactancia, medicación, alergias, piel con heridas, herpes o lesiones. No redacta nada: te propone «te llamo», y lo que te cuente va a su ficha, no al chat.</div></li>
+                <li><span class="ic">📏</span><div><b>Promesas de resultados</b>: nunca centímetros, kilos, «para siempre» ni «en X sesiones».</div></li>
+                <li><span class="ic">🏷️</span><div><b>«Medicina estética» o «clínica»</b>: eres un centro de estética, y así lo dice siempre.</div></li>
+                <li><span class="ic">💶</span><div><b>Precios fuera de tu carta</b>, descuentos o cambios: te avisa antes (como la limpieza a 55 € en Instagram y 70 € en la web).</div></li>
+                <li><span class="ic">📣</span><div><b>Promociones</b> solo a quien dio permiso. A quien no, solo sus recordatorios de cita.</div></li>
+                <li><span class="ic">😟</span><div><b>Quejas</b> o alguien molesto: te avisa enseguida.</div></li>
+                <li><span class="ic">🔒</span><div><b>Datos de otras clientas</b>: jamás.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CLIENTES ================= -->
+      <section class="seccion" id="s-clientes" aria-labelledby="t-cli">
+        <div class="titulo"><div><h1 id="t-cli">Tus clientas</h1><p>Todas y todos en un sitio: qué se han hecho, su bono de láser, cuándo les toca el repaso y de dónde vinieron.</p></div>
+          <div class="acciones"><button class="btn" data-aviso="Para empezar, se importa tu lista de clientas desde un Excel o desde tu agenda de reservas.">Importar tu lista</button><button class="btn prin" data-aviso="Demo: aquí se abre el formulario de nueva clienta.">+ Nueva clienta</button></div></div>
+        <div class="buscador"><svg><use href="#i-bus"/></svg><input id="busca" type="search" placeholder="Buscar por nombre, pueblo o tratamiento" autocomplete="off" aria-label="Buscar clientas"></div>
+        <div class="filtros" id="filtrosCli"></div>
+        <div class="lista-c" id="listaCli"></div>
+      </section>
+
+      <!-- ================= CAPTACIÓN ================= -->
+      <section class="seccion" id="s-captacion" aria-labelledby="t-cap">
+        <div class="titulo"><div><h1 id="t-cap">Clientas nuevas</h1><p>De dónde llegan, en qué paso se quedan y a quién hay que escribir hoy.</p></div></div>
+        <div class="r-21">
+          <div class="tarjeta">
+            <div class="cab-t"><div><div class="versal">Este mes</div><h2>El camino de una clienta nueva</h2></div></div>
+            <div class="embudo" id="embudo"></div>
+            <div class="nota-real"><span>💡</span><div><b>Dónde se pierden:</b> <span id="pierden"></span></div></div>
+          </div>
+          <div class="tarjeta">
+            <div class="cab-t"><div><div class="versal">Cuánto cuesta</div><h2>Una clienta nueva</h2></div></div>
+            <div class="calc" style="grid-template-columns:1fr 1fr">
+              <div><small>Gastado en anuncios</small><b>150 €</b></div>
+              <div><small>Clientas nuevas por anuncios</small><b>6</b></div>
+              <div><small>Te cuesta cada una</small><b>25 €</b></div>
+              <div><small>Te dejan de media</small><b>118 €</b></div>
+            </div>
+            <p class="mini" style="margin-top:10px">El dato que importa no es cuántos «me gusta», sino cuánto te cuesta cada clienta que viene y cuánto te deja.</p>
+          </div>
+        </div>
+
+        <div class="tarjeta mt">
+          <div class="cab-t"><div><div class="versal">Para saber de dónde viene cada una</div><h2>Palabras clave por canal</h2></div></div>
+          <p class="suave" style="font-size:13.5px;margin:0 0 12px">Cada sitio lleva su palabra. Cuando alguien te escribe «LASER», sabes que viene del anuncio de depilación, sin herramientas caras.</p>
+          <div class="palabras" id="palabras"></div>
+        </div>
+
+        <div class="tarjeta mt">
+          <div class="cab-t"><div><div class="versal">Arrastra cada tarjeta</div><h2>Interesadas, paso a paso</h2></div><span class="der mini">En el móvil, usa las flechas</span></div>
+          <div class="kanban" id="kanban"></div>
+        </div>
+
+        <div class="rejilla r2 mt">
+          <div class="tarjeta">
+            <div class="cab-t"><span style="color:var(--champan-osc)"><svg width="22" height="22"><use href="#i-gift"/></svg></span><div><h2>Trae a una amiga</h2><div class="mini">Palabra AMIGA. Lo que se le da a cada una lo decides tú.</div></div></div>
+            <div class="barras" id="barAmigas"></div>
+            <button class="btn mt" data-aviso="Demo: se prepara la tarjetita para la cabina y el mensaje de WhatsApp.">Preparar tarjetas y mensaje</button>
+          </div>
+          <div class="tarjeta">
+            <div class="cab-t"><div><div class="versal">De qué pueblo vienen</div><h2>Tu zona <span class="mini" style="font-family:var(--sans)">· clientas por pueblo</span></h2></div></div>
+            <div class="barras" id="barPueblos"></div>
+            <p class="mini" style="margin-top:10px">Salobreña y Almuñécar ya suman bastantes: un anuncio de láser a 15 km de la cabina las cubre.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= REDES ================= -->
+      <section class="seccion" id="s-redes" aria-labelledby="t-red">
+        <div class="titulo"><div><h1 id="t-red">Redes y vídeos</h1><p>Qué publicar cada día a partir de lo que ya haces bien (cejas, pestañas, PhiBrows), cómo mejorar tus vídeos y textos listos para copiar.</p></div></div>
+        <div class="pestanas">
+          <button class="on" data-pp="r-semana">Tu semana</button>
+          <button data-pp="r-cuentas">Instagram y TikTok</button>
+          <button data-pp="r-videos">Tus publicaciones</button>
+          <button data-pp="r-mejora">Mejorar un texto</button>
+          <button data-pp="r-ideas">Ideas</button>
+        </div>
+        <div class="panel-p on" id="r-semana">
+          <div class="semana" id="semana"></div>
+          <div class="nota-real"><span>📲</span><div><b>Publicar:</b> abres la publicación, copias el texto y lo programas en Meta Business Suite (Instagram y Facebook a la vez). El mismo vídeo vale para TikTok, desde su app.</div></div>
+        </div>
+        <div class="panel-p" id="r-cuentas">
+          <div class="rejilla r2">
+            <div class="tarjeta">
+              <div class="cab-t"><span style="color:var(--champan-osc)"><svg width="22" height="22"><use href="#i-redes"/></svg></span><div><div class="versal">Dato real · 16-12-2026</div><h2>Tu Instagram, hoy</h2></div></div>
+              <div class="rejilla r2" style="gap:8px">
+                <div class="cifra"><b>3.980</b><small>seguidores en @esteticaaysa</small></div>
+                <div class="cifra mal"><b>≈10</b><small>«me gusta» de media en las últimas 12 (≈0,25 %)</small></div>
+                <div class="cifra mal"><b id="semSinPub">8</b><small>semanas sin publicar (última, el 20-10)</small></div>
+                <div class="cifra"><b>735</b><small>publicaciones: material de sobra</small></div>
+              </div>
+              <ul class="check" style="margin-top:14px">
+                <li class="si"><span class="m">✓</span>Tus antes y después de cejas son reales y se ven muy bien: es lo que más convence.</li>
+                <li class="no"><span class="m">!</span>Ocho semanas calladas justo en Navidad, cuando más se regalan vales.</li>
+                <li class="no"><span class="m">!</span>Muchos seguidores y poca conversación: falta que hables tú a cámara y una llamada clara («Escríbeme CEJAS»).</li>
+                <li class="mas"><span class="m">+</span>Corregir la destacada «Microblanding» → «Microblading» y unificar la marca: Ángela Estévez · Estética Avanzada Aysa.</li>
+              </ul>
+            </div>
+            <div class="tarjeta">
+              <div class="cab-t"><span style="font-size:22px">🎵</span><div><div class="versal">Propuesta</div><h2>Abrir tu TikTok</h2></div><span class="der chip alerta">Enlace roto en tu web</span></div>
+              <p class="suave" style="font-size:13.5px;margin:0 0 12px">Tu web ya enlaza a TikTok @esteticaaysa, pero esa cuenta no existe: quien pulsa, llega a un error. Si la creas con ese mismo nombre, el enlace se arregla solo.</p>
+              <ol class="pasos">
+                <li><div><b>Crear @esteticaaysa</b>Mismo nombre que en Instagram y en la web. Foto de perfil: tu logo AE.</div></li>
+                <li><div><b>Biografía</b><div class="bio mt" style="margin-top:6px">Ángela Estévez · Estética avanzada en Motril ✨
+Cejas, pestañas, láser y piel · +25 años
+💬 Escríbeme CEJAS al 615 20 13 42</div></div></li>
+                <li><div><b>Los 9 primeros vídeos</b>Reaprovecha lo que ya tienes: antes y después de cejas, lifting de pestañas, PhiBrows del diseño al resultado, el pico láser en cabina y tú respondiendo «¿cuánto dura el microblading?».</div></li>
+                <li><div><b>Ritmo</b>3 vídeos por semana. El mismo vídeo sirve para TikTok y para los Reels de Instagram: grabas una vez.</div></li>
+                <li><div><b>Cómo saber si funciona</b>Cuenta los mensajes que llegan con la palabra CEJAS, no los «me gusta».</div></li>
+              </ol>
+              <button class="btn mt" id="copiaBio"><svg><use href="#i-copy"/></svg>Copiar biografía</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-p" id="r-videos">
+          <div class="videos" id="videos"></div>
+          <p class="mini mt">Revisión de algunas de tus publicaciones reales. Las notas son una orientación de la demo.</p>
+        </div>
+        <div class="panel-p" id="r-mejora">
+          <div class="rejilla r2">
+            <div class="tarjeta">
+              <h2>Tu texto</h2>
+              <p class="suave" style="font-size:13.5px;margin:4px 0 12px">Pega lo que ibas a publicar o escríbelo como te salga.</p>
+              <div class="campo"><label for="txOrig">Texto</label><textarea id="txOrig">hoy microblading a una clienta, ha quedado genial!! pedir cita</textarea></div>
+              <div class="campo"><label for="txRed">Para</label><select id="txRed"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>Estado de WhatsApp</option></select></div>
+              <button class="btn prin" id="mejorar"><svg><use href="#i-ia"/></svg>Mejorar</button>
+            </div>
+            <div class="tarjeta">
+              <h2>Así queda</h2>
+              <div class="resultado-ia mt" id="txNuevo">Pulsa «Mejorar».</div>
+              <ul class="check mt" id="txCheck"></ul>
+              <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="copiarTx"><svg><use href="#i-copy"/></svg>Copiar</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-p" id="r-ideas">
+          <div class="filtros" id="filtrosIdeas"></div>
+          <div class="ideas" id="ideas"></div>
+        </div>
+      </section>
+
+      <!-- ================= CAMPAÑAS ================= -->
+      <section class="seccion" id="s-campanas" aria-labelledby="t-cam">
+        <div class="titulo"><div><h1 id="t-cam">Campañas y promociones</h1><p>Cada temporada, todo a la vez: tu web, un mensaje para tus clientas (solo a quien dio permiso), publicaciones y anuncio.</p></div></div>
+        <div class="pestanas">
+          <button class="on" data-pp="c-anio">Tu año</button>
+          <button data-pp="c-promo">Crear una promoción</button>
+          <button data-pp="c-anuncios">Anuncios</button>
+        </div>
+        <div class="panel-p on" id="c-anio">
+          <div class="anio" id="anio"></div>
+          <div class="tarjeta mt" id="campDet"></div>
+        </div>
+        <div class="panel-p" id="c-promo">
+          <div class="rejilla r2">
+            <div class="tarjeta">
+              <h2>Tu promoción</h2>
+              <div class="campo mt"><label for="pTrat">Tratamiento</label><select id="pTrat"></select></div>
+              <div class="rejilla r2" style="gap:10px"><div class="campo"><label for="pPrecio">Precio de la promoción (€)</label><input id="pPrecio" type="number" min="0" value="55"></div><div class="campo"><label for="pFin">Termina el</label><input id="pFin" type="date"></div></div>
+              <div class="campo"><label for="pPara">Para quién</label><select id="pPara"><option value="nuevas">Clientas nuevas</option><option value="todas">Todas (con permiso)</option><option value="dormidas">Quienes no vienen hace más de 2 meses</option></select></div>
+              <div class="campo"><label for="pFrase">Frase</label><input id="pFrase" value="Vuelve con la piel nueva"></div>
+              <p class="mini">Se quita sola de la web el día que termina. Los mensajes solo van a quien aceptó promociones.</p>
+            </div>
+            <div class="tarjeta">
+              <div class="versal" style="margin-bottom:10px">Así sale en tu web</div>
+              <div class="promo-prev" id="promoPrev"></div>
+              <div class="pieza mt"><div class="cab-t"><svg width="18" height="18" style="color:var(--wa)"><use href="#i-wa"/></svg><span>Mensaje para <span id="pParaTx"></span></span></div><p id="pMsg"></p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn prin" data-aviso="Demo: la promoción quedaría programada en tu web y el mensaje preparado para que lo mandes tú.">Programar</button><button class="btn" id="pCopiar"><svg><use href="#i-copy"/></svg>Copiar mensaje</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-p" id="c-anuncios">
+          <div class="rejilla r2">
+            <div class="tarjeta">
+              <h2>Borrador de anuncio</h2>
+              <p class="suave" style="font-size:13.5px;margin:4px 0 14px">Instagram y Facebook, con el botón de WhatsApp y su palabra clave. Cifras orientativas: las tuyas se sabrán a las 3-4 semanas.</p>
+              <div class="slider-f"><label for="aDia">Euros al día</label><output id="aDiaO"></output><input type="range" id="aDia" min="3" max="20" step="1" value="5"></div>
+              <div class="slider-f"><label for="aDias">Días</label><output id="aDiasO"></output><input type="range" id="aDias" min="7" max="60" step="1" value="30"></div>
+              <div class="slider-f"><label for="aKm">Distancia alrededor de la cabina</label><output id="aKmO"></output><input type="range" id="aKm" min="5" max="40" step="5" value="15"></div>
+              <div class="mini" id="aZona"></div>
+            </div>
+            <div class="tarjeta">
+              <h2>Lo que podrías esperar</h2>
+              <div class="calc mt" id="aCalc"></div>
+              <div class="nota-real"><span>⚠️</span><div><b>Reglas de Meta para estética:</b> solo mayores de 18, nada de antes y después en anuncios, sin prometer resultados y sin hablar de medicina estética. Los antes y después, en tus publicaciones normales.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESEÑAS ================= -->
+      <section class="seccion" id="s-resenas" aria-labelledby="t-res">
+        <div class="titulo"><div><h1 id="t-res">Reseñas de Google</h1><p>Objetivo: que tu ficha de estética pase de 10 a 50 reseñas. Tu asistente te prepara el mensaje para pedirla después de cada cita y una respuesta para cada reseña; tú la copias y la pegas en Google.</p></div></div>
+        <div class="rejilla r3">
+          <div class="tarjeta"><div class="nota-g"><div class="grande">5,0</div><div><div class="estrellas">★★★★★</div><div class="mini">10 reseñas en tu ficha de estética</div><div class="mini">Dato real · 16-12-2026</div></div></div></div>
+          <div class="tarjeta"><div class="versal">Objetivo: de 10 a 50</div><div class="objetivo"><i id="objBar"></i></div><div class="mini" id="objTx"></div></div>
+          <div class="tarjeta" style="display:flex;gap:14px;align-items:center"><svg class="qr" viewBox="0 0 29 29" id="qrRes" role="img" aria-label="Código QR de ejemplo"></svg><div><b style="font-size:14px">QR en la cabina</b><div class="mini">Un cartelito junto al espejo: «¿Te ha gustado? Me ayudas un montón con una reseña ❤️». A todas por igual, sin nada a cambio.</div><button class="btn peq mt" data-aviso="Demo: se descargaría el cartel con el QR real de tu ficha de estética.">Descargar cartel</button></div></div>
+        </div>
+
+        <div class="rejilla r2 mt">
+          <div class="tarjeta">
+            <div class="cab-t"><div><div class="versal">Dato real · Google, Motril</div><h2>Tú frente a la competencia</h2></div></div>
+            <div class="barras" id="barComp"></div>
+            <p class="mini" style="margin-top:10px">Tus mejores reseñas antiguas (como la de Alba sobre el lifting) están en la ficha de Salón Aysa, la peluquería: no se pueden mover. Por eso el enlace que mandes debe ir a la ficha de la estética.</p>
+          </div>
+          <div class="tarjeta">
+            <div class="cab-t"><span style="color:var(--wa)"><svg width="20" height="20"><use href="#i-wa"/></svg></span><div><div class="versal">Después de cada cita</div><h2>El mensaje para pedir reseña</h2></div></div>
+            <div class="rejilla r2" style="gap:10px">
+              <div class="campo" style="margin:0"><label for="rNom">Nombre</label><input id="rNom" value="Lucía"></div>
+              <div class="campo" style="margin:0"><label for="rTrat">Lo que se ha hecho</label><select id="rTrat"><option>cejas</option><option>pestañas</option><option>lifting y laminado</option><option>microblading</option><option>sesión de láser</option><option>limpieza facial</option><option>manicura</option></select></div>
+            </div>
+            <div class="resultado-ia mt" id="rMsg"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn prin" id="rCopia"><svg><use href="#i-copy"/></svg>Copiar y enviar a mano</button></div>
+            <p class="mini" style="margin-top:8px">El mismo mensaje para todas, el mismo día de la cita y sin regalos a cambio (Google lo prohíbe). A 4 por semana, en unas 10 semanas llegas a 50.</p>
+          </div>
+        </div>
+
+        <div class="tarjeta mt">
+          <div class="cab-t"><div><div class="versal">Tu ficha de Google</div><h2>Lo que hay que arreglar antes de pedir reseñas</h2></div></div>
+          <ul class="ficha-g">
+            <li><span class="est mal">Cambiar</span><div><b>Categoría: ahora «Spa» → «Centro de estética»</b><span class="s">«Spa» te pone a competir con balnearios y circuitos de agua. «Centro de estética» como categoría principal es lo que busca quien quiere cejas, pestañas o láser en Motril. Puedes añadir como secundarias las que encajen (depilación, pestañas).</span></div></li>
+            <li><span class="est mej">Mejorar</span><div><b>Nombre con tilde: «Estética Avanzada Aysa»</b><span class="s">Ahora aparece «Estetica», sin tilde.</span></div></li>
+            <li><span class="est mej">Mejorar</span><div><b>Fotos: tienes 7</b><span class="s">Sube tus antes y después de cejas, el lifting, la cabina y a ti trabajando (sin caras de clientas). Las fichas con fotos reales reciben más visitas.</span></div></li>
+            <li><span class="est mej">Mejorar</span><div><b>Horario especial: vacaciones del 10 al 24 de enero</b><span class="s">Así nadie va y se encuentra cerrado, y Google no lo cuenta como mala experiencia.</span></div></li>
+            <li><span class="est mej">Mejorar</span><div><b>«Dentro de Salón Aysa»</b><span class="s">Añádelo a la descripción: Calle Río Tajo, 9, bajos del edificio Zafiro. Ayuda a quien viene por primera vez.</span></div></li>
+            <li><span class="est bien">Bien</span><div><b>Publicación del 16-11 (Toskani)</b><span class="s">Sigue así: una publicación al mes en la ficha (los vales de Navidad serían la siguiente).</span></div></li>
+          </ul>
+        </div>
+
+        <h2 class="mt" style="font-size:22px;margin:22px 0 12px">Reseñas por contestar <span class="mini" style="font-family:var(--sans)">· ejemplos inventados</span></h2>
+        <div class="filtros" id="filtrosRes"></div>
+        <div id="listaRes"></div>
+        <div class="nota-real"><span>ℹ️</span><div><b>Publicar en Google:</b> «Copiar para Google» y pegarla en tu ficha. Publicar desde aquí solo sería posible si Google aprueba el acceso a tu ficha.</div></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav class="abajo" id="navAbajo" aria-label="Menú"></nav>
+<div class="menu-mk" id="menuMk"><div class="velo" data-cierra></div><div class="caja" id="menuMkCaja"></div></div>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hojaTit"><div class="velo" data-cierra></div><div class="caja" id="hojaCaja"></div></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script>(() => {
+'use strict';
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ico = (id, w) => `<svg${w ? ` width="${w}" height="${w}"` : ''}><use href="#i-${id}"/></svg>`;
+const WEB = '../web/index.html';
+
+/* ---------- fecha de Madrid ---------- */
+const ahoraMad = (() => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return new Date(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute);
+})();
+const HOY = new Date(ahoraMad.getFullYear(), ahoraMad.getMonth(), ahoraMad.getDate());
+const diasA = n => { const d = new Date(HOY); d.setDate(d.getDate() + n); return d };
+const fmt = (d, o) => d.toLocaleDateString('es-ES', o);
+const fCorta = d => fmt(d, { day: 'numeric', month: 'short' }).replace('.', '');
+const DSEM = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+/* ---------- horario real y vacaciones ---------- */
+const HORARIO = { 0: null, 1: '10:00 – 18:00', 2: '10:00 – 13:00', 3: '10:00 – 18:00', 4: '9:30 – 13:30 y 16:00 – 20:00', 5: null, 6: 'Solo con cita previa' };
+const VAC_INI = new Date(2027, 0, 10), VAC_FIN = new Date(2027, 0, 24);
+const enVac = d => d >= VAC_INI && d <= VAC_FIN;
+const DOW = HOY.getDay();
+const VAC = enVac(HOY);
+const CERRADO = VAC || !HORARIO[DOW];
+const SEM_SIN_PUB = Math.max(0, Math.floor((HOY - new Date(2026, 9, 20)) / (7 * 864e5)));
+
+/* ---------- aviso ---------- */
+let tAviso;
+function aviso(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('on'), 2800) }
+document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) aviso(b.dataset.aviso) });
+function copiar(t, msg) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => aviso(msg || 'Copiado'), () => aviso('No se pudo copiar: selecciónalo y cópialo a mano')) }
+
+/* =========================================================
+   DATOS DE EJEMPLO (inventados). Tratamientos y precios: carta real.
+   ========================================================= */
+const TRAT = [
+  ['diseno', 'Diseño de cejas', 8], ['diseno-h', 'Diseño de cejas (hombre)', 10], ['cejas-labio', 'Cejas + labio', 10],
+  ['microblading', 'Microblading pelo a pelo', 250], ['repaso-mb', 'Repaso del microblading (incluido)', 0], ['mb-repaso', 'Microblading + repaso', 250],
+  ['microp', 'Micropigmentación de cejas', 300], ['lifting', 'Lifting de pestañas', 38], ['laminado', 'Laminado de cejas', 38], ['lift-lam', 'Lifting + laminado', 60],
+  ['limpieza', 'Limpieza facial', 70], ['diatermia', 'Diatermia facial', 70], ['carbon', 'Hollywood Carbon Peel', 70], ['dermaplaning', 'Dermaplaning', 60],
+  ['peptide', 'Peptide Lift (Toskani)', 85], ['luxe', 'Ritual Luxe Skin con PDRN', 120],
+  ['l-total', 'Láser Total Aysa', 99], ['l-bono3', 'Bono 3 sesiones Láser Total', 245],
+  ['semi', 'Manicura semipermanente', 18], ['pedi', 'Pedicura', 35]
+];
+const TN = Object.fromEntries(TRAT.map(t => [t[0], t[1]]));
+
+const CLI = [
+  { id: 1, n: 'Lucía M.', ini: 'LM', col: '', pue: 'Motril', desde: 'mar 2023', origen: 'AMIGA', ult: -9, prox: 7, bono: { t: 'l-bono3', u: 2, de: 3 }, gasto: 340, visitas: 11, cumple: '03-01', etq: ['bono'], hist: [['l-total', -9], ['lift-lam', -30], ['diseno', -30], ['l-total', -70]], perm: { rgpd: 1, com: 1, fotos: 1, redes: 0 }, seg: { tipo: 'laser', zonas: ['Piernas', 'Ingles', 'Axilas'], ses: ['Sesión 1', 'Sesión 2'] }, nota: 'Prefiere las mañanas. Le encanta el lifting + laminado.' },
+  { id: 2, n: 'Rocío F.', ini: 'RF', col: 'b', pue: 'Salobreña', desde: 'nov 2026', origen: 'CEJAS', ult: -4, prox: 40, bono: { t: 'mb-repaso', u: 1, de: 2 }, gasto: 258, visitas: 2, cumple: '07-19', etq: ['nueva'], hist: [['microblading', -4], ['diseno', -20]], perm: { rgpd: 1, com: 1, fotos: 1, redes: 1 }, seg: { tipo: 'cejas' }, nota: 'Repaso incluido: le toca a la vuelta de vacaciones. Le encantó el diseño.' },
+  { id: 3, n: 'Carmen L.', ini: 'CL', col: 'c', pue: 'Torrenueva Costa', desde: 'ene 2024', origen: 'MAPS', ult: -110, prox: null, bono: null, gasto: 410, visitas: 9, cumple: '12-22', etq: [], hist: [['limpieza', -110], ['dermaplaning', -170], ['limpieza', -230]], perm: { rgpd: 1, com: 1, fotos: 0, redes: 0 }, nota: '' },
+  { id: 4, n: 'Mercedes R.', ini: 'MR', col: 'd', pue: 'Motril', desde: 'jun 2025', origen: 'LASER', ult: -61, prox: 5, bono: { t: 'l-bono3', u: 2, de: 3 }, gasto: 245, visitas: 3, cumple: '04-11', etq: ['bono'], hist: [['l-total', -61], ['diseno', -61], ['l-total', -122]], perm: { rgpd: 1, com: 1, fotos: 1, redes: 0 }, seg: { tipo: 'laser', zonas: ['Piernas', 'Ingles integrales', 'Axilas'], ses: ['Sesión 1', 'Sesión 2'] }, nota: 'Última sesión del bono: ofrecerle mantenimiento de las zonas que quiera.' },
+  { id: 5, n: 'María José G.', ini: 'MG', col: '', pue: 'Motril', desde: 'sep 2021', origen: 'AMIGA', ult: -35, prox: 9, bono: null, gasto: 1240, visitas: 38, cumple: '12-28', etq: ['fiel'], hist: [['lift-lam', -35], ['semi', -35], ['microp', -400]], perm: { rgpd: 1, com: 1, fotos: 1, redes: 0 }, seg: { tipo: 'cejas' }, nota: 'Ha traído a 4 amigas. Repaso de la micropigmentación en primavera.' },
+  { id: 6, n: 'Sara M.', ini: 'SM', col: 'b', pue: 'Almuñécar', desde: 'dic 2026', origen: 'REGALO', ult: null, prox: 4, bono: null, gasto: 0, visitas: 0, cumple: '09-02', etq: ['nueva'], hist: [], perm: { rgpd: 1, com: 0, fotos: 0, redes: 0 }, nota: 'Viene con el vale regalo de 70 € que le hizo su pareja.' },
+  { id: 7, n: 'Isabel T.', ini: 'IT', col: 'c', pue: 'Calahonda', desde: 'abr 2025', origen: 'PIEL', ult: -95, prox: null, bono: null, gasto: 300, visitas: 4, cumple: '05-30', etq: [], hist: [['peptide', -95], ['limpieza', -140]], perm: { rgpd: 1, com: 1, fotos: 0, redes: 0 }, nota: '' },
+  { id: 8, n: 'Patricia N.', ini: 'PN', col: 'd', pue: 'Motril', desde: 'feb 2026', origen: 'CEJAS', ult: -45, prox: 2, bono: null, gasto: 172, visitas: 4, cumple: '12-19', etq: [], hist: [['lift-lam', -45], ['diseno', -45], ['lifting', -100]], perm: { rgpd: 1, com: 1, fotos: 1, redes: 1 }, seg: { tipo: 'cejas' }, nota: 'Lifting + laminado cada 6-8 semanas.' },
+  { id: 9, n: 'Elena S.', ini: 'ES', col: '', pue: 'Molvízar', desde: 'oct 2024', origen: 'MAPS', ult: -21, prox: null, bono: null, gasto: 380, visitas: 8, cumple: '08-14', etq: [], hist: [['semi', -21], ['diseno', -21], ['limpieza', -55]], perm: { rgpd: 1, com: 1, fotos: 0, redes: 0 }, nota: '' },
+  { id: 10, n: 'Noelia C.', ini: 'NC', col: 'b', pue: 'Almuñécar', desde: 'oct 2026', origen: 'LASER', ult: -62, prox: null, bono: null, gasto: 99, visitas: 1, cumple: '02-25', etq: ['nueva', 'seguir'], hist: [['l-total', -62]], perm: { rgpd: 1, com: 1, fotos: 1, redes: 0 }, seg: { tipo: 'laser', zonas: ['Piernas', 'Ingles', 'Axilas'], ses: ['Sesión 1'] }, nota: 'Primera sesión del Láser Total. Le toca la segunda: escribirle.' },
+  { id: 11, n: 'Raquel J.', ini: 'RJ', col: 'c', pue: 'Salobreña', desde: 'jul 2025', origen: 'AMIGA', ult: -40, prox: 1, bono: null, gasto: 290, visitas: 6, cumple: '11-03', etq: [], hist: [['carbon', -40], ['limpieza', -90]], perm: { rgpd: 1, com: 1, fotos: 0, redes: 0 }, nota: '' },
+  { id: 12, n: 'Beatriz V.', ini: 'BV', col: 'd', pue: 'Motril', desde: 'may 2026', origen: 'CEJAS', ult: -33, prox: null, bono: { t: 'mb-repaso', u: 2, de: 2 }, gasto: 258, visitas: 3, cumple: '06-08', etq: [], hist: [['repaso-mb', -33], ['microblading', -64], ['diseno', -80]], perm: { rgpd: 1, com: 1, fotos: 1, redes: 1 }, seg: { tipo: 'cejas' }, nota: 'Microblading y repaso hechos. Recordarle el retoque anual.' },
+  { id: 13, n: 'Antonio G.', ini: 'AG', col: '', pue: 'Motril', desde: 'nov 2026', origen: 'LASER', ult: -10, prox: null, bono: { t: 'l-bono3', u: 1, de: 3 }, gasto: 255, visitas: 2, cumple: '10-07', etq: ['hombre', 'bono'], hist: [['l-total', -10], ['diseno-h', -10]], perm: { rgpd: 1, com: 1, fotos: 0, redes: 0 }, seg: { tipo: 'laser', zonas: ['Piernas', 'Brazos'], ses: ['Sesión 1'] }, nota: 'Láser Total en su versión para hombres: piernas y brazos. Prefiere el jueves por la tarde.' },
+  { id: 14, n: 'David P.', ini: 'DP', col: 'b', pue: 'Vélez de Benaudalla', desde: 'dic 2026', origen: 'MAPS', ult: -6, prox: null, bono: null, gasto: 80, visitas: 1, cumple: '01-15', etq: ['hombre', 'nueva'], hist: [['diseno-h', -6], ['limpieza', -6]], perm: { rgpd: 1, com: 1, fotos: 0, redes: 0 }, nota: 'Vino por Google. Le gustó la limpieza: escribirle en enero.' },
+  { id: 15, n: 'Laura P.', ini: 'LP', col: 'c', pue: 'Motril', desde: 'ago 2025', origen: 'REGALO', ult: -6, prox: null, bono: null, gasto: 156, visitas: 3, cumple: '05-21', etq: [], hist: [['lifting', -6], ['semi', -60]], perm: { rgpd: 1, com: 1, fotos: 0, redes: 0 }, nota: 'Ha comprado dos vales regalo de 50 € para su madre y su hermana.' },
+  { id: 16, n: 'Marina T.', ini: 'MT', col: 'd', pue: 'Torrenueva Costa', desde: 'mar 2025', origen: 'CEJAS', ult: -50, prox: null, bono: null, gasto: 214, visitas: 6, cumple: '10-30', etq: [], hist: [['lifting', -50], ['laminado', -100], ['diseno', -100]], perm: { rgpd: 1, com: 1, fotos: 1, redes: 0 }, nota: 'Quiere lifting + laminado antes de Nochevieja.' }
+];
+const CPID = Object.fromEntries(CLI.map(c => [c.id, c]));
+const esCumpleMes = c => +c.cumple.slice(0, 2) === HOY.getMonth() + 1;
+const dormida = c => c.ult !== null && c.ult < -60 && c.prox === null;
+
+/* agenda de ejemplo según el horario real de cada día */
+const AG_LX = [['10:00', 4, 'l-total', 'Sesión 3 de 3 de su bono'], ['11:30', 8, 'lift-lam', ''], ['12:30', null], ['13:30', 11, 'carbon', ''], ['16:00', 6, 'limpieza', 'Primera vez · paga con vale regalo'], ['17:00', null]];
+const AGD = {
+  1: AG_LX, 3: AG_LX,
+  2: [['10:00', 8, 'lift-lam', ''], ['11:15', 11, 'carbon', ''], ['12:15', null]],
+  4: [['9:30', 4, 'l-total', 'Sesión 3 de 3 de su bono'], ['11:00', 11, 'carbon', ''], ['12:30', null], ['16:00', 8, 'lift-lam', ''], ['17:30', 6, 'limpieza', 'Primera vez · paga con vale regalo'], ['19:00', null]],
+  6: [['10:00', 11, 'carbon', 'Sábado, con cita previa'], ['11:30', 6, 'limpieza', 'Primera vez · paga con vale regalo']]
+};
+const agendaDe = d => enVac(d) ? [] : (AGD[d.getDay()] || []);
+const AG = agendaDe(HOY);
+AG.forEach(a => { if (a[1]) CPID[a[1]].prox = 0 });
+const MANANA = agendaDe(diasA(1)).filter(a => a[1]).length;
+
+/* =========================================================
+   NAVEGACIÓN
+   ========================================================= */
+const SECC = [
+  { id: 'hoy', t: 'Hoy', i: 'hoy' },
+  { id: 'mensajes', t: 'Mensajes', i: 'msg', n: 0 },
+  { id: 'clientes', t: 'Clientas', i: 'cli' },
+  { id: 'captacion', t: 'Captación', i: 'cap' },
+  { id: 'redes', t: 'Redes y vídeos', i: 'redes', mk: 1 },
+  { id: 'campanas', t: 'Campañas', i: 'camp', mk: 1 },
+  { id: 'resenas', t: 'Reseñas', i: 'star', mk: 1, n: 0 }
+];
+function pintaNav() {
+  $('#navLat').innerHTML = SECC.map(s => `<button data-ir="${s.id}">${ico(s.i)}<span>${s.t}</span>${s.n ? `<span class="cuenta">${s.n}</span>` : ''}</button>`).join('');
+  const mkN = SECC.filter(s => s.mk).reduce((a, s) => a + (s.n || 0), 0);
+  $('#navAbajo').innerHTML = SECC.filter(s => !s.mk).map(s => `<button data-ir="${s.id}">${ico(s.i)}${s.id === 'captacion' ? 'Captar' : s.t}${s.n ? `<span class="punto">${s.n}</span>` : ''}</button>`).join('')
+    + `<button data-mk>${ico('mk')}Marketing${mkN ? `<span class="punto">${mkN}</span>` : ''}</button>`;
+  $('#menuMkCaja').innerHTML = SECC.filter(s => s.mk).map(s => `<button data-ir="${s.id}">${ico(s.i)}<div>${s.t}${s.n ? ` <span class="chip alerta" style="display:inline-flex">${s.n}</span>` : ''}<span>${{ redes: 'Qué publicar, Instagram y abrir TikTok', campanas: 'Temporadas, vales regalo y anuncios', resenas: 'De 10 a 50 reseñas en Google' }[s.id]}</span></div></button>`).join('');
+  marcaNav();
+}
+let actual = 'hoy';
+function marcaNav() {
+  $$('[data-ir]', $('#navLat')).forEach(b => b.classList.toggle('on', b.dataset.ir === actual));
+  $$('#navAbajo button').forEach(b => b.classList.toggle('on', b.dataset.ir === actual || (b.hasAttribute('data-mk') && SECC.find(s => s.id === actual)?.mk)));
+}
+function ir(id, sinHist) {
+  if (!$('#s-' + id)) id = 'hoy';
+  actual = id;
+  $$('.seccion').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+  marcaNav();
+  $('#menuMk').classList.remove('on');
+  cierraHoja();
+  scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  if (!sinHist) history.replaceState(null, '', '#' + id);
+  const f = ENTRA[id]; f && f();
+}
+const ENTRA = {};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ir]'); if (b) { e.preventDefault(); ir(b.dataset.ir); return }
+  if (e.target.closest('[data-mk]')) $('#menuMk').classList.add('on');
+  if (e.target.closest('#menuMk [data-cierra]')) $('#menuMk').classList.remove('on');
+});
+/* pestañas internas */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pp]'); if (!b) return;
+  const grupo = b.parentElement;
+  $$('button', grupo).forEach(x => x.classList.toggle('on', x === b));
+  const sec = grupo.closest('.seccion');
+  $$('.panel-p', sec).forEach(p => p.classList.toggle('on', p.id === b.dataset.pp));
+  const f = ENTRA[b.dataset.pp]; f && f();
+});
+
+/* animación de barras al entrar en pantalla */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.querySelectorAll('[data-w]').forEach(el => el.style.width = el.dataset.w); x.target.querySelectorAll('[data-h]').forEach(el => el.style.height = el.dataset.h); io.unobserve(x.target) } }), { threshold: .2 }) : null;
+function anima(el) { if (io) io.observe(el); else { el.querySelectorAll('[data-w]').forEach(x => x.style.width = x.dataset.w); el.querySelectorAll('[data-h]').forEach(x => x.style.height = x.dataset.h) } }
+
+function barras(el, datos, suf = '', fmtv = v => v) {
+  const max = Math.max(...datos.map(d => d[1]));
+  el.innerHTML = datos.map(([et, v, tip, yo]) => `<div class="barra-f${yo ? ' yo-b' : ''}" tabindex="0"><span class="et">${esc(et)}</span><span class="pista base-eje"><span class="relleno" data-w="${v ? Math.max(1.5, v / max * 100) : 0}%"></span></span><span class="v">${fmtv(v)}${suf}</span>${tip ? `<span class="tooltip-b">${esc(tip)}</span>` : ''}</div>`).join('');
+  anima(el);
+}
+
+/* =========================================================
+   HOY
+   ========================================================= */
+function pintaHoy() {
+  const h = ahoraMad.getHours();
+  $('#saludoTx').textContent = h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches';
+  $('#fechaHoy').textContent = fmt(HOY, { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#horarioHoy').textContent = VAC ? 'Vacaciones: del 10 al 24 de enero' : HORARIO[DOW] ? 'Abres: ' + HORARIO[DOW] : 'Hoy no abres';
+
+  const libres = AG.filter(a => !a[1]).length;
+  $('#huecos').textContent = CERRADO ? (VAC ? 'Vacaciones' : 'Cerrado') : `${libres} ${libres === 1 ? 'hueco libre' : 'huecos libres'}`;
+  const hm = h * 60 + ahoraMad.getMinutes();
+  $('#agenda').innerHTML = CERRADO
+    ? `<li><span class="h">—</span><span class="q"><b>${VAC ? 'Estás de vacaciones. ¡A disfrutar!' : 'Hoy no abres. ¡A descansar!'}</b><span>${VAC ? 'Quien escriba recibe tu mensaje de vacaciones: vuelves el lunes 25.' : 'Quien escriba recibe tu mensaje de ausencia con tu horario.'}</span></span><span></span></li>`
+    : AG.map(([hh, id, t, n]) => {
+      const c = id ? CPID[id] : null;
+      const [a, b] = hh.split(':').map(Number), m = a * 60 + b;
+      const ahora = hm >= m && hm < m + 60;
+      const notas = [n, c && esCumpleMes(c) ? '¡cumple este mes!' : ''].filter(Boolean).join(' · ');
+      return c ? `<li class="${ahora ? 'ahora' : ''}"><span class="h">${hh}</span><span class="q"><b>${esc(c.n)}</b><span>${esc(TN[t])}${notas ? ' · ' + esc(notas) : ''}</span></span><button class="btn peq" data-ficha="${c.id}">Ficha</button></li>`
+        : `<li class="libre"><span class="h">${hh}</span><span class="q"><b>Hueco libre</b><span>Para ofrecérselo a quien pregunte</span></span><span></span></li>`;
+    }).join('');
+
+  const porContestar = CONV.filter(c => c.pend).length;
+  const resSin = RES.filter(r => !r.resp).length;
+  SECC[1].n = porContestar; SECC[6].n = resSin; pintaNav();
+  const citas = AG.filter(a => a[1]).length;
+  $('#resumenHoy').textContent = VAC ? `Estás de vacaciones hasta el 24 de enero. Tienes ${porContestar} mensajes guardados para tu vuelta.`
+    : CERRADO ? `Hoy no abres. Tienes ${porContestar} mensajes esperando y ${resSin} reseñas por contestar.`
+    : `Hoy tienes ${citas} citas, ${porContestar} mensajes esperando y ${resSin} reseñas por contestar.`;
+
+  const K = [
+    ['cal', citas, 'Citas hoy', CERRADO ? 'Hoy no abres' : `${libres} ${libres === 1 ? 'hueco libre' : 'huecos libres'}`, 'hoy'],
+    ['msg', porContestar, 'Mensajes por contestar', 'Respuestas ya escritas', 'mensajes'],
+    ['star', resSin, 'Reseñas sin contestar', 'Objetivo: de 10 a 50', 'resenas'],
+    ['cap', 12, 'Clientas nuevas este mes', '+4 que el mes pasado', 'captacion']
+  ];
+  $('#kpis').innerHTML = K.map(([i, n, q, v, d]) => `<button class="kpi" data-ir="${d}"><div class="ic">${ico(i)}</div><div class="num">${n}</div><div class="que">${q}</div><div class="var">${v}</div></button>`).join('');
+
+  const nCumple = CLI.filter(esCumpleMes).length;
+  const TAREAS = [
+    MANANA ? ['msg', `${MANANA} recordatorios de cita para mañana`, 'Listos para copiar y mandar por WhatsApp', 'm-auto'] : null,
+    ['cli', 'Noelia: le toca la segunda sesión de láser', 'Mensaje de seguimiento preparado', 'seguir'],
+    HOY < VAC_INI ? ['camp', 'Vacaciones del 10 al 24 de enero', 'Mensaje de vuelta el 25 listo para aprobar', 'campanas'] : null,
+    nCumple ? ['gift', `${nCumple} ${nCumple === 1 ? 'clienta cumple' : 'clientas cumplen'} años este mes`, 'Felicitación con un detalle, si tú quieres', 'cumple'] : null,
+    CERRADO ? null : ['star', 'Pide la reseña a las clientas de hoy', 'Mensaje listo: de 10 a 50 reseñas', 'resenas'],
+    ['redes', SEM_SIN_PUB ? `Instagram: ${SEM_SIN_PUB} semanas sin publicar` : 'Publicación de hoy lista', 'Hoy: antes y después de cejas, texto incluido', 'redes']
+  ].filter(Boolean);
+  $('#tareas').innerHTML = TAREAS.map(([i, b, s, d], k) => `<li data-t="${k}"><span class="ic">${ico(i)}</span><span class="tx"><b>${b}</b><span>${s}</span></span><button class="btn peq prin" data-tarea="${d}">Ver</button></li>`).join('');
+
+  /* temporada en la web */
+  const tAct = TEMPS.find(t => t.id !== 'siempre' && enTemp(t)) || TEMPS.find(t => t.id === 'siempre');
+  $('#ewEm').textContent = tAct.em;
+  $('#ewTemp').textContent = 'Temporada: ' + tAct.t;
+  $('#ewTempSub').textContent = tAct.web;
+  $('#ewOfe').textContent = 'Destacado: ' + tAct.ofe;
+  $('#ewOfeSub').textContent = tAct.ofeSub;
+  $('#movilPill').textContent = tAct.pill;
+  $('#movilVersal').textContent = tAct.versal;
+
+  /* web: visitas 7 días */
+  const V = [22, 31, 27, 35, 40, 48, 37];
+  const max = Math.max(...V);
+  const dias = V.map((_, i) => diasA(i - 6));
+  $('#colsVisitas').innerHTML = V.map((v, i) => `<div class="c${i === 6 ? ' hoy' : ''}" tabindex="0"><span class="tip">${fmt(dias[i], { weekday: 'long' })}: ${v} visitas</span><i data-h="${v / max * 100}%"></i></div>`).join('');
+  $('#colsEt').innerHTML = dias.map((d, i) => `<span>${i === 6 ? 'hoy' : DSEM[d.getDay()]}</span>`).join('');
+  $('#tablaVisitas').innerHTML = '<caption>Visitas por día</caption>' + V.map((v, i) => `<tr><td>${fCorta(dias[i])}</td><td>${v}</td></tr>`).join('');
+  $('#visitasTotal').textContent = V.reduce((a, b) => a + b) + ' visitas · +22 %';
+  anima($('#colsVisitas'));
+  barras($('#barTrat'), [['Microblading y cejas', 118], ['Láser SAPPHIRE', 84], ['Vales regalo', 71], ['Lifting y laminado', 52], ['Faciales Toskani y Arkana', 39], ['Manicura y pedicura', 18]]);
+  barras($('#barAcc'), [['Entraron en la web', 240], ['Miraron la carta', 150], ['Abrieron los vales regalo', 64, '64 miraron los vales de 50, 70 y 95 €'], ['Abrieron el mapa', 31], ['Pulsaron WhatsApp', 22, '22 abrieron un chat contigo desde la web']]);
+  barras($('#barOrigen'), [['Instagram', 96], ['Google y Maps', 81], ['Directo (enlace o QR)', 38], ['Facebook', 9], ['TikTok', 0, 'La cuenta aún no existe']]);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tarea]'); if (!t) return;
+  const d = t.dataset.tarea, li = t.closest('li');
+  if (d === 'm-auto') { ir('mensajes'); $('[data-pp="m-auto"]').click() }
+  else if (d === 'seguir') { ir('mensajes'); abreConv('noelia') }
+  else if (d === 'cumple') { ir('clientes'); filtroCli = 'cumple'; pintaCli() }
+  else if (d === 'campanas') { tempSel = 'vacaciones'; ir('campanas') }
+  else ir(d);
+  li && li.classList.add('hecha');
+});
+$('#verWeb').addEventListener('click', () => {
+  const m = $('#movilWeb');
+  if (m.querySelector('iframe')) return;
+  const f = document.createElement('iframe');
+  f.src = WEB; f.title = 'Tu web, como la ve una clienta'; f.loading = 'lazy';
+  m.appendChild(f);
+  $('#verWeb').innerHTML = ico('web') + 'Tu web, en vivo';
+  aviso('Es tu web: tócala para moverte por ella');
+});
+
+/* =========================================================
+   MENSAJES
+   ========================================================= */
+const CONV = [
+  { id: 'inma', nombre: 'Inma', ini: 'IN', col: 'c', hora: '9:41', canal: 'CEJAS', pend: 1, tipo: 'precio',
+    hilo: [['dia', 'Hoy'], ['ella', 'Hola! He visto en Instagram el microblading de PhiBrows. ¿Cuánto cuesta y cuánto dura? Tengo las cejas muy despobladas 🙈', '9:41']],
+    props: ['¡Hola, Inma! 🥰 Soy Ángela. Me alegro un montón de que me escribas.\nEl microblading pelo a pelo son 250 € y lleva el repaso incluido (al mes, más o menos). Antes hacemos juntas el diseño, con calma, para que vaya con tu cara. Lo que dura depende de cada piel y de los cuidados: te lo explico todo en persona.\n¿Te vienes un día a hacer el diseño sin compromiso? Tengo el lunes a las 12:30 o el jueves a las 16:00. ¡Un besito! 😘',
+      '¡Hola, Inma! 😊 El microblading pelo a pelo son 250 €, con el repaso incluido. Primero diseñamos tus cejas juntas y luego decides.\n¿Te guardo el lunes a las 12:30 para el diseño? ❤️'] },
+  { id: 'lorena', nombre: 'Lorena', ini: 'LO', col: 'b', hora: '9:20', canal: 'LASER', pend: 1, tipo: 'precio',
+    hilo: [['dia', 'Hoy'], ['ella', 'Buenas! Vi el anuncio del láser. El bono de 3 sesiones de 245 € qué zonas lleva?', '9:20']],
+    props: ['¡Hola, Lorena! 😊 Soy Ángela. El bono son 3 sesiones del Láser Total Aysa, de cuerpo completo (sin brazos ni espalda), por 245 € en vez de 297 €.\nLas sesiones van cada 2 meses con el láser SAPPHIRE. Antes de la primera te hago una pequeña valoración y te lo explico todo.\n¿Te viene bien el lunes a las 17:00 o el miércoles a las 12:30? ¡Un besito! 😘',
+      '¡Hola, Lorena! 🥰 Son 3 sesiones de cuerpo completo (sin brazos ni espalda) por 245 €, una cada 2 meses. ¿Te guardo hueco para la valoración el miércoles a las 12:30?'] },
+  { id: 'marina', c: 16, hora: '9:05', canal: 'CEJAS', pend: 1, tipo: 'cierre',
+    hilo: [['dia', 'Hoy'], ['ella', 'Hola Ángela!! Quiero hacerme el lifting y el laminado juntos antes de Nochevieja. ¿Te queda algún hueco? 😍', '9:05']],
+    props: ['¡Hola, Marina! ❤️ ¡Claro que sí! Lifting + laminado juntos son 60 € y lo hacemos todo en la misma cita.\nPara Nochevieja te recomiendo venir unos días antes, así está perfecto para la noche. Tengo el lunes a las 11:30 o el martes a las 10:00. ¿Cuál te guardo? 😘'] },
+  { id: 'yolanda', nombre: 'Yolanda', ini: 'YO', col: 'd', hora: '8:47', canal: 'PIEL', pend: 1, tipo: 'precio', ojo: 'Ojo con el precio: en tu Instagram la limpieza está a 55 € y en tu web a 70 €. Confirma cuál vale antes de enviarlo.',
+    hilo: [['dia', 'Hoy'], ['ella', 'Buenas, la limpieza facial sigue a 55 €? La vi en vuestro Instagram', '8:47']],
+    props: ['¡Hola, Yolanda! 😊 Soy Ángela. Sí, la limpieza facial completa está en promoción a 55 € (antes 70 €): extracción, hidratación, oxigenación, regeneración y masaje. Sales con la piel limpita y muy a gusto.\n¿Te viene mejor el miércoles a las 12:30 o el jueves a las 17:30? ¡Un besito! 😘'] },
+  { id: 'javier', nombre: 'Javier', ini: 'JA', col: 'b', hora: 'ayer', canal: 'REGALO', pend: 1, tipo: 'regalo',
+    hilo: [['dia', 'Ayer'], ['ella', 'Hola, quiero regalarle algo a mi novia por Navidad. ¿Tenéis vales regalo?', '21:30'], ['auto', '¡Hola! Soy Ángela, de Estética Avanzada Aysa. Ahora estoy fuera de horario; mañana a partir de las 10:00 te contesto. ¡Gracias por escribir! ❤️', '21:30']],
+    props: ['¡Hola, Javier! Qué regalo tan bonito 🎁 Tengo vales de 50, 70 y 95 €, y ella elige lo que más le apetezca: cejas, pestañas, un facial…\nLo puedes comprar en mi web con pago online y te llega al momento, o te lo preparo yo en bonito para recogerlo en la cabina (dentro de Salón Aysa). ¿Cuál te guardo? ❤️'] },
+  { id: 'marta', nombre: 'Marta', ini: 'MA', col: 'c', hora: '8:55', canal: 'LASER', pend: 1, tipo: 'salud', bloqueo: 'Responde tú: habla de embarazo, que es un tema de salud. Tu asistente no redacta nada: te propone llamarla.',
+    hilo: [['dia', 'Hoy'], ['ella', 'Hola! Estoy embarazada de 4 meses. ¿Puedo empezar ya el láser para llegar al verano?', '8:55']], props: [''] },
+  { id: 'pilar', nombre: 'Pilar', ini: 'PI', col: 'd', hora: 'ayer', canal: 'PIEL', pend: 1, tipo: 'salud', bloqueo: 'Responde tú: habla de heridas en la piel, que es un tema de salud. Tu asistente no redacta nada: te propone llamarla.',
+    hilo: [['dia', 'Ayer'], ['ella', 'Hola, tengo una zona de la mejilla con heridas y se me pela. ¿Me puedo hacer el Hollywood Carbon Peel esta semana?', '19:12']], props: [''] },
+  { id: 'noelia', c: 10, hora: 'sugerido', canal: 'LASER', pend: 1, tipo: 'seguir', sugerido: 'Hizo su primera sesión de láser hace 2 meses y no ha reservado la segunda. Tu asistente propone escribirle.',
+    hilo: [['dia', 'Hace 2 meses'], ['yo', '¡Gracias por venir, Noelia! ❤️ La siguiente sesión, dentro de unos 2 meses. Cuando quieras te la guardo 😘', '13:10'], ['ella', 'Gracias a ti! Te escribo', '13:40']],
+    props: ['¡Hola, Noelia! ¿Qué tal estás? 😊 Me acordaba de ti: ya han pasado 2 meses desde tu primera sesión de láser, así que te toca la segunda.\nTe aviso de que del 10 al 24 de enero cierro por vacaciones. ¿Te guardo el lunes a las 17:00 o el miércoles a las 11:30? ¡Un besito! 😘'] },
+  { id: 'lucia', c: 1, hora: 'ayer', canal: 'AMIGA', pend: 0, tipo: 'ok',
+    hilo: [['dia', 'Ayer'], ['ella', '¿Me puedes cambiar la cita del lunes al miércoles?', '12:10'], ['yo', '¡Claro, Lucía! Te paso al miércoles a las 10:00. ¡Nos vemos! ❤️', '12:14'], ['ella', 'Genial, gracias!! 😘', '12:15']], props: [] }
+];
+const CNOM = c => c.c ? CPID[c.c].n : c.nombre;
+const CINI = c => c.c ? CPID[c.c].ini : c.ini;
+const CCOL = c => c.c ? CPID[c.c].col : c.col;
+const ETQ = { cierre: ['acento', 'Quiere reservar'], precio: ['acento', 'Pregunta precio'], salud: ['alerta', 'Salud: contestas tú'], regalo: ['champ', 'Vale regalo'], seguir: ['', 'Seguimiento sugerido'], ok: ['bien', 'Resuelto'] };
+let filtroMsg = 'todas', convAbierta = null;
+const propIdx = {};
+function pintaBandeja() {
+  const F = [['todas', 'Todas'], ['pend', 'Por contestar'], ['tu', 'Te tocan a ti']];
+  $('#filtrosMsg').innerHTML = F.map(([k, t]) => `<button data-fm="${k}" class="${filtroMsg === k ? 'on' : ''}">${t}</button>`).join('');
+  const L = CONV.filter(c => filtroMsg === 'todas' || (filtroMsg === 'pend' ? c.pend : c.pend && (c.bloqueo || c.ojo)));
+  $('#listaConv').innerHTML = L.map(c => {
+    const u = c.hilo.filter(h => h[0] !== 'dia').slice(-1)[0];
+    const [cl, tx] = ETQ[c.tipo];
+    return `<button class="conv${convAbierta === c.id ? ' on' : ''}" data-conv="${c.id}"><span class="ini ${CCOL(c)}">${CINI(c)}</span><span class="tx"><b>${esc(CNOM(c))}${c.pend ? ' <span style="width:8px;height:8px;border-radius:50%;background:var(--salvia-btn);display:inline-block"></span>' : ''}<span class="hora">${c.hora}</span></b><span class="ult">${esc(u[1])}</span><span class="estado"><span class="chip ${cl}">${tx}</span><span class="chip">${c.canal}</span>${c.ojo && c.pend ? '<span class="chip aviso">Revisa el precio</span>' : ''}</span></span></button>`;
+  }).join('') || '<p class="mini" style="padding:12px">Nada por aquí. ¡Todo contestado!</p>';
+}
+$('#filtrosMsg').addEventListener('click', e => { const b = e.target.closest('[data-fm]'); if (b) { filtroMsg = b.dataset.fm; pintaBandeja() } });
+$('#listaConv').addEventListener('click', e => { const b = e.target.closest('[data-conv]'); if (b) abreConv(b.dataset.conv) });
+function burb([t, x, h]) { return t === 'dia' ? `<span class="dia-sep">${esc(x)}</span>` : `<div class="burbuja ${t === 'yo' ? 'mia' : t}">${esc(x)}<small>${t === 'auto' ? 'Ausencia de WhatsApp Business · ' : ''}${h || ''}</small></div>` }
+function abreConv(id, rapido) {
+  const c = CONV.find(x => x.id === id); if (!c) return;
+  convAbierta = id; pintaBandeja();
+  $('#chatApp').classList.add('abierto');
+  const cli = c.c ? CPID[c.c] : null;
+  $('#chat').innerHTML = `<div class="cab-chat"><button class="volver" aria-label="Volver">${ico('atras', 18)}</button><span class="ini ${CCOL(c)}">${CINI(c)}</span><div><b>${esc(CNOM(c))}</b><span>${cli ? esc(cli.pue) + ' · ' + cli.visitas + (cli.visitas === 1 ? ' visita' : ' visitas') : 'Nueva · llegó por ' + c.canal}</span></div>${cli ? `<button class="btn peq" style="margin-left:auto" data-ficha="${cli.id}">Ficha</button>` : `<button class="btn peq" style="margin-left:auto" data-aviso="Demo: se crea su ficha con nombre, teléfono y de dónde vino.">Crear ficha</button>`}</div>
+    <div class="hilo" id="hilo">${c.sugerido ? `<span class="dia-sep" style="color:var(--salvia-osc)">✦ ${esc(c.sugerido)}</span>` : ''}${c.hilo.map(burb).join('')}</div>
+    <div id="zonaProp"></div>`;
+  $('#chat .volver').onclick = () => { $('#chatApp').classList.remove('abierto'); convAbierta = null; pintaBandeja() };
+  const hilo = $('#hilo'); hilo.scrollTop = hilo.scrollHeight;
+  if (c.props.length) {
+    const z = $('#zonaProp');
+    if (rapido || RM || c.bloqueo) pintaProp(c);
+    else { z.innerHTML = `<div class="propuesta"><div class="cab-p">${ico('ia', 14)} Tu asistente está escribiendo…</div><span class="escritura"><i></i><i></i><i></i></span></div>`; setTimeout(() => convAbierta === id && pintaProp(c), 900) }
+  }
+  if (innerWidth < 1024) $('#chat').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+}
+function pintaProp(c) {
+  const i = propIdx[c.id] || 0, t = c.props[i % c.props.length];
+  const nom = CNOM(c).split(' ')[0];
+  $('#zonaProp').innerHTML = `<div class="propuesta${c.bloqueo ? ' bloqueo' : ''}"><div class="cab-p">${c.bloqueo ? ico('lock', 14) + ' ' + esc(c.bloqueo) : ico('ia', 14) + ' Respuesta preparada con tu forma de hablar'}</div>
+    ${c.ojo ? `<div class="ojo"><span>⚠️</span><span>${esc(c.ojo)}</span></div>` : ''}
+    <textarea id="txProp" aria-label="Respuesta"${c.bloqueo ? ' placeholder="Tu asistente no escribe nada aquí. Escribe tú la respuesta o propón llamarla."' : ''}>${esc(t)}</textarea>
+    <div class="bots"><button class="btn prin" id="enviarProp">${ico('copy')}Copiar y enviar a mano</button>${c.bloqueo ? `<button class="btn" id="teLlamo">${ico('tel')}Proponer «te llamo»</button><button class="btn" data-aviso="Demo: se abre la llamada a ${esc(nom)} desde tu móvil.">Llamar ahora</button>` : ''}${c.props.length > 1 ? '<button class="btn" id="otraProp">Otra versión</button>' : ''}</div>
+    ${c.bloqueo ? '<div class="mini" style="margin-top:8px">Lo que te cuente de su salud se apunta en su ficha protegida, no se queda en el chat.</div>' : '<div class="mini" style="margin-top:8px">Se copia el texto y lo pegas tú en su chat de WhatsApp. El asistente nunca envía solo.</div>'}</div>`;
+  $('#otraProp') && ($('#otraProp').onclick = () => { propIdx[c.id] = i + 1; pintaProp(c) });
+  $('#teLlamo') && ($('#teLlamo').onclick = () => { $('#txProp').value = `¡Hola, ${nom}! Gracias por escribirme ❤️ Esto prefiero hablarlo contigo con calma: ¿te viene bien que te llame hoy o mañana?`; $('#txProp').focus() });
+  $('#enviarProp').onclick = () => {
+    const tx = $('#txProp').value.trim(); if (!tx) { aviso('Escribe tú la respuesta o pulsa «Proponer te llamo»'); return }
+    copiar(tx, 'Copiado: pégalo en su chat de WhatsApp y envíalo tú');
+    c.hilo.push(['yo', tx, ahoraMad.toTimeString().slice(0, 5)]); c.props = []; c.pend = 0; c.tipo = c.tipo === 'salud' ? 'salud' : 'ok';
+    abreConv(c.id, true); pintaHoy();
+  };
+}
+ENTRA.mensajes = () => { pintaBandeja(); if (!convAbierta && innerWidth >= 1024) abreConv(CONV[0].id) };
+
+/* recordatorios y seguimiento */
+const AUTOS = [
+  ['📅', 'Recordatorio el día antes', '«¡Hola, Lucía! Te recuerdo tu cita mañana a las 10:00 en mi cabina de Salón Aysa ❤️ ¿Me confirmas?»', 1, MANANA ? `${MANANA} para mañana` : ''],
+  ['⏰', 'Recordatorio unas horas antes', '«¡Te espero a las 10:00! Si te retrasas, avísame 😘»', 1, ''],
+  ['💛', 'Cómo estás, a los 3 días', '«¿Qué tal tus cejas? Cualquier duda, me escribes ❤️»', 1, '2 esta semana'],
+  ['🔁', 'Repaso del microblading, al mes', '«¡Te toca tu repaso! Ya va incluido en tu microblading 😊»', 1, 'Rocío, a la vuelta'],
+  ['✨', 'Siguiente sesión de láser, a los 2 meses', 'Para quien tiene el láser a medias: le recuerda que le toca.', 1, 'Noelia'],
+  ['🎂', 'Felicitación de cumpleaños', 'Con un detalle para su próxima visita, si tú quieres.', 1, `${CLI.filter(esCumpleMes).length} este mes`],
+  ['🌙', 'Te echo de menos', 'Para quien lleva más de 2 meses sin venir y aceptó promociones.', 0, `${CLI.filter(c => dormida(c) && c.perm.com).length} clientas`],
+  ['🏖️', 'Vacaciones del 10 al 24 de enero', 'Texto fijo que apruebas tú antes: contesta que vuelves el lunes 25.', 1, 'Programado'],
+  ['⭐', 'Reseña después de la cita', 'A todas el mismo mensaje, con el enlace a tu ficha de estética y sin nada a cambio.', 1, ''],
+  ['🎁', 'Vale regalo: «ya puedes usarlo»', 'A quien recibe un vale, con cómo reservar.', 1, '']
+];
+function pintaAutos() {
+  $('#autos').innerHTML = AUTOS.map(([e, t, d, on, n]) => `<div class="interruptor"><span style="font-size:22px">${e}</span><div class="tx"><b>${t}${n ? ` <span class="chip acento" style="margin-left:4px">${n}</span>` : ''}</b><span>${esc(d)}</span></div><label class="sw"><input type="checkbox" ${on ? 'checked' : ''} aria-label="${esc(t)}"><i></i></label></div>`).join('');
+}
+const TONOS = [
+  ['Profesional', 'Hola, Inma. Gracias por escribir a Estética Avanzada Aysa. Te explico con gusto cómo es el microblading pelo a pelo y lo que cuesta. Un saludo, Ángela.'],
+  ['Cercana', '¡Hola, Inma! 😊 Soy Ángela. Me alegro mucho de que me escribas. Te cuento cómo es el microblading pelo a pelo.'],
+  ['Muy cercana', '¡Hola, guapa! 🥰 Me alegro un montón de que me escribas. Te cuento todo del microblading, que diseñar cejas es lo que más me gusta. ¡Un besito! 😘']
+];
+function pintaTono() { const v = +$('#tono').value; $('#tonoOut').textContent = TONOS[v][0]; $('#tonoEj').textContent = TONOS[v][1] }
+$('#tono').addEventListener('input', pintaTono);
+$('#swSola').addEventListener('change', e => aviso(e.target.checked ? 'Respuestas rápidas activadas' : 'Respuestas rápidas desactivadas'));
+$('#swVac').addEventListener('change', e => aviso(e.target.checked ? 'Mensaje de vacaciones programado del 10 al 24 de enero' : 'Mensaje de vacaciones desactivado'));
+
+/* =========================================================
+   CLIENTAS
+   ========================================================= */
+let filtroCli = 'todas';
+const esCejas = c => c.hist.some(h => /diseno|microblading|microp|lifting|laminado|lift-lam|repaso/.test(h[0]));
+const FCLI = [
+  ['todas', 'Todas', () => true], ['hoy', 'Vienen hoy', c => c.prox === 0], ['nueva', 'Nuevas', c => c.etq.includes('nueva')],
+  ['cejas', 'Cejas y pestañas', esCejas], ['laser', 'Láser', c => c.hist.some(h => h[0] === 'l-total')], ['hombres', 'Hombres', c => c.etq.includes('hombre')],
+  ['dormida', 'Sin venir +2 meses', dormida], ['cumple', 'Cumplen este mes', esCumpleMes], ['seguir', 'Por seguir', c => c.etq.includes('seguir') || (c.visitas === 1 && c.prox === null)]
+];
+function haceDias(n) { if (n === null) return 'Aún no ha venido'; if (n === 0) return 'Hoy'; const a = -n; return a === 1 ? 'Ayer' : a < 30 ? `Hace ${a} días` : `Hace ${Math.round(a / 30)} ${Math.round(a / 30) === 1 ? 'mes' : 'meses'}` }
+const norm = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+function pintaCli() {
+  const q = norm($('#busca').value || '');
+  const fn = FCLI.find(f => f[0] === filtroCli)[2];
+  $('#filtrosCli').innerHTML = FCLI.map(([k, t, f]) => `<button data-fc="${k}" class="${filtroCli === k ? 'on' : ''}">${t}<span class="n">${CLI.filter(f).length}</span></button>`).join('');
+  const L = CLI.filter(fn).filter(c => !q || norm(c.n + ' ' + c.pue + ' ' + c.hist.map(h => TN[h[0]]).join(' ')).includes(q));
+  $('#listaCli').innerHTML = L.map(c => {
+    const chips = [];
+    if (c.prox === 0) chips.push('<span class="chip acento">Hoy</span>');
+    else if (c.prox) chips.push(`<span class="chip">Cita ${fCorta(diasA(c.prox))}</span>`);
+    if (c.bono) chips.push(`<span class="chip ${c.bono.u >= c.bono.de ? 'aviso' : ''}">${c.bono.t === 'l-bono3' ? 'Láser' : 'Microblading'} ${c.bono.u}/${c.bono.de}</span>`);
+    if (esCumpleMes(c)) chips.push('<span class="chip">🎂</span>');
+    if (dormida(c)) chips.push('<span class="chip alerta">Te echa de menos</span>');
+    return `<button class="cli" data-ficha="${c.id}"><span class="ini ${c.col}">${c.ini}</span><span class="tx"><b>${esc(c.n)}</b><span>${esc(c.pue)} · ${haceDias(c.ult)}</span></span><span class="lado">${chips.join('')}</span></button>`;
+  }).join('') || '<p class="suave">No hay ninguna clienta con esa búsqueda.</p>';
+}
+$('#busca').addEventListener('input', pintaCli);
+$('#filtrosCli').addEventListener('click', e => { const b = e.target.closest('[data-fc]'); if (b) { filtroCli = b.dataset.fc; pintaCli() } });
+
+const ORIG = { CEJAS: 'Instagram (cejas y pestañas)', LASER: 'Anuncio de depilación láser', REGALO: 'Vale regalo de Navidad', PIEL: 'Faciales', AMIGA: 'Se lo dijo una amiga', MAPS: 'Google Maps', WEB: 'Reserva en la web' };
+function ficha(id) {
+  const c = CPID[id]; if (!c) return;
+  const bono = c.bono ? `<div class="tarjeta"><div class="cab-t"><h3>${esc(TN[c.bono.t])}</h3><span class="der chip ${c.bono.u >= c.bono.de ? 'aviso' : 'acento'}">${c.bono.u} de ${c.bono.de}</span></div><div class="bono-barra">${Array.from({ length: c.bono.de }, (_, i) => `<i class="${i < c.bono.u ? 'u' : ''}"></i>`).join('')}</div><div class="mini">${c.bono.u >= c.bono.de ? (c.bono.t === 'l-bono3' ? 'Terminado: buen momento para ofrecerle mantenimiento.' : 'Microblading y repaso hechos.') : c.bono.t === 'l-bono3' ? `Le ${c.bono.de - c.bono.u === 1 ? 'queda 1 sesión' : `quedan ${c.bono.de - c.bono.u} sesiones`}, una cada 2 meses.` : 'Le queda el repaso (incluido).'}</div></div>` : '';
+  const P = c.perm;
+  let prot;
+  if (c.seg && c.seg.tipo === 'laser') {
+    prot = `<div class="protegido"><div class="cab-t">${ico('lock', 15)} Láser · datos protegidos, solo los ves tú</div>
+      <table class="medidas"><thead><tr><th>Zona</th>${c.seg.ses.map(s => `<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>
+      ${c.seg.zonas.map(z => `<tr><td>${esc(z)}</td>${c.seg.ses.map(() => '<td>· · ·</td>').join('')}</tr>`).join('')}</tbody></table>
+      <div class="mini" style="margin-top:8px">Fototipo, zona y parámetros de cada sesión del láser SAPPHIRE. En la demo no hay datos.</div>
+      <div class="mini" style="margin-top:4px">Cuestionario previo firmado (medicación, embarazo, piel): lo ves tú, nunca el asistente.</div></div>`;
+  } else if (c.seg && c.seg.tipo === 'cejas') {
+    prot = `<div class="protegido"><div class="cab-t">${ico('lock', 15)} Fotos de sus cejas · solo las ves tú</div>
+      <div class="siluetas"><figure>${ico('ceja')}<figcaption>Ilustración · Antes</figcaption></figure><figure>${ico('ceja')}<figcaption>Ilustración · Después</figcaption></figure></div>
+      <div class="mini" style="margin-top:8px">Para el diseño y el repaso. ${P.redes ? 'Ha autorizado que salgan en tus redes, sin cara.' : 'No ha autorizado redes: solo para ti.'} En la demo no hay fotos.</div></div>`;
+  } else {
+    prot = `<div class="protegido"><div class="cab-t">${ico('lock', 15)} Seguimiento</div><div class="mini">${P.fotos ? 'Aún sin fotos de seguimiento.' : 'No ha dado permiso para fotos de seguimiento.'}</div></div>`;
+  }
+  $('#hojaCaja').innerHTML = `<div class="cab-h"><span class="versal">Ficha de clienta</span><button class="cerrar" data-cierra aria-label="Cerrar">×</button></div>
+    <div class="cuerpo-h">
+      <div class="ficha-top"><span class="ini ${c.col}">${c.ini}</span><div><h2 id="hojaTit">${esc(c.n)}</h2><div class="mini">${esc(c.pue)} · ${c.etq.includes('hombre') ? 'cliente' : 'clienta'} desde ${c.desde}</div></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn wa" data-aviso="Demo: se abre su chat de WhatsApp">${ico('wa')}WhatsApp</button><button class="btn" data-aviso="Demo: se abre tu agenda para darle cita">Darle cita</button><button class="btn" data-aviso="Demo: se apunta la visita y se descuenta del bono">+ Apuntar visita</button></div>
+      <div class="datos">
+        <div><small>Última visita</small><b>${haceDias(c.ult)}</b></div>
+        <div><small>Próxima cita</small><b>${c.prox === null ? 'Sin cita' : c.prox === 0 ? 'Hoy' : fCorta(diasA(c.prox))}</b></div>
+        <div><small>Visitas</small><b>${c.visitas}</b></div>
+        <div><small>Ha gastado</small><b>${c.gasto} €</b></div>
+        <div><small>Llegó por</small><b>${ORIG[c.origen]} <span class="chip" style="margin-left:4px">${c.origen}</span></b></div>
+        <div><small>Cumpleaños</small><b>${+c.cumple.slice(3)} de ${fmt(new Date(2026, +c.cumple.slice(0, 2) - 1, 1), { month: 'long' })}</b></div>
+      </div>
+      ${bono}
+      <div class="tarjeta"><h3 style="margin-bottom:12px">Sus tratamientos</h3>${c.hist.length ? `<ul class="linea-t">${c.hist.map(([t, d]) => `<li>${esc(TN[t])}<span>${haceDias(d)} · ${fCorta(diasA(d))}</span></li>`).join('')}</ul>` : '<div class="mini">Primera cita pendiente.</div>'}</div>
+      ${prot}
+      <div class="tarjeta"><h3>Notas</h3><p class="suave" style="font-size:14px;margin:6px 0 0">${esc(c.nota || 'Sin notas.')}</p></div>
+      <div class="tarjeta"><h3 style="margin-bottom:10px">Sus permisos</h3><div class="permisos">
+        <span class="chip ${P.rgpd ? 'bien' : 'alerta'}">${P.rgpd ? '✓' : '✗'} Protección de datos firmada</span>
+        <span class="chip ${P.com ? 'bien' : 'aviso'}">${P.com ? '✓' : '✗'} Acepta promociones por WhatsApp</span>
+        <span class="chip ${P.fotos ? 'bien' : 'aviso'}">${P.fotos ? '✓' : '✗'} Fotos de seguimiento</span>
+        <span class="chip ${P.redes ? 'bien' : 'aviso'}">${P.redes ? '✓' : '✗'} Puede salir en tus redes (sin cara)</span></div>
+        ${!P.com ? '<div class="mini" style="margin-top:8px">No se le mandan promociones: solo recordatorios de sus citas.</div>' : ''}</div>
+    </div>`;
+  $('#hoja').classList.add('on'); document.body.style.overflow = 'hidden';
+  setTimeout(() => $('#hoja .cerrar').focus(), 50);
+}
+function cierraHoja() { $('#hoja').classList.remove('on'); document.body.style.overflow = '' }
+document.addEventListener('click', e => { const f = e.target.closest('[data-ficha]'); if (f) ficha(+f.dataset.ficha); if (e.target.closest('#hoja [data-cierra]')) cierraHoja() });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { cierraHoja(); $('#menuMk').classList.remove('on') } });
+
+/* =========================================================
+   CAPTACIÓN
+   ========================================================= */
+function pintaCaptacion() {
+  const E = [['Vieron tu web, tu Instagram o tu anuncio', 980], ['Te escribieron por WhatsApp', 46], ['Reservaron su primera cita', 19], ['Vinieron', 16], ['Volvieron o cogieron bono', 7]];
+  const max = E[0][1];
+  $('#embudo').innerHTML = E.map(([t, n], i) => {
+    const w = Math.max(3, Math.sqrt(n / max) * 100);
+    const pc = i ? Math.round(n / E[i - 1][1] * 100) + ' %' : '';
+    return `<div class="paso-e" tabindex="0" title="${pc ? pc + ' del paso anterior' : ''}"><span class="t">${t}${pc ? `<small>${pc} del paso anterior</small>` : ''}</span><span class="n">${n.toLocaleString('es-ES')}</span><span class="pista-e"><i data-w="${w}%"></i></span></div>`;
+  }).join('');
+  anima($('#embudo'));
+  $('#pierden').textContent = 'de 16 que vinieron, solo 7 han vuelto o cogido bono. Antes de que se vaya, dale ya la fecha de lo siguiente: el repaso del microblading, la segunda sesión de láser o el próximo lifting.';
+  const PAL = [['CEJAS', 'Instagram', 16, 8], ['LASER', 'Anuncio de depilación', 12, 5], ['REGALO', 'Vales de Navidad', 9, 7], ['PIEL', 'Faciales', 6, 3], ['AMIGA', 'Recomendación', 7, 6], ['MAPS', 'Google', 5, 3]];
+  $('#palabras').innerHTML = PAL.map(([p, d, m, c]) => `<div class="palabra"><code>${p}</code><div class="de">${d}</div><div class="n">${m}<small>mensajes · ${c} citas</small></div></div>`).join('');
+  barras($('#barAmigas'), [['María José G.', 4, 'Ha traído a 4 amigas'], ['Lucía M.', 2], ['Raquel J.', 1], ['Marina T.', 1]]);
+  barras($('#barPueblos'), [['Motril', 48], ['Salobreña', 14], ['Almuñécar', 9], ['Torrenueva Costa', 7], ['Calahonda y Castell', 4], ['Vélez y Valle de Lecrín', 3]]);
+  pintaKanban();
+}
+const LEADS = [
+  { id: 'a', n: 'Yolanda', canal: 'PIEL', que: 'Limpieza facial', col: 0, sig: 'Respuesta lista: confirma el precio' },
+  { id: 'b', n: 'Marta', canal: 'LASER', que: 'Láser (embarazada)', col: 0, sig: 'Contestas tú: te llamo' },
+  { id: 'c', n: 'Inma', canal: 'CEJAS', que: 'Microblading', col: 1, sig: 'Ofrecer el diseño sin compromiso' },
+  { id: 'd', n: 'Javier (regalo)', canal: 'REGALO', que: 'Vale regalo', col: 1, sig: 'Respuesta lista: 50, 70 o 95 €' },
+  { id: 'e', n: 'Lorena', canal: 'LASER', que: 'Bono 3 sesiones', col: 1, sig: 'Respuesta lista con la valoración' },
+  { id: 'f', n: 'Sara M.', canal: 'REGALO', que: 'Limpieza con vale', col: 2, sig: CPID[6].prox === 0 ? "Viene hoy con su vale" : `Cita ${fCorta(diasA(CPID[6].prox))}` },
+  { id: 'g', n: 'Rocío F.', canal: 'CEJAS', que: 'Microblading', col: 3, sig: 'Repaso a la vuelta de vacaciones' },
+  { id: 'h', n: 'Noelia C.', canal: 'LASER', que: 'Láser Total', col: 3, sig: 'Segunda sesión: escribirle' },
+  { id: 'i', n: 'David P.', canal: 'MAPS', que: 'Cejas + limpieza', col: 3, sig: 'Escribirle en enero' },
+  { id: 'j', n: 'Antonio G.', canal: 'LASER', que: 'Bono láser hombre', col: 4, sig: 'Compró el bono de 3' }
+];
+const COLS = ['Nuevas', 'Hablando', 'Con cita', 'Vino una vez', 'Repite o con bono'];
+function pintaKanban() {
+  $('#kanban').innerHTML = COLS.map((t, i) => {
+    const L = LEADS.filter(l => l.col === i);
+    return `<div class="col" data-col="${i}"><h3>${t}<span class="n">${L.length}</span></h3>${L.map(l => `<div class="lead" draggable="true" data-lead="${l.id}"><b>${esc(l.n)}</b><div class="meta"><span class="chip">${l.canal}</span><span class="chip champ">${esc(l.que)}</span></div><div class="sig">→ ${esc(l.sig)}</div><div class="mover">${i > 0 ? `<button class="btn peq" data-mv="${l.id}" data-d="-1" aria-label="Mover atrás">←</button>` : ''}${i < COLS.length - 1 ? `<button class="btn peq" data-mv="${l.id}" data-d="1" aria-label="Mover adelante">→</button>` : ''}</div></div>`).join('')}</div>`;
+  }).join('');
+}
+let arrastrando = null;
+$('#kanban').addEventListener('dragstart', e => { const l = e.target.closest('.lead'); if (!l) return; arrastrando = l.dataset.lead; l.classList.add('arrastra'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', arrastrando) } catch (_) { } });
+$('#kanban').addEventListener('dragend', () => { arrastrando = null; $$('.col', $('#kanban')).forEach(c => c.classList.remove('sobre')) });
+$('#kanban').addEventListener('dragover', e => { const c = e.target.closest('.col'); if (c && arrastrando) { e.preventDefault(); $$('.col', $('#kanban')).forEach(x => x.classList.toggle('sobre', x === c)) } });
+$('#kanban').addEventListener('drop', e => { const c = e.target.closest('.col'); if (!c || !arrastrando) return; e.preventDefault(); mueveLead(arrastrando, +c.dataset.col) });
+$('#kanban').addEventListener('click', e => { const b = e.target.closest('[data-mv]'); if (!b) return; const l = LEADS.find(x => x.id === b.dataset.mv); mueveLead(l.id, l.col + +b.dataset.d) });
+function mueveLead(id, col) {
+  const l = LEADS.find(x => x.id === id); if (!l || col < 0 || col >= COLS.length || l.col === col) { pintaKanban(); return }
+  l.col = col; pintaKanban();
+  aviso(col === 4 ? `¡${l.n} ya repite! 🎉` : `${l.n} → ${COLS[col]}`);
+}
+
+/* =========================================================
+   REDES (fotos reales de su Instagram, sin caras de clientas)
+   ========================================================= */
+const MED = { cejas: 'media/cejas-antes-despues.jpg', lift: 'media/lifting-pestanas.jpg', phi: 'media/microblading-phibrows.jpg', pico: 'media/pico-laser-cabina.jpg', limp: 'media/limpieza-facial-cartel.jpg', ana: 'media/testimonio-ana.jpg', alba: 'media/testimonio-alba.jpg', logo: 'media/logo-aysa.png' };
+const imgSt = k => k === 'logo' ? ' style="object-fit:contain;background:#fff;padding:10px"' : '';
+const PLAN = [
+  [{ img: 'cejas', t: 'Antes y después: cejas de una clienta, en 10 s', red: 'Reels · TikTok', k: 'CEJAS' }],
+  [{ img: 'alba', t: 'Lo que dice Alba de su lifting, leído por ti', red: 'Instagram · Facebook', k: 'CEJAS' }],
+  [{ img: 'lift', t: 'Lifting de pestañas: primero el resultado, luego el proceso', red: 'Reels · TikTok', k: 'CEJAS' }],
+  [{ img: 'logo', t: 'Estado: vales regalo de 50, 70 y 95 €', red: 'Estados de WhatsApp', k: 'REGALO' }, { img: 'limp', t: 'Limpieza facial antes de las cenas de Navidad', red: 'Instagram', k: 'PIEL' }],
+  [{ img: 'phi', t: 'PhiBrows: del diseño al resultado real', red: 'Instagram · TikTok', k: 'CEJAS' }],
+  [{ img: 'pico', t: 'El pico láser en tu cabina, de cerca', red: 'Reels · TikTok', k: 'PIEL' }],
+  [{ img: 'ana', t: '«Tratamientos vip a precios low cost»: la reseña de Ana', red: 'Instagram · Facebook', k: 'CEJAS' }]
+];
+const TAGS = { CEJAS: '#Microblading #CejasMotril #LiftingDePestañas', PIEL: '#FacialMotril #CuidadoDeLaPiel', REGALO: '#ValeRegalo #RegalosDeNavidad', LASER: '#DepilacionLaser #LaserMotril' };
+const pie = k => `En mi cabina de Salón Aysa te atiendo yo, Ángela, con más de 25 años de experiencia.\n\n📍 Calle Río Tajo, 9 · Motril\n💬 Escríbeme «${k}» al 615 20 13 42 y te cuento`;
+function pintaSemana() {
+  $('#semana').innerHTML = PLAN.map((ps, i) => {
+    const d = diasA(i), hoy = i === 0;
+    return `<div class="dia${hoy ? ' hoy' : ''}"><h4>${hoy ? 'Hoy' : fmt(d, { weekday: 'short' }).replace('.', '')}<span>${d.getDate()}</span></h4><div class="posts">${ps.map((p, k) => `<div class="post" tabindex="0" role="button" data-post="${i}-${k}"><img src="${MED[p.img]}" alt="" loading="lazy" width="200" height="266"${imgSt(p.img)}><div class="p-tx"><span class="red">${p.red}</span><b>${esc(p.t)}</b></div></div>`).join('') || '<div class="mini" style="padding:6px">Descanso</div>'}</div></div>`;
+  }).join('');
+}
+$('#semana').addEventListener('click', e => {
+  const p = e.target.closest('[data-post]'); if (!p) return;
+  const [i, k] = p.dataset.post.split('-').map(Number), post = PLAN[i][k];
+  const tx = `${post.t.replace(/^Estado: /, '')} ✨\n\n${pie(post.k)}\n\n#Motril #EsteticaMotril #CostaTropical ${TAGS[post.k]}`;
+  $('#hojaCaja').innerHTML = `<div class="cab-h"><span class="versal">${esc(post.red)}</span><button class="cerrar" data-cierra aria-label="Cerrar">×</button></div><div class="cuerpo-h"><img src="${MED[post.img]}" alt="" style="border-radius:16px;max-height:52vh;object-fit:${post.img === 'logo' ? 'contain;background:#fff' : 'cover'};width:100%"><h2 id="hojaTit">${esc(post.t)}</h2><div class="resultado-ia">${esc(tx)}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn prin" id="copiaPost">${ico('copy')}Copiar texto</button><a class="btn" href="https://business.facebook.com/latest/composer" target="_blank" rel="noopener">Abrir Meta Business Suite</a></div></div>`;
+  $('#copiaPost').onclick = () => copiar(tx, 'Texto copiado: pégalo en Meta Business Suite');
+  $('#hoja').classList.add('on'); document.body.style.overflow = 'hidden';
+});
+$('#copiaBio').addEventListener('click', () => copiar('Ángela Estévez · Estética avanzada en Motril ✨\nCejas, pestañas, láser y piel · +25 años\n💬 Escríbeme CEJAS al 615 20 13 42', 'Biografía copiada'));
+
+const VIDS = [
+  { img: 'cejas', t: 'Cejas: antes y después', d: 'Foto · Instagram', nota: 8, ok: ['El antes y después real es lo que más convence', 'Se ve el resultado sin filtros', 'Tu firma en la imagen'], mal: ['Es una foto fija: en vídeo llegaría a mucha más gente'], mas: ['Hazlo Reel de 8-10 s: antes, gesto y después', 'Texto arriba: «¿Cejas despobladas?»', 'Cierra con «Escríbeme CEJAS»'] },
+  { img: 'lift', t: 'Lifting de pestañas', d: 'Vídeo · Instagram', nota: 7.5, ok: ['Plano muy cercano: se ve el detalle', 'Vertical 9:16'], mal: ['Empieza lento: los 2 primeros segundos deciden si se queda'], mas: ['Empieza por el resultado y luego el proceso', 'Subtítulos: casi todo el mundo lo ve sin sonido'] },
+  { img: 'phi', t: 'Microblading PhiBrows · resultado real', d: 'Foto · Instagram', nota: 7, ok: ['«Resultado real»: da confianza', 'Se ve la marca PhiBrows'], mal: ['Mucho texto pequeño dentro de la imagen', 'Tu destacada se llama «Microblanding», con errata'], mas: ['Cuéntalo tú a cámara en 20 s: cómo es, cuánto cuesta, si molesta', 'Corrige el nombre de la destacada'] },
+  { img: 'pico', t: 'Pico láser en cabina', d: 'Vídeo · Instagram', nota: 6, ok: ['Se te ve trabajando: eso vende'], mal: ['No se entiende para qué es el tratamiento', 'Sin texto ni voz'], mas: ['Di en una frase para qué sirve (manchas, quitar pigmento de cejas)', 'Sin promesas: «cada piel es distinta, te lo valoro»'] }
+];
+function pintaVideos() {
+  $('#videos').innerHTML = VIDS.map((v, i) => `<button class="video" data-vid="${i}"><div class="cover"><img src="${MED[v.img]}" alt="" loading="lazy" width="300" height="433">${/Vídeo/.test(v.d) ? `<span class="play"><i>${ico('play', 20)}</i></span>` : ''}<span class="nota${v.nota < 7 ? ' media' : ''}">${String(v.nota).replace('.', ',')}</span></div><div class="v-tx"><b>${esc(v.t)}</b><span>${v.d}</span></div></button>`).join('');
+}
+$('#videos').addEventListener('click', e => {
+  const b = e.target.closest('[data-vid]'); if (!b) return;
+  const v = VIDS[+b.dataset.vid];
+  const li = (cl, m, a) => a.map(x => `<li class="${cl}"><span class="m">${m}</span>${esc(x)}</li>`).join('');
+  $('#hojaCaja').innerHTML = `<div class="cab-h"><span class="versal">Revisión de la publicación</span><button class="cerrar" data-cierra aria-label="Cerrar">×</button></div><div class="cuerpo-h"><div style="display:flex;gap:14px;align-items:center"><img src="${MED[v.img]}" alt="" style="width:90px;border-radius:12px;aspect-ratio:9/13;object-fit:cover"><div><h2 id="hojaTit">${esc(v.t)}</h2><div class="mini">${v.d}</div><div style="font:500 30px var(--serif);color:var(--champan-osc);margin-top:4px">${String(v.nota).replace('.', ',')}<span class="mini"> / 10</span></div></div></div>
+    <h3>Lo que funciona</h3><ul class="check">${li('si', '✓', v.ok)}</ul>${v.mal.length ? `<h3>Lo que frena</h3><ul class="check">${li('no', '!', v.mal)}</ul>` : ''}<h3>Para subir la nota</h3><ul class="check">${li('mas', '+', v.mas)}</ul>
+    <div class="nota-real"><span>🎬</span><div><b>¿Te lo montamos?</b> Mándanos el vídeo en bruto y te lo devolvemos con subtítulos, música y tu cierre con el logo AE.</div></div></div>`;
+  $('#hoja').classList.add('on'); document.body.style.overflow = 'hidden';
+});
+
+/* mejorar texto: plantilla de la demo (en la versión real, lo escribe la IA) */
+$('#mejorar').addEventListener('click', () => {
+  const o = $('#txOrig').value.trim(), red = $('#txRed').value;
+  const tema = /microblading|phibrows|ceja/i.test(o) ? 'microblading' : /lifting|pesta/i.test(o) ? 'lifting de pestañas' : /laminad/i.test(o) ? 'laminado de cejas' : /l[aá]ser|depil/i.test(o) ? 'depilación láser' : /limpieza|facial|piel/i.test(o) ? 'limpieza facial' : 'tratamiento';
+  const gancho = { microblading: '¿Cejas despobladas? Mira esto 👀', 'lifting de pestañas': '¿Pestañas rectas? Mira el antes y el después ✨', 'laminado de cejas': 'Cejas peinadas sin hacer nada por la mañana ✨', 'depilación láser': 'Empieza ahora y llega al verano con el láser avanzado ☀️', 'limpieza facial': 'Una hora solo para tu piel ✨', tratamiento: 'Hoy en mi cabina… ✨' }[tema];
+  const k = tema === 'depilación láser' ? 'LASER' : tema === 'limpieza facial' ? 'PIEL' : 'CEJAS';
+  const corto = red === 'Estado de WhatsApp';
+  const nuevo = corto ? `${gancho}\nHoy, ${tema} en la cabina. ¿Te apetece? Escríbeme «${k}» 💬`
+    : `${gancho}\n\nHoy, ${tema} a una clienta. Me encanta cómo ha quedado: natural y a su medida.\n\n${pie(k)} sin compromiso.${red === 'TikTok' ? '\n\n#microblading #cejas #motril #costatropical' : '\n\n#Motril #EsteticaMotril #CostaTropical ' + (TAGS[k] || '')}`;
+  const out = $('#txNuevo'); out.textContent = '';
+  let i = 0; const paso = () => { out.textContent = nuevo.slice(0, i += 4); if (i < nuevo.length) requestAnimationFrame(paso) }; RM ? out.textContent = nuevo : paso();
+  $('#txCheck').innerHTML = [['si', '✓', 'Empieza con una pregunta o un gancho'], ['si', '✓', `Llamada clara: la palabra «${k}»`], [PROHIBIDAS[0].test(nuevo) ? 'no' : 'si', PROHIBIDAS[0].test(nuevo) ? '!' : '✓', 'Sin prometer resultados en centímetros ni kilos'], [PROHIBIDAS[1].test(nuevo) ? 'no' : 'si', PROHIBIDAS[1].test(nuevo) ? '!' : '✓', 'Sin hablar de medicina estética'], ['mas', '+', red === 'TikTok' ? 'Dilo tú a cámara en los 2 primeros segundos' : 'Acompáñalo con el vídeo del antes y el después (sin cara de la clienta)']].map(([c, m, t]) => `<li class="${c}"><span class="m">${m}</span>${t}</li>`).join('');
+});
+$('#copiarTx').addEventListener('click', () => copiar($('#txNuevo').textContent));
+
+const IDEAS = [
+  ['navidad', 'Navidad', 'El vale regalo en 15 s', 'Tú preparando el sobre con tu logo: «50, 70 o 95 €, y ella elige». Cierra con «Escríbeme REGALO».', 'Parte de: tus vales con pago online'],
+  ['navidad', 'Navidad', 'Cejas listas para las fiestas', 'Un diseño o un laminado en 10 s, antes y después. «¿Te las dejo listas para Nochebuena?»', 'Parte de: tus antes y después de cejas'],
+  ['navidad', 'Navidad', 'Antes de la cena de empresa', 'Limpieza facial: «Llega a la cena con la piel limpita y luminosa».', 'Parte de: tu cartel de la limpieza facial'],
+  ['enero', 'Vacaciones y vuelta', 'Cierro del 10 al 24', 'Aviso cercano a cámara, con tu fecha de vuelta: «Reserva ya tu cita para el 25».', 'Va con el mensaje de vacaciones'],
+  ['enero', 'Vacaciones y vuelta', 'Vuelta de vacaciones: piel nueva', 'Dermaplaning o peeling para renovar la piel después de las fiestas.', 'Parte de: tus faciales Toskani y Arkana'],
+  ['enero', 'Vacaciones y vuelta', '«Ya estoy aquí»', 'Tú abriendo la cabina el lunes 25, en 8 s, con tu agenda de la semana.', 'Te pone cara: tu web aún no la tiene'],
+  ['sanvalentin', 'San Valentín', 'Mirada de San Valentín', 'Lifting + laminado a 60 €: antes y después del mismo ojo, sin cara.', 'Parte de: tu vídeo del lifting'],
+  ['sanvalentin', 'San Valentín', 'Regálale un vale', 'Para ellos que no saben qué regalar: «Ella elige y tú quedas genial».', 'Palabra REGALO'],
+  ['sanvalentin', 'San Valentín', 'Dos amigas, una cita', 'Lifting para las dos el mismo día. Palabra AMIGA.', 'Parte de: tus clientas fieles'],
+  ['primavera', 'Láser antes del verano', 'Empieza ahora, llega al verano', 'Las sesiones van cada 2 meses: si empiezas en marzo, en julio ya llevas 3. Bono de 3 sesiones a 245 €.', 'Palabra LASER'],
+  ['primavera', 'Láser antes del verano', '¿Molesta el láser?', 'Contesta tú a cámara en 20 s, con el SAPPHIRE de fondo.', 'Parte de: tu vídeo del pico láser'],
+  ['primavera', 'Láser antes del verano', 'Así es tu primera sesión', 'De la valoración al final, en 6 planos y sin caras.', 'Quita el miedo a la primera vez'],
+  ['siempre', 'Siempre funcionan', 'Antes y después de cejas', 'Uno por semana. Es lo que mejor haces y lo que más convence.', 'Parte de: tus fotos reales'],
+  ['siempre', 'Siempre funcionan', 'Del diseño al PhiBrows', 'Medir, dibujar y resultado: el proceso en 15 s.', 'Parte de: tu certificación PhiBrows'],
+  ['siempre', 'Siempre funcionan', '«¿Cuánto dura el microblading?»', 'Responde la pregunta que más te hacen, a cámara y en 20 s.', 'Te pone cara y voz'],
+  ['siempre', 'Siempre funcionan', 'Lee una reseña', 'Lee la de Alba o la de Ana y da las gracias. Cercano y creíble.', 'Parte de: tus diseños de testimonio'],
+  ['ellos', 'Para ellos', 'Cejas de hombre, 10 €', 'Un arreglo natural, que no se note: antes y después en 8 s.', 'Parte de: tu carta'],
+  ['ellos', 'Para ellos', 'Láser para ellos', 'Láser Total para hombres: piernas y brazos. Palabra LASER.', 'Parte de: tu promoción del Láser Total']
+];
+let filtroIdea = 'navidad';
+function pintaIdeas() {
+  const F = [['navidad', 'Navidad'], ['enero', 'Vacaciones y vuelta'], ['sanvalentin', 'San Valentín'], ['primavera', 'Láser antes del verano'], ['siempre', 'Siempre funcionan'], ['ellos', 'Para ellos']];
+  $('#filtrosIdeas').innerHTML = F.map(([k, t]) => `<button data-fi="${k}" class="${filtroIdea === k ? 'on' : ''}">${t}</button>`).join('');
+  $('#ideas').innerHTML = IDEAS.filter(i => i[0] === filtroIdea).map(([, tp, b, p, de]) => `<div class="idea"><span class="tipo">${tp}</span><b>${b}</b><p>${p}</p><span class="de-donde">${de}</span></div>`).join('');
+}
+$('#filtrosIdeas').addEventListener('click', e => { const b = e.target.closest('[data-fi]'); if (b) { filtroIdea = b.dataset.fi; pintaIdeas() } });
+
+/* =========================================================
+   CAMPAÑAS
+   ========================================================= */
+const TEMPS = [
+  { id: 'navidad', em: '🎄', t: 'Navidad: vales regalo', f: '1 dic – 6 ene', d: [12, 1, 1, 6], versal: 'Felices fiestas · Aysa', pill: 'Vales regalo · 50 · 70 · 95 €', ofe: 'vales regalo de 50, 70 y 95 €', ofeSub: 'Con pago online. Se quita solo el 7 de enero.',
+    web: 'Vales regalo de 50, 70 y 95 € destacados arriba, con pago online. Se quitan solos el 7 de enero.', wa: '¡Hola! ❤️ ¿Te falta algún regalo? Tengo vales de 50, 70 y 95 € para que elija lo que más le apetezca: cejas, pestañas, un facial… Te lo preparo en bonito o lo compras en mi web. ¡Un besito! 😘', post: 'Reel del vale regalo + estados con los tres importes. Palabra REGALO.', ad: 'Vales regalo · 15 km alrededor de Motril · hasta el 5 de enero.' },
+  { id: 'vacaciones', em: '🏖️', t: 'Vacaciones', f: '10 – 24 ene 2027', d: [1, 10, 1, 24], versal: 'Vuelvo el 25 de enero', pill: 'Reserva ya tu vuelta', ofe: 'aviso de vacaciones', ofeSub: 'Franja pequeña arriba, sin tapar la web.',
+    web: 'Una franja pequeña arriba, no una ventana que tape la web: «Vuelvo el lunes 25 de enero. Puedes reservar ya».', wa: 'Mensaje de vacaciones (texto fijo, lo apruebas tú):\n«¡Hola! ❤️ Estoy de vacaciones hasta el 24 de enero. El lunes 25 vuelvo a la cabina y te contesto en cuanto llegue. Si quieres, déjame dicho qué te quieres hacer y te guardo hueco. ¡Un besito! 😘 Ángela»', post: 'Aviso el 7 de enero y recordatorio el 9: «Cierro del 10 al 24, reserva ya tu vuelta».', ad: 'Sin anuncio: no hay quien atienda.' },
+  { id: 'vuelta', em: '✨', t: 'Vuelta de vacaciones: piel nueva', f: 'desde el 25 ene', d: [1, 25, 2, 28], versal: 'Ya estoy de vuelta', pill: 'Faciales · piel nueva', ofe: 'faciales de renovación', ofeSub: 'Dermaplaning, peelings y limpieza.',
+    web: 'Faciales de renovación destacados: dermaplaning, peelings y limpieza facial.', wa: '¡Ya estoy de vuelta! ✨ Después de las fiestas la piel lo nota: te preparo una limpieza o un peeling para empezar el año con la piel nueva. ¿Te guardo hueco? ¡Un besito! 😘', post: 'Tú a cámara: «Ya estoy aquí» + un antes y después de cejas.', ad: 'Faciales · mujeres de 25 a 60 · 15 km.' },
+  { id: 'sanvalentin', em: '💗', t: 'San Valentín', f: '1 – 14 feb', d: [2, 1, 2, 14], versal: 'San Valentín · Aysa', pill: 'Lifting + laminado · 60 €', ofe: 'lifting + laminado a 60 €', ofeSub: 'Se quita solo el 15 de febrero.',
+    web: 'Lifting + laminado a 60 € destacado, y los vales regalo para quien quiera regalar.', wa: '💗 Para San Valentín, mirada de diez: lifting de pestañas + laminado de cejas juntos por 60 €. ¿Te guardo hueco antes del 14? ¡Un besito! 😘', post: 'Antes y después del lifting + laminado (sin cara).', ad: 'Lifting + laminado · 15 km · palabra CEJAS.' },
+  { id: 'primavera', em: '🌸', t: 'Láser antes del verano', f: '1 mar – 15 may', d: [3, 1, 5, 15], versal: 'Empieza ya el láser', pill: 'Bono 3 sesiones · 245 €', ofe: 'bono de 3 sesiones de láser a 245 €', ofeSub: 'En vez de 297 €. Sesiones cada 2 meses.',
+    web: 'Bono de 3 sesiones del Láser Total por 245 € (en vez de 297 €), con la explicación de por qué hay que empezar ya: una sesión cada 2 meses.', wa: '🌸 Si quieres llegar al verano con el láser avanzado, este es el momento: las sesiones van cada 2 meses. Bono de 3 sesiones del Láser Total por 245 € (en vez de 297 €). ¿Te hago la valoración? ¡Un besito! 😘', post: '«Empieza ahora, llega al verano» + «¿Molesta el láser?» contestado por ti.', ad: 'Anuncio LASER · mujeres y hombres de 20 a 50 · 15 km.' },
+  { id: 'madre', em: '🌷', t: 'Día de la Madre', f: '15 abr – 2 may', d: [4, 15, 5, 2], versal: 'Para mamá', pill: 'Vales regalo · 50 · 70 · 95 €', ofe: 'vales regalo para el Día de la Madre', ofeSub: 'Hasta el 2 de mayo.',
+    web: 'Vales regalo para madres, con pago online.', wa: '🌷 ¿Y si este año le regalas a tu madre un rato para ella? Vales de 50, 70 y 95 €. ¡Un besito! 😘', post: 'Reel de hijas que regalan a sus madres (con permiso).', ad: 'Vales regalo · hijas e hijos de 25 a 45 · 15 km.' },
+  { id: 'verano', em: '☀️', t: 'Mirada de verano', f: '15 jun – 31 ago', d: [6, 15, 8, 31], versal: 'Verano · Aysa', pill: 'Lifting de pestañas · 38 €', ofe: 'lifting de pestañas', ofeSub: 'Sin rímel en la playa.',
+    web: 'Lifting de pestañas y laminado destacados: la mirada lista sin maquillaje en la playa.', wa: '☀️ Este verano, playa sin rímel: lifting de pestañas por 38 €. ¿Te guardo hueco? 😘', post: 'Lifting en 10 s con la playa de Poniente de fondo (tu foto, no de banco).', ad: 'Lifting · 15 km · turistas de la costa.' },
+  { id: 'siempre', em: '💫', t: 'Siempre: microblading y cejas', f: 'todo el año', d: [1, 1, 12, 31], versal: 'Ángela Estévez', pill: 'Microblading · 250 € con repaso', ofe: 'microblading y cejas', ofeSub: 'Tus antes y después reales.',
+    web: 'Antes y después reales de cejas en la portada, y el microblading pelo a pelo (250 €, repaso incluido) siempre visible.', wa: 'Para quien preguntó por cejas y no reservó: «¿Te vienes a hacer el diseño sin compromiso?»', post: 'Un antes y después de cejas a la semana, en Reels y TikTok.', ad: 'Anuncio CEJAS · Instagram · 10 km · 3-5 € al día.' }
+];
+const enTemp = t => { const m = HOY.getMonth() + 1, d = HOY.getDate(), v = m * 100 + d, a = t.d[0] * 100 + t.d[1], b = t.d[2] * 100 + t.d[3]; return a <= b ? v >= a && v <= b : v >= a || v <= b };
+let tempSel = (TEMPS.find(t => t.id !== 'siempre' && enTemp(t)) || TEMPS[TEMPS.length - 1]).id;
+function pintaAnio() {
+  $('#anio').innerHTML = TEMPS.map(t => { const act = enTemp(t); return `<button class="temp${act ? ' activa' : ''}${tempSel === t.id ? ' sel' : ''}" data-temp="${t.id}" aria-pressed="${tempSel === t.id}"><span class="em">${t.em}</span><b>${t.t}</b><span>${t.f}</span>${act ? '<span class="chip acento">En marcha</span>' : ''}</button>` }).join('');
+  const t = TEMPS.find(x => x.id === tempSel);
+  $('#campDet').innerHTML = `<div class="cab-t"><span style="font-size:28px">${t.em}</span><div><div class="versal">${t.f}</div><h2>${t.t}</h2></div><span class="der">${enTemp(t) ? '<span class="chip acento">En marcha</span>' : '<span class="chip">Preparada</span>'}</span></div>
+    <div class="piezas">
+      <div class="pieza"><div class="cab-t">${ico('web', 18)} Tu web</div><p>${esc(t.web)}</p></div>
+      <div class="pieza"><div class="cab-t"><svg width="18" height="18" style="color:var(--wa)"><use href="#i-wa"/></svg> ${t.id === 'vacaciones' ? 'Lo que contesta en esos días' : 'Mensaje a tus clientas (con permiso)'}</div><p>${esc(t.wa)}</p></div>
+      <div class="pieza"><div class="cab-t">${ico('redes', 18)} Publicaciones</div><p>${esc(t.post)}</p></div>
+      <div class="pieza"><div class="cab-t">${ico('mk', 18)} Anuncio</div><p>${esc(t.ad)}</p></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" data-copia-wa>${ico('copy')}Copiar mensaje</button>${enTemp(t) ? '' : '<button class="btn prin" data-aviso="Demo: quedaría programada para que se encienda sola en su fecha.">Programar</button>'}</div>
+    ${t.id === 'navidad' ? '<div class="mini" style="margin-top:10px">Tu web cambia sola: el 7 de enero se quitan los vales destacados sin que hagas nada.</div>' : ''}
+    ${t.id === 'vacaciones' ? '<div class="mini" style="margin-top:10px">Es un texto fijo que apruebas tú antes de irte; el asistente no improvisa nada ni da citas por su cuenta. Al volver, te espera la lista de quién escribió.</div>' : ''}`;
+}
+$('#anio').addEventListener('click', e => { const b = e.target.closest('[data-temp]'); if (b) { tempSel = b.dataset.temp; pintaAnio() } });
+$('#campDet').addEventListener('click', e => { if (e.target.closest('[data-copia-wa]')) copiar(TEMPS.find(x => x.id === tempSel).wa.replace(/^Mensaje de vacaciones[^\n]*\n/, '').replace(/^«|»$/g, ''), 'Mensaje copiado') });
+
+/* promoción */
+const PTRAT = [['limpieza', 'Limpieza facial', 70], ['lift-lam', 'Lifting + laminado', 60], ['microblading', 'Microblading pelo a pelo (repaso incluido)', 250], ['l-total', 'Láser Total Aysa · cuerpo completo', 99], ['dermaplaning', 'Dermaplaning', 60], ['luxe', 'Ritual Luxe Skin con PDRN', 140]];
+$('#pTrat').innerHTML = PTRAT.map(([k, t, p]) => `<option value="${k}" data-p="${p}">${t}</option>`).join('');
+$('#pTrat').value = 'limpieza';
+$('#pFin').value = (() => { const d = diasA(30); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` })();
+function pintaPromo() {
+  const o = $('#pTrat').selectedOptions[0], nombre = o.textContent, pr = +$('#pPrecio').value || 0, base = +o.dataset.p;
+  const fin = $('#pFin').value ? new Date($('#pFin').value + 'T12:00') : null;
+  const para = $('#pPara').value, frase = $('#pFrase').value.trim();
+  $('#promoPrev').innerHTML = `<span class="versal">${esc(frase || 'Promoción')}</span><h3>${esc(nombre)}</h3>${pr < base ? `<div class="antes">Antes ${base} €</div>` : ''}<div class="precio">${pr} €</div><div class="hasta">${fin ? 'Hasta el ' + fmt(fin, { day: 'numeric', month: 'long' }) : ''}${para === 'nuevas' ? ' · Para tu primera vez' : ''}</div><span class="pill">Lo quiero · WhatsApp</span>${pr > base ? '<div class="mini" style="margin-top:10px;color:var(--aviso)">Ojo: es más caro que en tu carta (' + base + ' €).</div>' : ''}`;
+  $('#pParaTx').textContent = { nuevas: 'quien te escriba', todas: 'tus clientas (con permiso)', dormidas: 'quienes no vienen hace más de 2 meses' }[para];
+  const n = { nuevas: 'quien escriba', todas: CLI.filter(c => c.perm.com).length + ' clientas', dormidas: CLI.filter(c => c.perm.com && dormida(c)).length + ' clientas' }[para];
+  const nm = nombre.charAt(0).toLowerCase() + nombre.slice(1);
+  $('#pMsg').textContent = `${para === 'dormidas' ? '¡Hola! Hace tiempo que no te veo y te echo de menos ❤️ ' : '¡Hola! ✨ '}${frase ? frase + ': ' : ''}${nm} a ${pr} €${fin ? ' hasta el ' + fmt(fin, { day: 'numeric', month: 'long' }) : ''}. ¿Te guardo un hueco? ¡Un besito! 😘\n\n(Se prepara uno a uno para ${n}, y lo mandas tú. Quien no aceptó promociones no lo recibe.)`;
+}
+['pTrat', 'pPrecio', 'pFin', 'pPara', 'pFrase'].forEach(id => $('#' + id).addEventListener('input', pintaPromo));
+$('#pCopiar').addEventListener('click', () => copiar($('#pMsg').textContent.split('\n\n(')[0], 'Mensaje copiado'));
+
+/* calculadora de anuncios (orientativa) */
+function pintaAnuncio() {
+  const dia = +$('#aDia').value, dias = +$('#aDias').value, km = +$('#aKm').value, tot = dia * dias;
+  $('#aDiaO').textContent = dia + ' €'; $('#aDiasO').textContent = dias; $('#aKmO').textContent = km + ' km';
+  $('#aZona').textContent = km <= 10 ? 'Motril, Puerto de Motril, Varadero, Torrenueva Costa y Salobreña.' : km <= 20 ? 'Motril, Salobreña, Almuñécar, Calahonda, Molvízar y Vélez de Benaudalla.' : km <= 30 ? 'Toda la Costa Tropical: de La Herradura a Castell de Ferro.' : 'Costa Tropical, Valle de Lecrín y la Alpujarra baja (Órgiva).';
+  const lo = Math.round(tot / 15), hi = Math.round(tot / 8);
+  const c = n => Math.round(n * .38 * .8);
+  $('#aCalc').innerHTML = `<div><small>Inviertes</small><b>${tot} €</b></div><div><small>Conversaciones</small><b>${lo}–${hi}</b></div><div><small>Vendrían</small><b>${c(lo)}–${c(hi)}</b></div><div><small>Cada clienta te cuesta</small><b>${c(hi) ? Math.round(tot / c(hi)) : '—'}–${c(lo) ? Math.round(tot / c(lo)) : '—'} €</b></div>`;
+}
+['aDia', 'aDias', 'aKm'].forEach(id => $('#' + id).addEventListener('input', pintaAnuncio));
+
+/* =========================================================
+   RESEÑAS (ejemplos inventados; cifras de Google, reales)
+   ========================================================= */
+const RES = [
+  { id: 1, n: 'Clienta de ejemplo A', e: 5, h: 'hace 2 días', t: 'Me hice el lifting y el laminado y estoy encantada. Ángela es un amor y se nota que tiene muchísima experiencia.', resp: null,
+    prop: '¡Muchísimas gracias! ❤️ Me alegro un montón de que estés tan contenta con tu lifting y tu laminado. ¡Te espero para el próximo! ¡Un besito! 😘\nÁngela' },
+  { id: 2, n: 'Clienta de ejemplo B', e: 5, h: 'hace 5 días', t: 'Primera sesión de láser y muy bien. Todo muy limpio y te explica cada paso con paciencia.', resp: null,
+    prop: '¡Gracias de corazón! 🥰 Qué alegría que tu primera sesión fuera tan bien. Nos vemos en la siguiente. ¡Un besito! 😘\nÁngela' },
+  { id: 3, n: 'Clienta de ejemplo C', e: 5, h: 'hace 1 semana', t: 'La mejor clínica de medicina estética de Motril. Mi piel está mucho mejor después del tratamiento.', resp: null, ojo: 'La reseña dice «clínica de medicina estética». Tu respuesta no lo repite: eres un centro de estética.',
+    prop: '¡Muchísimas gracias por tus palabras! ❤️ Me alegro un montón de que estés tan contenta con tu piel. En mi cabina te cuido con todo el cariño del mundo. ¡Un besito! 😘\nÁngela' },
+  { id: 4, n: 'Cliente de ejemplo D', e: 4, h: 'hace 2 semanas', t: 'Muy buen trato y el diseño de cejas perfecto. Le pongo 4 porque me costó encontrar la cabina dentro de la peluquería.', resp: null,
+    prop: '¡Gracias por venir y por contármelo! 😊 Tienes toda la razón: mi cabina está dentro de Salón Aysa, en la Calle Río Tajo, 9 (bajos del edificio Zafiro). Lo voy a poner más claro en Google y en la web. ¡Te espero para la próxima!\nÁngela' },
+  { id: 5, n: 'Clienta de ejemplo E', e: 5, h: 'hace 3 semanas', t: 'Me regalaron un vale y me hice la limpieza facial. Repetiré seguro.', resp: '¡Qué ilusión leerte! 🎁 Gracias por venir. ¡Te espero pronto! ¡Un besito! 😘\nÁngela' }
+];
+/* filtro de lo que nunca se publica: promesas de resultados, salud/medicina, regalos a cambio */
+const PROHIBIDAS = [
+  /\bcm\b|cent[ií]metro|kilo|\bkg\b|adelgaz|para siempre|garantiz/i,
+  /m[eé]dic|cl[ií]nic|diagn[oó]stic|enfermedad|embaraz|medicaci|lesi[oó]n|herida|inyect/i,
+  /descuento|regalo a cambio|gratis si|a cambio de/i
+];
+function revisa(t) {
+  return [
+    [!PROHIBIDAS[0].test(t), 'Sin promesas de resultados'],
+    [!PROHIBIDAS[1].test(t), 'Sin salud ni «medicina estética»'],
+    [!PROHIBIDAS[2].test(t), 'Sin regalos a cambio'],
+    [/[aá]ngela/i.test(t), 'Firmada por ti'],
+    [t.length < 600, 'Corta']
+  ];
+}
+let filtroRes = 'pend';
+function pintaRes() {
+  const sin = RES.filter(r => !r.resp).length;
+  $('#filtrosRes').innerHTML = [['pend', 'Sin contestar', sin], ['todas', 'Todas', RES.length]].map(([k, t, n]) => `<button data-fr="${k}" class="${filtroRes === k ? 'on' : ''}">${t}<span class="n">${n}</span></button>`).join('');
+  const L = RES.filter(r => filtroRes === 'todas' || !r.resp);
+  $('#listaRes').innerHTML = L.map(r => `<article class="resena"><div class="cab-r"><span class="ini b">${r.n.slice(-1)}</span><div><b>${esc(r.n)}</b><div class="estrellas" aria-label="${r.e} estrellas">${'★'.repeat(r.e)}<span style="color:#DCCFBD">${'★'.repeat(5 - r.e)}</span></div></div><span class="der mini">${r.h}</span></div><p>${esc(r.t)}</p>
+    ${r.ojo && !r.resp ? `<p class="ojo">⚠️ ${esc(r.ojo)}</p>` : ''}
+    ${r.resp ? `<div class="resp"><span class="versal" style="display:block;margin-bottom:4px">Tu respuesta</span>${esc(r.resp)}</div>` : `<div class="resp"><span class="versal" style="display:flex;gap:6px;align-items:center;margin-bottom:4px">${ico('ia', 12)} Respuesta propuesta</span><textarea data-rt="${r.id}" aria-label="Respuesta">${esc(r.prop)}</textarea></div><div class="revision" data-rv="${r.id}"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn prin peq" data-rcop="${r.id}">${ico('copy')}Copiar para Google</button><button class="btn peq" data-rpub="${r.id}">Ya la he publicado</button></div>`}</article>`).join('') || '<p class="suave">¡Todas contestadas! 🎉</p>';
+  $$('[data-rt]').forEach(t => { const f = () => pintaRev(t.dataset.rt, t.value); t.addEventListener('input', f); f() });
+  const total = 10;
+  $('#objBar').style.width = '0'; requestAnimationFrame(() => setTimeout(() => $('#objBar').style.width = total / 50 * 100 + '%', 60));
+  $('#objTx').textContent = `Tienes ${total} · faltan ${50 - total}. A 4 por semana, unas 10 semanas de trabajo.`;
+  barras($('#barComp'), [['Violeta Carvajal', 336], ['MUSG Belleza y Agua', 205], ['Mª Ángeles Herrera', 167], ['Flavia Domínguez', 100], ['Salón Aysa (la peluquería)', 94, 'Misma dirección: ahí están tus reseñas antiguas'], ['Natursthetic', 92], ['Tú · Estética Aysa', 10, 'Objetivo: 50', 1]]);
+  pintaMsgRes();
+  SECC[6].n = sin; pintaNav();
+}
+function pintaRev(id, t) {
+  const ok = revisa(t), el = $(`[data-rv="${id}"]`); if (!el) return;
+  el.innerHTML = ok.map(([b, x]) => `<span class="chip ${b ? 'bien' : 'alerta'}">${b ? '✓' : '!'} ${x}</span>`).join('');
+  const bien = ok.slice(0, 3).every(x => x[0]); [`[data-rpub="${id}"]`, `[data-rcop="${id}"]`].forEach(s => { const b = $(s); if (b) b.disabled = !bien });
+}
+$('#filtrosRes').addEventListener('click', e => { const b = e.target.closest('[data-fr]'); if (b) { filtroRes = b.dataset.fr; pintaRes() } });
+$('#listaRes').addEventListener('click', e => {
+  const p = e.target.closest('[data-rpub]'), c = e.target.closest('[data-rcop]');
+  if (c) copiar($(`[data-rt="${c.dataset.rcop}"]`).value, 'Copiado: pégalo en tu ficha de Google');
+  if (p) {
+    const r = RES.find(x => x.id === +p.dataset.rpub); const t = $(`[data-rt="${r.id}"]`).value.trim();
+    if (!confirm('¿Ya has pegado esta respuesta en Google?\n\n' + t)) return;
+    r.resp = t; pintaRes(); pintaHoy(); aviso('Apuntada como contestada');
+  }
+});
+/* mensaje para pedir reseña tras la cita */
+function pintaMsgRes() {
+  const nom = ($('#rNom').value || '').trim() || 'guapa', tr = $('#rTrat').value;
+  const plural = /^(cejas|pestañas)$/.test(tr);
+  const art = plural ? 'tus ' : 'tu ';
+  $('#rMsg').textContent = `¡Muchísimas gracias por venir, ${nom}! ❤️ Me alegro un montón de que te ${plural ? 'hayan' : 'haya'} gustado ${art}${tr}.\nSi te apetece, me ayudarías muchísimo dejando tu opinión en Google, en la ficha de mi estética (no la de la peluquería): [enlace a tu ficha de estética]\n¡Un besito! 😘\nÁngela`;
+}
+['rNom', 'rTrat'].forEach(id => $('#' + id).addEventListener('input', pintaMsgRes));
+$('#rCopia').addEventListener('click', () => copiar($('#rMsg').textContent, 'Copiado: pégalo en su chat de WhatsApp y envíalo tú'));
+/* QR decorativo (no lleva a ningún sitio en la demo) */
+(function qr() {
+  const s = $('#qrRes'); let r = 7; const sq = (x, y, w, f) => `<rect x="${x}" y="${y}" width="${w}" height="${w}" fill="${f}"/>`;
+  let o = '';
+  const ojo = (x, y) => sq(x, y, 7, '#3B2F2A') + sq(x + 1, y + 1, 5, '#fff') + sq(x + 2, y + 2, 3, '#3B2F2A');
+  for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) { if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20)) continue; r = (r * 1103515245 + 12345) & 0x7fffffff; if (r % 100 < 47) o += sq(x, y, 1, '#3B2F2A') }
+  s.innerHTML = o + ojo(0, 0) + ojo(22, 0) + ojo(0, 22);
+})();
+
+/* =========================================================
+   ARRANQUE
+   ========================================================= */
+ENTRA.hoy = pintaHoy;
+ENTRA.clientes = pintaCli;
+ENTRA.captacion = pintaCaptacion;
+ENTRA.redes = () => { pintaSemana(); pintaVideos(); pintaIdeas(); $('#semSinPub').textContent = SEM_SIN_PUB };
+ENTRA['m-auto'] = pintaAutos;
+ENTRA.campanas = () => { pintaAnio(); pintaPromo(); pintaAnuncio() };
+ENTRA.resenas = pintaRes;
+pintaTono(); pintaAutos();
+pintaHoy();
+ir((location.hash || '#hoy').slice(1), true);
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== actual) ir(h, true) });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estética Avanzada Aysa · Ángela Estévez · Motril (demo)</title>
+<meta name="description" content="Demo de propuesta: web nueva para Estética Avanzada Aysa, Motril.">
+<link rel="icon" href="../media/logo-aysa.png">
+<style>
+@font-face{font-family:"Playfair";src:url(../media/fuentes/playfair-display-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Playfair";src:url(../media/fuentes/playfair-display-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../media/fuentes/montserrat-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Allura";src:url(../media/fuentes/allura-normal.woff2) format("woff2");font-display:swap}
+:root{
+  --marfil:#F7F2EA;--hueso:#EFE6D8;--arena:#E4D6C2;--salvia:#8E9A7E;--salvia-o:#5F6B52;--salvia-c:#DDE2D3;
+  --espresso:#3B2F2A;--cacao:#6B5448;--champan:#C9A97A;--champan-o:#A9874F;--rosa:#E8CFC3;
+  --pest:38px;--cab:72px;--radio:22px;
+  --serif:"Playfair",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif;--firma:"Allura",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--pest) + var(--cab) + 10px)}
+body{margin:0;background:var(--marfil);color:var(--espresso);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+em{font-style:italic;color:var(--salvia-o)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Pestañas comunes */
+.pestanas{position:fixed;top:0;left:0;right:0;height:var(--pest);z-index:120;display:flex;align-items:center;justify-content:center;gap:4px;background:#2A221E;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.pestanas a{color:#CDBFAF;text-decoration:none;padding:8px 14px;border-radius:99px}
+.pestanas a[aria-current]{background:var(--champan);color:#2A221E}
+.pestanas .demo{position:absolute;right:14px;color:#8F8175;font-weight:500;text-transform:none;letter-spacing:0}
+@media(max-width:640px){.pestanas .demo{display:none}.pestanas a{padding:8px 10px}}
+
+/* Cabecera */
+.cab{position:fixed;top:var(--pest);left:0;right:0;height:var(--cab);z-index:110;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);transition:background .4s,box-shadow .4s}
+.cab.solida{background:rgba(247,242,234,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(59,47,42,.08)}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:52px;height:52px}
+.marca b{display:block;font:500 15px/1.1 var(--serif);letter-spacing:.02em}
+.marca small{display:block;font:600 9.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--cacao)}
+.menu{display:flex;gap:26px;font:500 13px/1 var(--sans);letter-spacing:.04em}
+.menu a{text-decoration:none;position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--champan-o);transition:right .35s}
+.menu a:hover::after{right:0}
+.acc{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:14px 24px;font:600 13px/1 var(--sans);letter-spacing:.06em;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--espresso);color:var(--marfil);box-shadow:0 10px 24px -12px rgba(59,47,42,.6)}
+.btn-s{background:transparent;color:var(--espresso);box-shadow:inset 0 0 0 1px rgba(59,47,42,.35)}
+.btn-v{background:var(--salvia-o);color:#fff}
+.btn svg{width:18px;height:18px}
+.musica{width:42px;height:42px;border-radius:50%;border:1px solid rgba(59,47,42,.2);background:transparent;display:grid;place-items:center}
+.musica svg{width:18px}
+.musica[aria-pressed=true]{background:var(--salvia-c)}
+.hamb{display:none;width:44px;height:44px;border:0;background:transparent}
+@media(max-width:980px){.menu{display:none}.hamb{display:grid;place-items:center}.acc .btn{display:none}
+  .menu.abierto{display:flex;position:fixed;top:calc(var(--pest) + var(--cab));left:0;right:0;flex-direction:column;gap:0;background:var(--marfil);padding:10px 24px 24px;box-shadow:0 20px 40px -20px rgba(0,0,0,.25)}
+  .menu.abierto a{padding:16px 0;border-bottom:1px solid var(--arena);font-size:16px}}
+
+/* Cinta de temporada */
+.cinta{position:relative;z-index:5;margin-top:calc(var(--pest) + var(--cab));background:var(--espresso);color:var(--marfil);text-align:center;padding:11px 16px;font:500 13px/1.4 var(--sans);letter-spacing:.03em}
+.cinta a{color:var(--champan);font-weight:700}
+
+/* Portada */
+.portada{position:relative;min-height:calc(100vh - var(--pest) - var(--cab) - 42px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:40px clamp(18px,5vw,72px) 70px;overflow:hidden}
+.portada::before{content:"";position:absolute;width:780px;height:780px;right:-200px;top:-160px;border-radius:50%;background:radial-gradient(circle,var(--hueso) 0,rgba(239,230,216,0) 70%)}
+.port-t{position:relative}
+.antetitulo{font:600 11px/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--salvia-o);display:flex;align-items:center;gap:14px}
+.antetitulo::before{content:"";width:38px;height:1px;background:var(--champan-o)}
+.portada h1{font-size:clamp(44px,6.4vw,92px);margin:22px 0 10px;letter-spacing:-.01em}
+.portada h1 em{display:block}
+.firma{font:400 clamp(34px,4vw,52px)/1 var(--firma);color:var(--champan-o);margin:4px 0 18px}
+.port-t p{max-width:520px;font-size:17px;color:var(--cacao)}
+.port-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.datos{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.datos div{border-left:1px solid var(--champan);padding-left:14px}
+.datos b{display:block;font:400 30px/1 var(--serif)}
+.datos span{font:600 10.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cacao)}
+.lienzo{position:relative;aspect-ratio:1/1;max-width:560px;justify-self:center;width:100%}
+.lienzo .disco{position:absolute;inset:4%;border-radius:50%;background:linear-gradient(160deg,#FBF8F3,var(--hueso));box-shadow:0 40px 80px -40px rgba(59,47,42,.35),inset 0 0 0 1px rgba(201,169,122,.35)}
+.lienzo .anillo{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(169,135,79,.35);animation:gira 80s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.lienzo svg.ceja{position:absolute;inset:14% 8% auto;width:84%;overflow:visible}
+.lienzo .pie{position:absolute;left:0;right:0;bottom:16%;text-align:center}
+.lienzo .pie small{display:block;font:600 10px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--cacao)}
+.lienzo .pie button{margin-top:10px;border:0;background:transparent;font:600 12px var(--sans);color:var(--salvia-o);text-decoration:underline;text-underline-offset:4px}
+.lienzo .ojo{position:absolute;left:22%;right:22%;top:47%;height:22%}
+.etq{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px -16px rgba(59,47,42,.45);font:500 12px/1.35 var(--sans)}
+.etq b{display:block;font:500 15px var(--serif)}
+.etq.e1{left:-2%;top:62%}.etq.e2{right:0;top:12%}
+@media(max-width:900px){.portada{grid-template-columns:1fr;padding-top:26px}.lienzo{max-width:360px}.etq{font-size:11px;padding:8px 11px}.etq b{font-size:13px}.etq.e1{left:0}}
+
+/* Secciones */
+section{position:relative}
+.sec{padding:clamp(70px,9vw,120px) clamp(18px,5vw,72px)}
+.cabsec{max-width:760px;margin-bottom:48px}
+.cabsec .num{font:400 15px var(--serif);font-style:italic;color:var(--champan-o)}
+.cabsec h2{font-size:clamp(34px,4.4vw,60px);margin:10px 0 16px}
+.cabsec p{color:var(--cacao);font-size:17px;margin:0}
+.centro{margin-left:auto;margin-right:auto;text-align:center}
+.oscura{background:var(--espresso);color:var(--marfil)}
+.oscura .cabsec p,.oscura p{color:#D8CBBD}
+.oscura em{color:var(--champan)}
+.hueso{background:var(--hueso)}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rev.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.lienzo .anillo{animation:none}}
+
+/* Cuatro mundos */
+.mundos{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.mundo{position:relative;border-radius:var(--radio);overflow:hidden;aspect-ratio:3/4.2;text-decoration:none;color:#fff;isolation:isolate}
+.mundo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease;z-index:-2}
+.mundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,33,28,0) 40%,rgba(43,33,28,.82));z-index:-1}
+.mundo:hover img{transform:scale(1.07)}
+.mundo div{position:absolute;left:18px;right:18px;bottom:18px}
+.mundo b{font:400 25px/1.05 var(--serif);display:block}
+.mundo div span{display:block;font:500 13px/1.35 var(--sans);opacity:.9;margin-top:4px}
+.mundo .real{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.9);color:var(--espresso);font:700 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:99px}
+@media(max-width:1000px){.mundos{grid-template-columns:repeat(2,1fr)}.mundo:first-child{grid-column:span 2;aspect-ratio:16/10}}
+
+/* Resultados */
+.res-g{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+.compara{position:relative;border-radius:var(--radio);overflow:hidden;aspect-ratio:816/470;user-select:none;touch-action:pan-y;box-shadow:0 30px 60px -36px rgba(0,0,0,.6)}
+.compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compara .desp{clip-path:inset(0 0 0 var(--x,50%))}
+.compara .linea{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px)}
+.compara .tirador{position:absolute;top:50%;left:var(--x,50%);width:54px;height:54px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);color:var(--espresso);font-size:18px}
+.compara .r{position:absolute;bottom:14px;font:700 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;background:rgba(43,33,28,.75);color:#fff;padding:8px 12px;border-radius:99px}
+.compara .r.a{left:14px}.compara .r.d{right:14px}
+.compara input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.res-lado{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.res-lado figure{margin:0;border-radius:18px;overflow:hidden;background:#2C2420}
+.res-lado img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.res-lado figcaption{padding:12px 14px;font:500 12.5px/1.4 var(--sans);color:#D8CBBD}
+.res-lado figcaption b{display:block;color:#fff;font:400 17px var(--serif)}
+.aviso-res{margin-top:18px;font:500 12px/1.5 var(--sans);color:#B9AA9B}
+@media(max-width:900px){.res-g{grid-template-columns:1fr}}
+
+/* Test */
+.test{max-width:880px;margin:0 auto;background:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);box-shadow:0 40px 80px -50px rgba(59,47,42,.5)}
+.pasos{display:flex;gap:8px;margin-bottom:26px}
+.pasos i{flex:1;height:3px;border-radius:3px;background:var(--arena);transition:background .4s}
+.pasos i.on{background:var(--salvia-o)}
+.preg h3{font-size:clamp(24px,3vw,34px);margin-bottom:22px}
+.opc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.opc button{text-align:left;background:var(--marfil);border:1px solid var(--arena);border-radius:18px;padding:18px;transition:all .25s}
+.opc button:hover,.opc button:focus-visible{border-color:var(--salvia);background:var(--salvia-c);outline:none;transform:translateY(-2px)}
+.opc button b{display:block;font:500 17px/1.2 var(--serif);margin-bottom:4px}
+.opc button span{font-size:13px;color:var(--cacao)}
+.opc .ic{display:block;margin-bottom:10px;color:var(--champan-o)}
+.opc .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 22px}
+.rcard{border-radius:18px;background:var(--marfil);padding:20px;border:1px solid var(--arena)}
+.rcard small{font:700 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--salvia-o)}
+.rcard b{display:block;font:400 22px/1.15 var(--serif);margin:8px 0 6px}
+.rcard p{margin:0;font-size:14px;color:var(--cacao)}
+.rcard .pr{font:600 15px var(--sans);margin-top:10px;color:var(--espresso)}
+.test .volver{border:0;background:none;color:var(--cacao);text-decoration:underline;margin-left:12px}
+@media(max-width:640px){.result{grid-template-columns:1fr}}
+
+/* Láser */
+.laser{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.cuerpo{position:relative;max-width:420px;justify-self:center;width:100%}
+.cuerpo svg{width:100%;height:auto}
+.zona{fill:rgba(255,255,255,.18);stroke:rgba(95,107,82,.55);stroke-width:1.1;stroke-dasharray:3 3;cursor:pointer;transition:fill .3s}
+.zona:hover{fill:rgba(142,154,126,.28)}
+.zona.on{fill:rgba(169,135,79,.6);stroke:var(--champan-o);stroke-dasharray:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chip{border:1px solid var(--arena);background:#fff;border-radius:99px;padding:12px 16px;min-height:44px;font:500 14px var(--sans);transition:all .2s}
+.chip[aria-pressed=true]{background:var(--espresso);color:var(--marfil);border-color:var(--espresso)}
+.cuenta{background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 30px 60px -44px rgba(59,47,42,.5)}
+.cuenta .fila{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--hueso);font-size:14.5px}
+.cuenta .fila:last-of-type{border:0}
+.cuenta .fila b{font:400 24px var(--serif);white-space:nowrap}
+.cuenta .ahorro{background:var(--salvia-c);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:13.5px}
+.calend{display:flex;gap:6px;margin-top:16px}
+.calend span{flex:1;text-align:center;font:600 10px/1 var(--sans);letter-spacing:.06em;padding:9px 0;border-radius:8px;background:var(--hueso);color:var(--cacao)}
+.calend span.s{background:var(--salvia-o);color:#fff}
+.calend span.v{outline:2px solid var(--champan);outline-offset:-2px}
+.nota{font-size:12.5px;color:var(--cacao);margin-top:10px}
+@media(max-width:900px){.laser{grid-template-columns:1fr}}
+
+/* Ángela */
+.angela{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.marco{position:relative;aspect-ratio:4/5;border-radius:240px 240px 24px 24px;background:linear-gradient(160deg,var(--hueso),var(--arena));display:grid;place-items:center;text-align:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(169,135,79,.4)}
+.marco::before{content:"";position:absolute;inset:14px;border-radius:226px 226px 16px 16px;border:1px solid rgba(169,135,79,.45)}
+.marco img{width:46%;opacity:.9}
+.marco p{position:absolute;bottom:34px;left:0;right:0;font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cacao);margin:0}
+.angela h2{font-size:clamp(34px,4.4vw,58px);margin:12px 0 18px}
+.angela p{color:var(--cacao);font-size:17px}
+.angela .firma{font-size:56px;margin-top:20px}
+.valores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.valores div{border-top:1px solid var(--champan);padding-top:12px;font-size:13.5px;color:var(--cacao)}
+.valores b{display:block;font:400 18px var(--serif);color:var(--espresso);margin-bottom:4px}
+.marcas{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;justify-content:center;margin-top:70px;padding-top:34px;border-top:1px solid var(--arena)}
+.marcas span{font:400 22px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#9B8B7E}
+.marcas span:nth-child(even){font-style:italic;text-transform:none;letter-spacing:.02em}
+@media(max-width:900px){.angela{grid-template-columns:1fr}.marco{max-width:380px;margin:0 auto;width:100%}.valores{grid-template-columns:1fr}}
+
+/* Carta */
+.carta-barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+.carta-barra input{flex:1 1 260px;border:1px solid var(--arena);background:#fff;border-radius:99px;padding:14px 20px;font:500 15px var(--sans);color:var(--espresso)}
+.carta-barra input:focus{outline:2px solid var(--salvia);outline-offset:1px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.lista{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--arena)}
+.item b{font:400 18px/1.25 var(--serif);display:block}
+.item small{font-size:12.5px;color:var(--cacao)}
+.item .p{font:600 15px var(--sans);white-space:nowrap}
+.mas{width:44px;height:44px;border-radius:50%;border:1px solid var(--salvia);background:transparent;color:var(--salvia-o);font-size:20px;line-height:1;transition:all .2s}
+.mas[aria-pressed=true]{background:var(--salvia-o);color:#fff;border-color:var(--salvia-o)}
+.vacio{padding:30px 0;color:var(--cacao)}
+@media(max-width:800px){.lista{grid-template-columns:1fr}}
+.seleccion{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);z-index:90;background:var(--espresso);color:var(--marfil);border-radius:22px;padding:14px 16px 14px 22px;display:flex;align-items:center;gap:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100vw - 24px)}
+.seleccion:not(.vis){visibility:hidden}
+.seleccion.vis{transform:translate(-50%,0)}
+.seleccion b{font:400 20px var(--serif)}
+.seleccion small{display:block;font-size:12px;color:#CDBFAF}
+
+/* Rituales */
+.rituales{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ritual{background:#fff;border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -50px rgba(59,47,42,.6)}
+.ritual img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.ritual > div{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ritual .tipo{flex:none;aspect-ratio:16/11;background:var(--arena);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;padding:20px}
+.ritual .tipo b{font:400 44px/1 var(--serif)}
+.ritual .tipo span{font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cacao)}
+.ritual .tipo .calend{width:80%;margin-top:6px}
+.ritual .tipo .calend span{color:#fff;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:none}
+.ritual small{font:700 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--salvia-o)}
+.ritual h3{font-size:25px}
+.ritual p{margin:0;font-size:14px;color:var(--cacao);flex:1}
+.ritual .pr{display:flex;align-items:baseline;gap:10px;font:400 30px var(--serif)}
+.ritual .pr s{font:500 15px var(--sans);color:#A2948A}
+.ritual .btn{align-self:flex-start;margin-top:6px}
+@media(max-width:900px){.rituales{grid-template-columns:1fr}}
+
+/* Vale regalo */
+.vale-g{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,70px);align-items:center}
+.vale{color:var(--espresso);position:relative;aspect-ratio:1.6/1;border-radius:24px;background:linear-gradient(135deg,#FBF7F1,#EADFCF);box-shadow:0 50px 80px -40px rgba(59,47,42,.55),inset 0 0 0 1px rgba(169,135,79,.35);padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .2s}
+.vale::before{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(169,135,79,.35)}
+.vale::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 60%);transform:translateX(var(--brillo,-60%));transition:transform .2s}
+.vale .top{display:flex;justify-content:space-between;align-items:flex-start}
+.vale .top img{width:74px}
+.vale .imp{font:400 clamp(44px,6vw,72px)/1 var(--serif)}
+.vale .tit{font:600 11px/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--cacao)}
+.vale .para{font:400 clamp(30px,3.4vw,44px)/1 var(--firma);color:var(--champan-o)}
+.vale .de{font-size:13px;color:var(--cacao)}
+.form-vale{display:grid;gap:14px}
+.form-vale label{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#D8CBBD}
+.vale .dedi{font:400 22px/1.15 var(--firma);color:var(--cacao);margin-top:6px;min-height:1px}
+.enlace-claro{color:#D8CBBD;font-size:14px;text-underline-offset:4px}
+.form-vale input,.form-vale select{width:100%;margin-top:8px;border:1px solid var(--arena);background:#fff;border-radius:14px;padding:13px 16px;font:500 15px var(--sans);color:var(--espresso)}
+.importes{display:flex;gap:8px;margin-top:8px}
+.importes button{flex:1;border:1px solid var(--arena);background:#fff;border-radius:14px;padding:14px 0;font:400 22px var(--serif)}
+.importes button{color:var(--espresso)}
+.importes button[aria-pressed=true]{background:var(--champan);color:var(--espresso);border-color:var(--champan);box-shadow:0 0 0 3px rgba(201,169,122,.35)}
+@media(max-width:900px){.vale-g{grid-template-columns:1fr}}
+
+/* Opiniones */
+.nota-g{display:flex;align-items:center;gap:18px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}
+.nota-g b{font:400 64px/1 var(--serif)}
+.estrellas{color:var(--champan);letter-spacing:3px;font-size:20px}
+.opiniones{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.op{background:#fff;border-radius:var(--radio);padding:26px;position:relative}
+.op::before{content:"“";position:absolute;top:2px;right:22px;font:400 90px/1 var(--serif);color:var(--salvia-c)}
+.op p{margin:10px 0 18px;font:400 17px/1.5 var(--serif);font-style:italic;color:var(--espresso)}
+.op span{font:600 12px var(--sans);letter-spacing:.06em;color:var(--cacao)}
+@media(max-width:900px){.opiniones{grid-template-columns:1fr}}
+
+/* Visita */
+.visita{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:start}
+.estado{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:99px;padding:9px 16px;font:600 13px var(--sans);margin:16px 0 24px}
+.estado i{width:9px;height:9px;border-radius:50%;background:#B9AA9B}
+.estado.ab i{background:#9BC48A;box-shadow:0 0 0 5px rgba(155,196,138,.2)}
+.horario{width:100%;border-collapse:collapse;font-size:15px}
+.horario td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.horario td:last-child{text-align:right;color:#D8CBBD}
+.horario tr.hoy td{color:var(--champan);font-weight:600}
+.direc{background:rgba(255,255,255,.06);border-radius:var(--radio);padding:28px}
+.direc h3{font-size:30px;margin-bottom:8px}
+.direc p{margin:0 0 18px}
+.direc .btns{display:flex;flex-wrap:wrap;gap:10px}
+.direc .btn-s{color:var(--marfil);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+@media(max-width:900px){.visita{grid-template-columns:1fr}}
+
+footer{background:#2A221E;color:#A99B8F;padding:40px clamp(18px,5vw,72px);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{color:#CDBFAF}
+.wa{position:fixed;right:18px;bottom:18px;z-index:95;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:30px;height:30px;fill:#fff}
+body.con-sel .wa{bottom:96px}
+.barra-movil{display:none}
+@media(max-width:820px){
+  .wa{display:none}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .barra-movil{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:96;background:var(--espresso);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  .barra-movil a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;color:var(--marfil);text-decoration:none;font:600 14px var(--sans);background:rgba(255,255,255,.08)}
+  .barra-movil a.wa-b{background:var(--salvia-o)}
+  .barra-movil svg{width:18px;height:18px;fill:currentColor}
+  body.con-sel .barra-movil{display:none}
+  .seleccion{left:0;right:0;bottom:0;transform:translateY(110%);border-radius:18px 18px 0 0;max-width:none;padding:10px 10px calc(10px + env(safe-area-inset-bottom)) 18px;justify-content:space-between}
+  .seleccion.vis{transform:none}
+  .seleccion b{font:600 15px var(--sans)}
+  .seleccion small{display:none}
+  .seleccion .btn{padding:14px 18px}
+  .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+  .datos div{padding-left:10px}
+  .datos b{font-size:19px}
+  .datos span{font-size:11px;letter-spacing:.08em}
+  .lienzo{max-width:280px}
+  .etq.e1{top:auto;bottom:2%}
+  .etq.e2{top:2%}
+  .aviso-res,.nota,.item small,.ritual p{font-size:14px}
+  .calend span{font-size:11px}
+  .pestanas a{min-height:32px;display:flex;align-items:center}
+  .lienzo .pie button{min-height:44px}
+}
+
+/* Temporadas */
+.copo{position:fixed;top:-20px;z-index:60;pointer-events:none;color:var(--champan);opacity:.7;animation:cae linear forwards}
+@keyframes cae{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<nav class="pestanas" aria-label="Partes de la propuesta">
+  <a href="../">Presentación</a><a href="./" aria-current="page">Web</a><a href="../trastienda/">Trastienda</a>
+  <span class="demo">Demo de propuesta · no es la web oficial</span>
+</nav>
+
+<header class="cab" id="cab">
+  <a class="marca" href="#inicio" aria-label="Estética Avanzada Aysa, inicio">
+    <img src="../media/logo-aysa.png" alt="">
+    <span><b>Estética Avanzada Aysa</b><small>Ángela Estévez · Motril</small></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Secciones">
+    <a href="#mundos">Tratamientos</a><a href="#resultados">Resultados</a><a href="#test">Tu test</a><a href="#laser">Láser</a><a href="#angela">Ángela</a><a href="#carta">Carta</a><a href="#regalo">Regalar</a><a href="#visita">Visítanos</a>
+  </nav>
+  <div class="acc">
+    <button class="musica" id="musica" aria-pressed="false" aria-label="Música ambiente" title="Música ambiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+    </button>
+    <a class="btn btn-p" data-wa="Hola Ángela, vengo de la web y me gustaría pedir cita 😊" href="#">Pedir cita</a>
+    <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</header>
+
+<div class="cinta" id="cinta" role="status"></div>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="port-t rev">
+    <div class="antetitulo">Estética avanzada · Motril</div>
+    <h1>Tu mirada,<em>tal como eres.</em></h1>
+    <div class="firma">Ángela Estévez</div>
+    <p>Más de 25 años diseñando cejas, cuidando pieles y escuchando antes de tocar. Una cabina tranquila dentro de Salón Aysa, donde cada tratamiento empieza por ti.</p>
+    <div class="port-b">
+      <a class="btn btn-p" data-wa="Hola Ángela, vengo de la web y quiero cita para… 😊" href="#">Pide tu cita por WhatsApp</a>
+      <a class="btn btn-s" href="#test">¿No sabes qué elegir? Haz el test</a>
+    </div>
+    <div class="datos">
+      <div><b>+25</b><span>años de oficio</span></div>
+      <div><b>5,0 ★</b><span>10 reseñas en Google</span></div>
+      <div><b>Pelo a pelo</b><span>microblading · PhiBrows</span></div>
+    </div>
+  </div>
+  <div class="lienzo rev" aria-hidden="false">
+    <div class="anillo"></div><div class="disco"></div>
+    <svg class="ceja" id="ceja" viewBox="0 0 400 170" role="img" aria-label="Una ceja dibujándose pelo a pelo"></svg>
+    <svg class="ojo" viewBox="0 0 300 90" aria-hidden="true"><path d="M30 26 Q150 84 270 26" fill="none" stroke="#3B2F2A" stroke-width="2.4" stroke-linecap="round"/><g id="pestanas" stroke="#3B2F2A" stroke-width="1.5" stroke-linecap="round" fill="none"></g></svg>
+    <div class="pie"><small>Así trabaja Ángela: pelo a pelo</small><button id="redibujar" type="button">Volver a dibujar</button></div>
+    <div class="etq e1"><b>Diseño a medida</b>según tus facciones</div>
+    <div class="etq e2"><b>Repaso incluido</b>en microblading</div>
+  </div>
+</section>
+
+<section class="sec hueso" id="mundos">
+  <div class="cabsec rev"><span class="num">I.</span><h2>Cinco formas de <em>cuidarte</em></h2><p>Elige por dónde empezar. Si dudas, el test de más abajo te orienta en tres toques.</p></div>
+  <div class="mundos">
+    <a class="mundo rev" href="#carta" data-cat="cejas"><img src="../media/laminado.jpg" alt="Cejas" loading="lazy"><div><b>Cejas</b><span>Diseño, laminado, microblading y micropigmentación</span></div></a>
+    <a class="mundo rev" href="#carta" data-cat="cejas"><img src="../media/pestanas.jpg" alt="Pestañas" loading="lazy"><div><b>Pestañas</b><span>Lifting que dura semanas</span></div></a>
+    <a class="mundo rev" href="#carta" data-cat="facial"><img src="../media/diatermia.jpg" alt="Tratamiento facial" loading="lazy"><div><b>Piel</b><span>Toskani, Arkana, PDRN y peelings</span></div></a>
+    <a class="mundo rev" href="#laser"><img src="../media/laser-axila.jpg" alt="Depilación láser" loading="lazy"><div><b>Láser</b><span>SAPPHIRE, cada dos meses</span></div></a>
+    <a class="mundo rev" href="#carta" data-cat="manos"><img src="../media/manicura.jpg" alt="Manicura" loading="lazy"><div><b>Manos y pies</b><span>Victoria Vynn y Masglo</span></div></a>
+  </div>
+</section>
+
+<section class="sec oscura" id="resultados">
+  <div class="cabsec rev"><span class="num">II.</span><h2>Lo que se nota <em>de verdad</em></h2><p>Sin filtros y sin fotos de catálogo: trabajos de Ángela publicados en su Instagram. Desliza para ver el antes y el después.</p></div>
+  <div class="res-g">
+    <div class="rev">
+      <div class="compara" id="compara" style="--x:50%">
+        <img src="../media/cejas-antes.jpg" alt="Ceja antes del microblading">
+        <img class="desp" src="../media/cejas-despues.jpg" alt="Ceja después del microblading">
+        <div class="linea"></div><div class="tirador" aria-hidden="true">⟷</div>
+        <span class="r a">Antes</span><span class="r d">Después</span>
+        <label class="sr" for="rangoCompara">Desliza para comparar</label>
+        <input id="rangoCompara" type="range" min="0" max="100" value="50">
+      </div>
+      <p class="aviso-res">Resultado real de una clienta de Ángela, tal como lo publicó en su Instagram. Recién terminado: el tono se asienta en las semanas siguientes y por eso el repaso va incluido. Los resultados pueden variar.</p>
+    </div>
+    <div class="res-lado rev">
+      <figure><img src="../media/microblading.jpg" alt="Microblading con técnica PhiBrows, trabajo real" loading="lazy" style="object-position:center 15%"><figcaption><b>Microblading</b>Técnica PhiBrows</figcaption></figure>
+      <figure><img src="../media/lifting.jpg" alt="Lifting de pestañas, trabajo real" loading="lazy" style="object-position:center 30%"><figcaption><b>Lifting</b>Su pestaña natural, más curvada</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="test">
+  <div class="cabsec centro rev"><span class="num">III.</span><h2>¿Qué necesitas <em>hoy</em>?</h2><p>Tres preguntas, un minuto, y te propongo por dónde empezar. Sin compromiso: al final me escribes y lo vemos juntas.</p></div>
+  <div class="test rev" id="testCaja" aria-live="polite"></div>
+</section>
+
+<section class="sec hueso" id="laser">
+  <div class="laser">
+    <div class="cuerpo rev">
+      <svg viewBox="0 0 260 520" role="group" aria-label="Elige zonas en la silueta">
+        <defs><linearGradient id="piel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6D8C6"/><stop offset="1" stop-color="#DCCBB6"/></linearGradient></defs>
+        <g fill="url(#piel)">
+          <path d="M86 114 C74 120 70 134 68 150 L60 214 C58 232 54 250 52 266 C50 280 56 286 62 280 C66 272 68 260 70 248 L78 198 C80 184 84 170 87 156 Z"/><path d="M 174 114 C 186 120 190 134 192 150 L 200 214 C 202 232 206 250 208 266 C 210 280 204 286 198 280 C 194 272 192 260 190 248 L 182 198 C 180 184 176 170 173 156 Z"/>
+          <path d="M92 280 C90 320 93 352 96 384 C98 414 99 444 101 472 C101 488 99 496 104 500 L120 500 C121 490 120 476 122 460 C124 430 126 400 127 380 C128 350 129 320 130 300 Z"/><path d="M 168 280 C 170 320 167 352 164 384 C 162 414 161 444 159 472 C 159 488 161 496 156 500 L 140 500 C 139 490 140 476 138 460 C 136 430 134 400 133 380 C 132 350 131 320 130 300 Z"/>
+          <path d="M104 100 C92 104 84 112 84 128 C84 150 90 168 92 186 C94 200 88 214 86 232 C84 252 86 270 92 286 L168 286 C174 270 176 252 174 232 C172 214 166 200 168 186 C170 168 176 150 176 128 C176 112 168 104 156 100 C148 96 142 92 140 80 L120 80 C118 92 112 96 104 100 Z"/>
+          <ellipse cx="130" cy="46" rx="26" ry="32"/>
+        </g>
+        <path d="M112 34 C118 20 142 20 148 34" fill="none" stroke="#C7B39C" stroke-width="1.2"/>
+        <ellipse class="zona" data-z="cara" cx="130" cy="54" rx="19" ry="21"/>
+        <ellipse class="zona" data-z="labio" cx="130" cy="64" rx="8" ry="3.6"/>
+        <ellipse class="zona" data-z="axilas" cx="89" cy="134" rx="7" ry="14"/><ellipse class="zona" data-z="axilas" cx="171" cy="134" rx="7" ry="14"/>
+        <path class="zona" data-z="ingles" d="M95 266 C110 282 120 292 130 296 C140 292 150 282 165 266 L167 290 C150 302 140 307 130 309 C120 307 110 302 93 290 Z"/>
+        <path class="zona" data-z="piernas" d="M94 300 C94 330 96 356 98 386 L126 386 C127 360 128 330 129 306 Z"/><path class="zona" data-z="piernas" d="M 166 300 C 166 330 164 356 162 386 L 134 386 C 133 360 132 330 131 306 Z"/>
+        <path class="zona" data-z="media" d="M98 392 C99 420 100 450 101 474 C101 488 100 496 104 498 L119 498 C120 488 120 474 121 460 C123 436 125 410 126 392 Z"/><path class="zona" data-z="media" d="M 162 392 C 161 420 160 450 159 474 C 159 488 160 496 156 498 L 141 498 C 140 488 140 474 139 460 C 137 436 135 410 134 392 Z"/>
+      </svg>
+    </div>
+    <div class="rev">
+      <div class="cabsec" style="margin-bottom:10px"><span class="num">IV.</span><h2>Tu láser, <em>en números claros</em></h2><p>Toca las zonas en la silueta o en la lista. Te digo qué opción de la carta te encaja, cuánto cuesta y cuándo tocarían las siguientes sesiones.</p></div>
+      <div class="chips" id="chipsLaser"></div>
+      <div class="cuenta" id="cuentaLaser"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="angela">
+  <div class="angela">
+    <div class="marco rev"><img src="../media/logo-aysa.png" alt=""><p>Aquí, una foto de Ángela<br>en su cabina</p></div>
+    <div class="rev">
+      <span class="antetitulo">Quién te atiende</span>
+      <h2>Soy Ángela, y <em>te escucho primero</em></h2>
+      <p>Llevo más de 25 años en la estética. He visto pasar modas de cejas finísimas y cejas pintadas; lo que no ha cambiado es lo que de verdad funciona: mirar tu cara, preguntarte cómo te ves y diseñar algo que siga siendo tuyo.</p>
+      <p>Trabajo en una cabina propia dentro de Salón Aysa, en Motril, con aparatología actual y cosmética profesional. Te atiendo yo, de principio a fin.</p>
+      <div class="valores">
+        <div><b>Escucho</b>Antes de cualquier tratamiento, una valoración de tu piel o tu mirada.</div>
+        <div><b>Te explico</b>Qué te va a hacer, cuántas sesiones y cuánto cuesta. Sin sorpresas.</div>
+        <div><b>Te sigo</b>Repasos, consejos para casa y un mensaje si algo te preocupa.</div>
+      </div>
+      <div class="firma">Ángela</div>
+    </div>
+  </div>
+  <div class="marcas rev" aria-label="Marcas con las que trabaja"><span>Toskani</span><span>Arkana</span><span>Mesoestetic</span><span>Germaine de Capuccini</span><span>Victoria Vynn</span><span>Masglo</span></div>
+</section>
+
+<section class="sec hueso" id="carta">
+  <div class="cabsec rev"><span class="num">V.</span><h2>La carta, <em>con precios</em></h2><p>Busca, filtra y añade a «Mi selección». Me la envías por WhatsApp con un toque y te digo hueco.</p></div>
+  <div class="carta-barra rev">
+    <label class="sr" for="buscar">Buscar tratamiento</label>
+    <input id="buscar" type="search" placeholder="Busca: cejas, láser, PDRN, pedicura…" autocomplete="off">
+    <div class="filtros" id="filtros"></div>
+  </div>
+  <div class="lista" id="lista"></div>
+</section>
+
+<section class="sec" id="rituales">
+  <div class="cabsec rev"><span class="num">VI.</span><h2>Propuestas <em>del momento</em></h2><p>Lo que más se está pidiendo ahora mismo en la cabina.</p></div>
+  <div class="rituales">
+    <article class="ritual rev"><img src="../media/masaje.jpg" alt="Ritual facial con masaje" loading="lazy"><div><small>Ritual de la casa</small><h3>Luxe Skin con PDRN</h3><p>Diatermia, mesoterapia virtual, mascarilla y masaje facial. Una hora para tu piel y para ti.</p><div class="pr">120 € <s>140 €</s></div><a class="btn btn-v" data-wa="Hola Ángela, vengo de la web: me interesa el Ritual Luxe Skin con PDRN ✨" href="#">Lo quiero</a></div></article>
+    <article class="ritual rev"><img src="../media/laser.jpg" alt="Depilación láser de cuerpo completo" loading="lazy"><div><small>Todo en una visita</small><h3>Láser de cuerpo completo</h3><p>Piernas, pubis, ingles, axilas y perianal (sin brazos ni espalda). Para ellos: piernas completas y brazos.</p><div class="pr">99 € <span style="font:500 14px var(--sans);color:var(--cacao)">por sesión</span></div><a class="btn btn-v" data-wa="Hola Ángela, vengo de la web: quiero empezar el láser de cuerpo completo" href="#">Reservar</a></div></article>
+    <article class="ritual rev"><div class="tipo" aria-hidden="true"><span>3 sesiones</span><b>245 €</b><span>una cada dos meses</span><div class="calend"><span class="s">dic</span><span class="s">feb</span><span class="s">abr</span></div></div><div><small>Para seguir</small><h3>Bono 3 sesiones láser</h3><p>Planifica tus próximas citas, una cada dos meses, y ahorra frente a pagarlas sueltas.</p><div class="pr">245 € <s>297 €</s></div><a class="btn btn-v" data-wa="Hola Ángela, vengo de la web: me interesa el bono de 3 sesiones de láser" href="#">Me interesa</a></div></article>
+  </div>
+</section>
+
+<section class="sec oscura" id="regalo">
+  <div class="vale-g">
+    <div class="rev">
+      <div class="vale" id="vale">
+        <div class="top"><div><div class="tit">Vale de regalo</div><div class="imp" id="vImp">70 €</div></div><img src="../media/logo-aysa.png" alt=""></div>
+        <div><div class="para" id="vPara">Para ti</div><div class="dedi" id="vDedi"></div><div class="de" id="vDe">Con cariño · Estética Avanzada Aysa · Motril</div></div>
+      </div>
+    </div>
+    <div class="rev">
+      <div class="cabsec" style="margin-bottom:24px"><span class="num">VII.</span><h2>Regala <em>un momento</em></h2><p>Elige importe y nombre, y míralo al instante. Se compra online en la tienda de la web o me escribes y te lo preparo.</p></div>
+      <div class="form-vale">
+        <div><label>Importe</label><div class="importes" id="importes"><button type="button" data-v="50">50 €</button><button type="button" data-v="70" aria-pressed="true">70 €</button><button type="button" data-v="95">95 €</button></div></div>
+        <div><label for="iPara">Para</label><input id="iPara" maxlength="22" placeholder="Nombre de quien lo recibe"></div>
+        <div><label for="iDe">De parte de</label><input id="iDe" maxlength="28" placeholder="Tu nombre"></div>
+        <div><label for="iDedi">Dedicatoria (opcional)</label><input id="iDedi" maxlength="80" placeholder="Para que te mimes un poquito"></div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px"><a class="btn btn-p" style="background:var(--champan);color:var(--espresso)" id="valeWa" href="#">Pedirlo por WhatsApp</a><a class="enlace-claro" href="https://esteticaaysa.com/tienda" target="_blank" rel="noopener">o cómpralo con tarjeta en la tienda online</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec hueso" id="opiniones">
+  <div class="cabsec centro rev"><span class="num">VIII.</span><h2>Lo que dicen <em>quienes vienen</em></h2></div>
+  <div class="nota-g rev"><b>5,0</b><div><div class="estrellas">★★★★★</div><small>10 reseñas en Google</small></div><a class="btn btn-s" href="https://www.google.com/maps?cid=16848403461107951207" target="_blank" rel="noopener">Dejar mi reseña</a></div>
+  <div class="opiniones">
+    <div class="op rev"><span>Cristina R. · cejas laminadas · hace una semana</span><p>¡Me ha encantado la experiencia! Me han quedado las cejas laminadas preciosas, justo como quería. (…) Se nota el cariño y la profesionalidad con la que trabaja. ¡Sin duda, repetiré!</p><div class="estrellas">★★★★★</div></div>
+    <div class="op rev"><span>José E. · limpieza facial y depilación · hace un mes</span><p>¡Una experiencia de 10! (…) El trato ha sido excelente, muy profesional y atento en todo momento. Mi piel se nota mucho más limpia, fresca y cuidada.</p><div class="estrellas">★★★★★</div></div>
+    <div class="op rev"><span>Sara F. · tratamiento facial · hace un mes</span><p>(…) Desde el primer momento recibí un trato excelente, cercano y muy profesional. Me he realizado un tratamiento para mejorar mi piel y estoy muy encantada con la experiencia.</p><div class="estrellas">★★★★★</div></div>
+  </div>
+</section>
+
+<section class="sec oscura" id="visita">
+  <div class="visita">
+    <div class="rev">
+      <span class="num" style="font:italic 15px var(--serif);color:var(--champan)">IX.</span>
+      <h2 style="font-size:clamp(34px,4.4vw,58px);margin-top:10px">Ven a <em>verme</em></h2>
+      <div class="estado" id="estado"><i></i><span>…</span></div>
+      <table class="horario" id="horario" aria-label="Horario"></table>
+      <p style="font-size:14px;margin-top:14px">Sábado, con cita previa. Del 10 al 24 de enero, cerrado por descanso.</p>
+    </div>
+    <div class="direc rev">
+      <h3>Calle Río Tajo, 9</h3>
+      <p>Edificio Zafiro, bajos · dentro de Salón Aysa<br>18600 Motril, Granada</p>
+      <div class="btns">
+        <a class="btn btn-p" style="background:var(--champan);color:var(--espresso)" href="https://www.google.com/maps/search/?api=1&query=Estetica+Avanzada+Aysa+Calle+Rio+Tajo+9+Motril" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-s" data-wa="Hola Ángela, vengo de la web 😊" href="#">WhatsApp</a>
+        <a class="btn btn-s" href="tel:+34615201342">Llamar</a>
+        <a class="btn btn-s" href="https://www.instagram.com/esteticaaysa/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p style="margin-top:22px;font-size:14px"><a href="tel:+34615201342">615 20 13 42</a> · <a href="mailto:esteticaaysa@gmail.com">esteticaaysa@gmail.com</a></p>
+      <p style="margin-top:18px;font-size:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px">Entra por Salón Aysa: mi cabina está dentro. Aparcamiento en las calles de alrededor.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© Estética Avanzada Aysa · Ángela Estévez · Motril</span>
+  <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+  <span>Demo de propuesta: textos e imágenes provisionales.</span>
+</footer>
+
+<div class="seleccion" id="seleccion" role="region" aria-label="Mi selección">
+  <div><b id="selN">0 tratamientos</b><small id="selT">Total orientativo: 0 €</small></div>
+  <a class="btn btn-v" id="selWa" href="#">Enviar por WhatsApp</a>
+</div>
+<nav class="barra-movil" aria-label="Contacto rápido">
+  <a class="wa-b" data-wa="Hola Ángela, vengo de la web y quiero cita para… 😊" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a>
+  <a href="tel:+34615201342">Llamar</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Estetica+Avanzada+Aysa+Calle+Rio+Tajo+9+Motril" target="_blank" rel="noopener">Cómo llegar</a>
+</nav>
+<a class="wa" data-wa="Hola Ángela, vengo de la web 😊" href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+const WA = '34615201342';
+const wa = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+/* ---------- Temporadas (mes-día) ---------- */
+const TEMPORADAS = [
+  { id: 'navidad', desde: '12-01', hasta: '01-06', cinta: '✨ Navidad en Aysa · Regala un momento: vales de 50, 70 y 95 € · <a href="#regalo">Elegir vale</a>', copos: true, musica: '../media/musica-navidad.mp3' },
+  { id: 'descanso', desde: '01-10', hasta: '01-24', cinta: 'Estoy de descanso hasta el 24 de enero. Escríbeme y te contesto el día 25 · <a href="#carta">Ver la carta</a>' },
+  { id: 'vuelta', desde: '01-25', hasta: '02-08', cinta: 'Vuelta de vacaciones · Piel nueva para empezar el año · <a href="#test">Haz el test</a>' },
+  { id: 'sanvalentin', desde: '02-09', hasta: '02-14', cinta: '💌 San Valentín · Lifting de pestañas + laminado de cejas, 60 € · <a href="#carta">Ver</a>' },
+  { id: 'primavera', desde: '02-15', hasta: '05-31', cinta: '☀️ Empieza ahora el láser y llega al verano con 3 sesiones · <a href="#laser">Calcula el tuyo</a>' },
+];
+const DEFECTO = { id: 'siempre', cinta: 'Láser de cuerpo completo: 99 € la sesión · bono de 3 por 245 € · <a href="#laser">Calcula el tuyo</a>', musica: '../media/musica-calma.mp3' };
+function md(d) { return String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function temporadaHoy(d) {
+  const forz = new URLSearchParams(location.search).get('temporada');
+  if (forz) return TEMPORADAS.find(t => t.id === forz) || DEFECTO;
+  const k = md(d);
+  return TEMPORADAS.find(t => t.desde <= t.hasta ? (k >= t.desde && k <= t.hasta) : (k >= t.desde || k <= t.hasta)) || DEFECTO;
+}
+const HOY = new Date();
+const TEMP = temporadaHoy(HOY);
+document.body.classList.add('t-' + TEMP.id);
+document.getElementById('cinta').innerHTML = TEMP.cinta;
+if (TEMP.copos && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let n = 0;
+  const t = setInterval(() => {
+    if (++n > 26) return clearInterval(t);
+    const c = document.createElement('span');
+    c.className = 'copo'; c.textContent = ['✦', '·', '✧', '•'][n % 4];
+    c.style.left = Math.random() * 100 + 'vw'; c.style.fontSize = (8 + Math.random() * 12) + 'px';
+    c.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+    c.style.animationDuration = (7 + Math.random() * 6) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 14000);
+  }, 450);
+}
+
+/* ---------- Cabecera y menú ---------- */
+const cab = document.getElementById('cab');
+addEventListener('scroll', () => cab.classList.toggle('solida', scrollY > 20), { passive: true });
+cab.classList.toggle('solida', scrollY > 20);
+const hamb = document.getElementById('hamb'), menu = document.getElementById('menu');
+hamb.onclick = () => { const a = menu.classList.toggle('abierto'); hamb.setAttribute('aria-expanded', a); };
+menu.querySelectorAll('a').forEach(a => a.onclick = () => { menu.classList.remove('abierto'); hamb.setAttribute('aria-expanded', false); });
+
+/* ---------- Aparición al bajar ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rev').forEach((el, i) => { el.style.transitionDelay = (i % 5) * 70 + 'ms'; io.observe(el); });
+
+/* ---------- Ceja pelo a pelo ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function curva(t) { // forma de ceja: arco con cabeza ancha y cola fina
+  const x = 30 + t * 340;
+  const y = 120 - Math.sin(Math.min(1, t / .72) * Math.PI / 2) * 62 + (t > .72 ? Math.pow((t - .72) / .28, 1.6) * 52 : 0);
+  return [x, y];
+}
+function dibujarCeja() {
+  const svg = document.getElementById('ceja'); svg.innerHTML = '';
+  const lento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = 120; let i = 0;
+  const pelos = [];
+  for (let k = 0; k < N; k++) {
+    const t = Math.pow(k / N, .92);
+    const [x, y] = curva(t);
+    const grosor = t < .2 ? 26 : t < .72 ? 22 - (t - .2) * 12 : 16 * (1 - (t - .72) / .28) + 3;
+    const off = (Math.random() - .5) * grosor;
+    const ang = (t < .15 ? -78 : t < .72 ? -38 + t * 18 : -4 + (t - .72) * 30) * Math.PI / 180;
+    const largo = 14 + Math.random() * 10 - t * 6;
+    const x0 = x - 6 * Math.sin(ang) + off * .3, y0 = y + off;
+    const x1 = x0 + Math.cos(ang) * largo, y1 = y0 + Math.sin(ang) * largo;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${((x0 + x1) / 2 + 3).toFixed(1)} ${((y0 + y1) / 2 - 2).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+    p.setAttribute('stroke', ['#3B2F2A', '#5A463C', '#6B5448'][k % 3]);
+    p.setAttribute('stroke-width', (1 + Math.random() * .7).toFixed(2));
+    p.setAttribute('stroke-linecap', 'round'); p.setAttribute('fill', 'none');
+    p.setAttribute('opacity', (.55 + Math.random() * .4).toFixed(2));
+    if (lento) { const L = largo + 4; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = 'stroke-dashoffset .35s ease ' + (k * 22) + 'ms'; }
+    svg.appendChild(p); pelos.push(p);
+  }
+  if (lento) requestAnimationFrame(() => requestAnimationFrame(() => pelos.forEach(p => p.style.strokeDashoffset = 0)));
+}
+(function pestanas() {
+  const g = document.getElementById('pestanas');
+  for (let k = 0; k < 19; k++) {
+    const t = .16 + k * .038;
+    const x = (1 - t) * (1 - t) * 30 + 2 * (1 - t) * t * 150 + t * t * 270, y = (1 - t) * (1 - t) * 26 + 2 * (1 - t) * t * 84 + t * t * 26;
+    const dx = (t - .5) * 34, L = 13 + Math.sin(t * Math.PI) * 9;
+    const l = document.createElementNS(NS, 'path');
+    l.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)} q${(dx * .2).toFixed(1)} ${(L * .7).toFixed(1)} ${dx.toFixed(1)} ${L.toFixed(1)}`);
+    g.appendChild(l);
+  }
+})();
+dibujarCeja();
+document.getElementById('redibujar').onclick = dibujarCeja;
+
+/* ---------- Antes / después ---------- */
+const cmp = document.getElementById('compara'), rg = document.getElementById('rangoCompara');
+rg.oninput = () => cmp.style.setProperty('--x', rg.value + '%');
+
+/* ---------- Carta (precios reales de su web) ---------- */
+const CATS = [['todo', 'Todo'], ['facial', 'Piel'], ['cejas', 'Cejas y pestañas'], ['laser', 'Láser'], ['cera', 'Cera'], ['manos', 'Manos y pies'], ['promo', 'Promociones']];
+const CARTA = [
+  ['facial', 'Limpieza facial profunda', 'Impurezas fuera, piel fresca', 70],
+  ['facial', 'Diatermia facial', 'Firmeza y luminosidad', 70],
+  ['facial', 'Hollywood Carbon Peel', 'Textura y tono más uniformes', 70],
+  ['facial', 'Dermaplaning', 'Piel suave al instante', 60],
+  ['facial', 'Dermaplaning con tratamiento', 'Con activos para completar', 80],
+  ['facial', 'AzAc Peel · Arkana', 'Peeling profesional', 70],
+  ['facial', 'A-QS Hacker Peel · Arkana', 'Peeling profesional', 75],
+  ['facial', 'Retinol Peel · Arkana', 'Peeling profesional', 80],
+  ['facial', 'PDRN Glow · Toskani', 'Luminosidad e hidratación', 85],
+  ['facial', 'Peptide Lift · Toskani', 'Aspecto de firmeza', 85],
+  ['facial', 'A&SA Signature · Mesogyn con PDRN', 'Protocolo de la casa con PDRN', 120],
+  ['facial', 'Dermapen + Exosomas · Mesoestetic', 'Con valoración previa', 120],
+  ['facial', 'Láser de manchas', 'Repaso incluido · con valoración', 90],
+  ['facial', 'Exomelan con PDRN vegetal · Arkana', 'Protocolo de manchas · con valoración', 700],
+  ['cejas', 'Diseño de cejas', 'Mujer', 8],
+  ['cejas', 'Diseño de cejas', 'Hombre', 10],
+  ['cejas', 'Diseño de cejas + labio superior', '', 10],
+  ['cejas', 'Laminado de cejas', 'Cejas peinadas y ordenadas', 38],
+  ['cejas', 'Lifting de pestañas', 'Tu pestaña, más curvada', 38],
+  ['cejas', 'Lifting + laminado', 'Ahorras 16 €', 60],
+  ['cejas', 'Microblading pelo a pelo', 'Repaso incluido', 250],
+  ['cejas', 'Micropigmentación de cejas con máquina', 'Repaso hasta 6 meses: 150 €', 300],
+  ['cejas', 'Eliminación de pigmento de cejas con láser', 'Con valoración previa', 85],
+  ['laser', 'Láser · sesión de cuerpo completo', 'Piernas, pubis, ingles, axilas y perianal', 99],
+  ['laser', 'Láser · ingles y axilas', 'SAPPHIRE', 55],
+  ['laser', 'Láser · ingles integrales y axilas', 'SAPPHIRE', 69],
+  ['laser', 'Láser · cara completa', 'SAPPHIRE', 47],
+  ['laser', 'Láser · labio superior', 'SAPPHIRE', 15],
+  ['cera', 'Cera · piernas completas', 'Cera desechable', 25],
+  ['cera', 'Cera · media pierna', 'Cera desechable', 15],
+  ['cera', 'Cera · ingles completas', 'Cera desechable', 15],
+  ['cera', 'Cera · ingles sencillas', 'Cera desechable', 7],
+  ['cera', 'Cera · axilas', 'Cera desechable', 10],
+  ['cera', 'Cera · labio superior', 'Cera desechable', 5],
+  ['manos', 'Manicura semipermanente', 'Victoria Vynn', 18],
+  ['manos', 'Manicura tradicional', 'Masglo', 10],
+  ['manos', 'Pedicura', '', 35],
+  ['manos', 'Pedicura semipermanente', '', 40],
+  ['promo', 'Ritual Luxe Skin con PDRN', 'Antes 140 €', 120],
+  ['promo', 'Láser de cuerpo completo', 'Sin brazos ni espalda · por sesión', 99],
+  ['promo', 'Bono 3 sesiones de láser', 'Antes 297 €', 245],
+].map((r, i) => ({ id: i, cat: r[0], n: r[1], d: r[2], p: r[3] }));
+let cat = 'cejas';
+const sel = new Set(JSON.parse(localStorage.getItem('aysa-sel') || '[]'));
+const filtros = document.getElementById('filtros');
+filtros.innerHTML = CATS.map(([k, t]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join('');
+filtros.onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; filtros.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); pintar(); };
+document.querySelectorAll('.mundo[data-cat]').forEach(m => m.addEventListener('click', () => { const b = filtros.querySelector(`[data-c="${m.dataset.cat}"]`); if (b) b.click(); }));
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+document.getElementById('buscar').oninput = pintar;
+function pintar() {
+  const q = norm(document.getElementById('buscar').value.trim());
+  const l = CARTA.filter(x => (cat === 'todo' || x.cat === cat) && (!q || norm(x.n + ' ' + x.d + ' ' + x.cat).includes(q)));
+  document.getElementById('lista').innerHTML = l.length ? l.map(x => `<div class="item"><div><b>${x.n}</b><small>${x.d}</small></div><span class="p">${x.p} €</span><button class="mas" type="button" data-id="${x.id}" aria-pressed="${sel.has(x.id)}" aria-label="${sel.has(x.id) ? 'Quitar' : 'Añadir'} ${x.n}">${sel.has(x.id) ? '✓' : '+'}</button></div>`).join('') : '<p class="vacio">No encuentro ese tratamiento. Escríbeme y lo miramos.</p>';
+}
+document.getElementById('lista').onclick = e => { const b = e.target.closest('.mas'); if (!b) return; const id = +b.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id); localStorage.setItem('aysa-sel', JSON.stringify([...sel])); pintar(); barraSel(); };
+function barraSel() {
+  const l = [...sel].map(i => CARTA[i]).filter(Boolean);
+  const box = document.getElementById('seleccion');
+  box.classList.toggle('vis', l.length > 0); document.body.classList.toggle('con-sel', l.length > 0);
+  document.getElementById('selN').textContent = l.length + (l.length === 1 ? ' tratamiento' : ' tratamientos') + (innerWidth <= 820 ? ' · ' + l.reduce((a, x) => a + x.p, 0) + ' €' : '');
+  document.getElementById('selT').textContent = 'Total orientativo: ' + l.reduce((a, x) => a + x.p, 0) + ' €';
+  document.getElementById('selWa').href = wa('Hola Ángela, vengo de la web. Me interesa:\n' + l.map(x => '• ' + x.n + (x.d && x.cat === 'cejas' && x.n.startsWith('Diseño') ? ' (' + x.d + ')' : '') + ' — ' + x.p + ' €').join('\n') + '\n¿Qué hueco tienes? 😊');
+  document.getElementById('selWa').target = '_blank';
+}
+pintar(); barraSel();
+
+/* ---------- Test ---------- */
+const ICON = {"mirada": "<svg viewBox=\"0 0 24 24\"><path d=\"M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M5 5.5c2-1.6 4.4-2.3 7-2.3\"/></svg>", "piel": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 3c4 3.5 6 6.6 6 9.5A6 6 0 0 1 6 12.5C6 9.6 8 6.5 12 3z\"/><path d=\"M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5\"/></svg>", "vello": "<svg viewBox=\"0 0 24 24\"><path d=\"M5 19c6 0 12-5 14-14-9 2-14 8-14 14z\"/><path d=\"M5 19l7-7\"/></svg>", "manos": "<svg viewBox=\"0 0 24 24\"><path d=\"M8 21v-7l-2-3a1.6 1.6 0 0 1 2.6-1.8L10 11V4.5a1.5 1.5 0 0 1 3 0V10\"/><path d=\"M13 9.5a1.5 1.5 0 0 1 3 0V11a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1\"/></svg>"};
+const T = {
+  q1: { t: '¿Qué te apetece cuidar?', o: [['mirada', ICON.mirada, 'Mi mirada', 'Cejas y pestañas'], ['piel', ICON.piel, 'Mi piel', 'Rostro y textura'], ['vello', ICON.vello, 'Adiós al vello', 'Láser o cera'], ['manos', ICON.manos, 'Manos y pies', 'Color y cuidado']] },
+  mirada: { t: '¿Qué te gustaría conseguir?', o: [['m-orden', '', 'Cejas más ordenadas', 'Sin compromiso, por semanas'], ['m-relleno', '', 'Rellenar huecos de verdad', 'Algo que dure meses'], ['m-pest', '', 'Pestañas con curva', 'Sin extensiones'], ['m-todo', '', 'Un cambio de mirada completo', 'Cejas y pestañas a la vez']] },
+  piel: { t: '¿Qué notas en tu piel?', o: [['p-apagada', '', 'Apagada o cansada', 'Le falta luz'], ['p-poros', '', 'Poros e impurezas', 'Brillos, puntos negros'], ['p-firmeza', '', 'Menos firme', 'La noto más floja'], ['p-manchas', '', 'Manchas', 'Tono irregular']] },
+  vello: { t: '¿Cómo lo prefieres?', o: [['v-laser', '', 'Olvidarme poco a poco', 'Láser, una sesión cada 2 meses'], ['v-cera', '', 'Algo puntual', 'Cera, cuando lo necesite'], ['v-primera', '', 'Nunca he probado láser', 'Quiero empezar']] },
+  manos: { t: '¿Qué buscas?', o: [['h-dura', '', 'Que me dure', 'Semipermanente'], ['h-color', '', 'Un color para hoy', 'Tradicional'], ['h-pies', '', 'Pies listos', 'Pedicura']] },
+};
+const R = {
+  'm-orden': [['Laminado de cejas', 'Peinadas y ordenadas unas semanas.', '38 €'], ['Diseño de cejas', 'La forma que mejor te va.', '8 €']],
+  'm-relleno': [['Microblading pelo a pelo', 'Antes, valoramos tu piel y tu forma ideal.', '250 € con repaso'], ['Micropigmentación con máquina', 'Más definida; ideal en pieles grasas.', '300 €']],
+  'm-pest': [['Lifting de pestañas', 'Tu pestaña natural, más curvada.', '38 €'], ['Lifting + laminado', 'Mirada completa en una cita.', '60 €']],
+  'm-todo': [['Lifting + laminado', 'Ahorras 16 € frente a sueltos.', '60 €'], ['Diseño de cejas', 'Para rematar la forma.', '8 €']],
+  'p-apagada': [['PDRN Glow · Toskani', 'Luminosidad e hidratación.', '85 €'], ['Ritual Luxe Skin con PDRN', 'Una hora para tu piel.', '120 €']],
+  'p-poros': [['Limpieza facial profunda', 'El primer paso para tu piel.', '70 €'], ['Hollywood Carbon Peel', 'Textura más uniforme.', '70 €']],
+  'p-firmeza': [['Diatermia facial', 'Firmeza y luz, muy relajante.', '70 €'], ['Peptide Lift · Toskani', 'Aspecto más firme.', '85 €']],
+  'p-manchas': [['Valoración de tu piel', 'Primero la miro en cabina y te digo qué opción hay.', 'Te lo cuento por WhatsApp'], ['Exomelan con PDRN vegetal', 'Protocolo de manchas · con valoración.', 'Según valoración']],
+  'v-laser': [['Bono 3 sesiones de cuerpo completo', 'Una cada dos meses.', '245 €'], ['Ingles + axilas', 'Si solo quieres lo básico.', '55 €']],
+  'v-cera': [['Cera desechable', 'Por zonas, cuando quieras.', 'desde 5 €'], ['Cera · piernas completas', '', '25 €']],
+  'v-primera': [['Sesión de cuerpo completo', 'Piernas, ingles, axilas… en una visita.', '99 €'], ['Después, bono de 3', 'Para seguir con ahorro.', '245 €']],
+  'h-dura': [['Manicura semipermanente', 'Victoria Vynn.', '18 €'], ['Pedicura semipermanente', '', '40 €']],
+  'h-color': [['Manicura tradicional', 'Masglo, a tu color.', '10 €'], ['Pedicura', '', '35 €']],
+  'h-pies': [['Pedicura semipermanente', 'Para olvidarte semanas.', '40 €'], ['Pedicura', '', '35 €']],
+};
+const caja = document.getElementById('testCaja');
+function paso(k, n) {
+  const q = T[k];
+  caja.innerHTML = `<div class="pasos">${[0, 1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div><div class="preg"><h3>${q.t}</h3><div class="opc">${q.o.map(o => `<button type="button" data-k="${o[0]}">${o[1] ? `<span class="ic">${o[1]}</span>` : ''}<b>${o[2]}</b><span>${o[3]}</span></button>`).join('')}</div></div>` + (n ? '<p style="margin:18px 0 0"><button class="volver" type="button" data-k="q1">Empezar de nuevo</button></p>' : '');
+}
+let pendiente = null;
+function cuando(k, elegido) {
+  pendiente = [k, elegido];
+  caja.innerHTML = `<div class="pasos"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="preg"><h3>¿Cuándo te viene mejor?</h3><div class="opc">${[['Por la mañana', 'De lunes a jueves'], ['Lunes o miércoles por la tarde', 'Hasta las 18:00'], ['Jueves por la tarde', 'De 16:00 a 20:00'], ['Me adapto', 'Cuando tengas hueco']].map(o => `<button type="button" data-cu="${o[0]}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join('')}</div></div><p style="margin:18px 0 0"><button class="volver" type="button" data-k="q1">Empezar de nuevo</button></p>`;
+}
+function resultado(k, elegido, momento) {
+  const r = R[k];
+  caja.innerHTML = `<div class="pasos"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><h3 style="font-size:clamp(24px,3vw,34px);margin-bottom:6px">Yo empezaría por aquí</h3><p style="color:var(--cacao);margin:0 0 16px">Es una orientación: en cabina miro tu caso y lo ajustamos.</p><div class="result">${r.map((x, i) => `<div class="rcard"><small>${i ? 'También te puede ir bien' : 'Mi propuesta'}</small><b>${x[0]}</b><p>${x[1]}</p><div class="pr">${x[2]}</div></div>`).join('')}</div><a class="btn btn-p" target="_blank" rel="noopener" href="${wa('Hola Ángela, vengo de la web. He hecho el test (' + elegido + ') y me sale: ' + r[0][0] + '. Me viene mejor: ' + momento.toLowerCase() + '. ¿Me orientas? 😊')}">Escribir a Ángela</a><button class="volver" type="button" data-k="q1">Repetir el test</button>`;
+}
+caja.onclick = e => {
+  const cu = e.target.closest('[data-cu]'); if (cu && pendiente) return resultado(pendiente[0], pendiente[1], cu.dataset.cu);
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  const k = b.dataset.k;
+  if (k === 'q1') return paso('q1', 0);
+  if (T[k]) return paso(k, 1);
+  if (R[k]) return cuando(k, b.querySelector('b').textContent);
+};
+paso('q1', 0);
+
+/* ---------- Láser ---------- */
+const ZONAS = [['axilas', 'Axilas'], ['ingles', 'Ingles'], ['integrales', 'Ingles integrales'], ['piernas', 'Piernas completas'], ['media', 'Media pierna'], ['cara', 'Cara completa'], ['labio', 'Labio superior']];
+const zsel = new Set(['axilas', 'ingles']);
+const chips = document.getElementById('chipsLaser');
+chips.innerHTML = ZONAS.map(z => `<button class="chip" type="button" data-z="${z[0]}">${z[1]}</button>`).join('');
+function toggleZ(z) {
+  if (zsel.has(z)) zsel.delete(z); else { zsel.add(z); const ex = { piernas: ['media'], media: ['piernas'], cara: ['labio'], labio: ['cara'], ingles: ['integrales'], integrales: ['ingles'] }[z] || []; ex.forEach(x => zsel.delete(x)); }
+  pintarLaser();
+}
+chips.onclick = e => { const b = e.target.closest('[data-z]'); if (b) toggleZ(b.dataset.z); };
+document.querySelectorAll('.zona').forEach(z => { z.setAttribute('tabindex', 0); z.setAttribute('role', 'button'); z.setAttribute('aria-label', 'Zona: ' + (ZONAS.find(x => x[0] === z.dataset.z) || [, z.dataset.z])[1]); z.onclick = () => toggleZ(z.dataset.z); z.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleZ(z.dataset.z); } }; });
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+function planLaser() {
+  // Elige el paquete de su carta que cubre las zonas elegidas
+  const z = zsel, cuerpo = z.has('piernas') || z.has('media');
+  const lineas = []; let total = 0, consultar = false;
+  const resto = z.has('axilas') || z.has('ingles') || z.has('integrales');
+  if (cuerpo && resto) { lineas.push(['Sesión de cuerpo completo', 99, 'Incluye piernas, pubis, ingles, axilas y perianal']); total += 99; }
+  else if (cuerpo) { lineas.push([z.has('piernas') ? 'Piernas completas' : 'Media pierna', null, 'Precio por zona: te lo confirmo']); consultar = true; }
+  else if ((z.has('ingles') || z.has('integrales')) && z.has('axilas')) { const i = z.has('integrales'); lineas.push([i ? 'Ingles integrales + axilas' : 'Ingles + axilas', i ? 69 : 55, 'Combinación de su carta']); total += i ? 69 : 55; }
+  else if (z.has('axilas') || z.has('ingles') || z.has('integrales')) { lineas.push([z.has('axilas') ? 'Axilas' : 'Ingles', null, 'Precio por zona: a confirmar']); consultar = true; }
+  if (z.has('cara')) { lineas.push(['Cara completa', 47, '']); total += 47; }
+  if (z.has('labio')) { lineas.push(['Labio superior', 15, '']); total += 15; }
+  return { lineas, total, cuerpo: cuerpo && resto, consultar };
+}
+function pintarLaser() {
+  chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', zsel.has(c.dataset.z)));
+  document.querySelectorAll('.zona').forEach(z => z.classList.toggle('on', zsel.has(z.dataset.z) || (z.dataset.z === 'ingles' && zsel.has('integrales')) || (z.dataset.z === 'media' && zsel.has('piernas'))));
+  const { lineas, total, cuerpo, consultar } = planLaser();
+  const inicio = HOY.getMonth();
+  const cal = Array.from({ length: 8 }, (_, i) => { const m = (inicio + i) % 12; return `<span class="${i % 2 === 0 && i <= 4 ? 's' : ''} ${m >= 5 && m <= 7 ? 'v' : ''}">${MESES[m]}</span>`; }).join('');
+  const nombres = ZONAS.filter(x => zsel.has(x[0])).map(x => x[1]).join(', ');
+  document.getElementById('cuentaLaser').innerHTML = zsel.size ? `
+    ${lineas.map(l => `<div class="fila"><span>${l[0]}${l[2] ? `<br><small style="color:var(--cacao)">${l[2]}</small>` : ''}</span><b>${l[1] == null ? '—' : l[1] + ' €'}</b></div>`).join('')}
+    ${total && lineas.length > 1 ? `<div class="fila"><span><strong>Por sesión</strong></span><b>${total} €${consultar ? ' +' : ''}</b></div>` : ''}
+    <div class="ahorro">${cuerpo ? 'Con el <strong>bono de 3 sesiones de cuerpo completo (245 €)</strong> ahorras 52 € frente a 3 sueltas.' : 'Por <strong>99 € haces cuerpo completo</strong>: piernas, pubis, ingles, axilas y perianal en la misma sesión.'}</div>
+    <div class="calend" aria-label="Calendario orientativo">${cal}</div>
+    <p class="nota">Verde: sesiones si empiezas este mes (una cada dos meses). Marco dorado: verano. Precios orientativos de su carta: se confirman en cabina.</p>
+    <a class="btn btn-p" style="margin-top:14px" target="_blank" rel="noopener" href="${wa('Hola Ángela, vengo de la web. Quiero láser en: ' + nombres + '. ¿Cuándo empezamos? 😊')}">Pedir mi primera sesión</a>` :
+    '<p style="margin:0;color:var(--cacao)">Elige al menos una zona.</p>';
+}
+pintarLaser();
+
+/* ---------- Vale regalo ---------- */
+const vale = document.getElementById('vale');
+let imp = 70;
+function pintarVale() {
+  const para = document.getElementById('iPara').value.trim(), de = document.getElementById('iDe').value.trim(), dedi = document.getElementById('iDedi').value.trim();
+  document.getElementById('vDedi').textContent = dedi ? '«' + dedi + '»' : '';
+  document.getElementById('vImp').textContent = imp + ' €';
+  document.getElementById('vPara').textContent = para ? 'Para ' + para : 'Para ti';
+  document.getElementById('vDe').textContent = (de ? 'De parte de ' + de + ' · ' : 'Con cariño · ') + 'Estética Avanzada Aysa · Motril';
+  const v = document.getElementById('valeWa');
+  v.href = wa(`Hola Ángela, vengo de la web. Quiero un vale regalo de ${imp} €` + (para ? ` para ${para}` : '') + (de ? `, de parte de ${de}` : '') + (dedi ? `. Dedicatoria: «${dedi}»` : '') + '. ¿Cómo lo hacemos? 🎁'); v.target = '_blank'; v.rel = 'noopener';
+}
+document.getElementById('importes').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; imp = +b.dataset.v; document.querySelectorAll('#importes button').forEach(x => x.setAttribute('aria-pressed', x === b)); pintarVale(); };
+['iPara', 'iDe', 'iDedi'].forEach(i => document.getElementById(i).oninput = pintarVale);
+vale.addEventListener('pointermove', e => { const r = vale.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; vale.style.setProperty('--ry', x * 10 + 'deg'); vale.style.setProperty('--rx', -y * 8 + 'deg'); vale.style.setProperty('--brillo', (x * 160) + '%'); });
+vale.addEventListener('pointerleave', () => { vale.style.setProperty('--ry', '0deg'); vale.style.setProperty('--rx', '0deg'); vale.style.setProperty('--brillo', '-60%'); });
+pintarVale();
+
+/* ---------- Horario en vivo ---------- */
+const HOR = [ // 0 = domingo
+  ['Domingo', null], ['Lunes', [[600, 1080]]], ['Martes', [[600, 780]]], ['Miércoles', [[600, 1080]]], ['Jueves', [[570, 810], [960, 1200]]], ['Viernes', null], ['Sábado', 'cita']];
+const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+function pintarHorario() {
+  const d = new Date(), dia = d.getDay(), min = d.getHours() * 60 + d.getMinutes();
+  const k = md(d), descanso = k >= '01-10' && k <= '01-24';
+  document.getElementById('horario').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => { const [n, h] = HOR[i]; return `<tr class="${i === dia ? 'hoy' : ''}"><td>${n}</td><td>${h === null ? 'Cerrado' : h === 'cita' ? 'Con cita previa' : h.map(r => hm(r[0]) + ' – ' + hm(r[1])).join(' y ')}</td></tr>`; }).join('');
+  const h = HOR[dia][1];
+  let ab = false, txt = '';
+  if (descanso) txt = 'De descanso hasta el 24 de enero';
+  else if (Array.isArray(h)) { const r = h.find(r => min >= r[0] && min < r[1]); if (r) { ab = true; txt = 'Abierto ahora · cierra a las ' + hm(r[1]); } else { const s = h.find(r => min < r[0]); txt = s ? 'Abre hoy a las ' + hm(s[0]) : 'Cerrado ahora · escríbeme y te contesto'; } }
+  else txt = h === 'cita' ? 'Hoy, solo con cita previa' : 'Hoy cerrado · escríbeme y te contesto';
+  const e = document.getElementById('estado'); e.classList.toggle('ab', ab); e.querySelector('span').textContent = txt;
+}
+pintarHorario(); setInterval(pintarHorario, 60000);
+
+/* ---------- Música (apagada por defecto, con fundidos) ---------- */
+const audio = document.getElementById('audio'), bm = document.getElementById('musica');
+audio.src = TEMP.musica || DEFECTO.musica; audio.volume = 0;
+let fundido = null, quiere = false;
+function fundir(dest, ms, fin) { clearInterval(fundido); const ini = audio.volume, t0 = performance.now(); fundido = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); audio.volume = ini + (dest - ini) * k; if (k >= 1) { clearInterval(fundido); fin && fin(); } }, 40); }
+function sonar() { audio.play().then(() => { bm.setAttribute('aria-pressed', true); fundir(.35, 1500); }).catch(() => { bm.title = 'No se pudo reproducir'; }); }
+bm.onclick = () => { if (audio.paused) { quiere = true; sonar(); } else { quiere = false; bm.setAttribute('aria-pressed', false); fundir(0, 800, () => audio.pause()); } };
+document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) fundir(0, 300, () => audio.pause()); else if (!document.hidden && quiere) sonar(); });
+</script>
+</body>
+</html>

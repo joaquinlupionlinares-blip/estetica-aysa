@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta para Estética Avanzada Aysa · Presentación</title>
+<link rel="icon" href="media/logo-aysa.png">
+<style>
+@font-face{font-family:"Playfair";src:url(media/fuentes/playfair-display-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Playfair";src:url(media/fuentes/playfair-display-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(media/fuentes/montserrat-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Allura";src:url(media/fuentes/allura-normal.woff2) format("woff2");font-display:swap}
+:root{--marfil:#F7F2EA;--hueso:#EFE6D8;--arena:#E4D6C2;--salvia:#8E9A7E;--salvia-o:#5F6B52;--salvia-c:#DDE2D3;--espresso:#3B2F2A;--cacao:#6B5448;--champan:#C9A97A;--champan-o:#A9874F;--rojo:#A4553F;--rojo-c:#F3E1D9;--pest:38px;--serif:"Playfair",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--pest) + 56px)}
+body{margin:0;background:var(--marfil);color:var(--espresso);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+em{font-style:italic;color:var(--salvia-o)}
+a{color:inherit}
+.pestanas{position:fixed;top:0;left:0;right:0;height:var(--pest);z-index:120;display:flex;align-items:center;justify-content:center;gap:4px;background:#2A221E;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.pestanas a{color:#CDBFAF;text-decoration:none;padding:8px 14px;border-radius:99px}
+.pestanas a[aria-current]{background:var(--champan);color:#2A221E}
+.pestanas .demo{position:absolute;right:14px;color:#8F8175;font-weight:500;text-transform:none;letter-spacing:0}
+@media(max-width:640px){.pestanas .demo{display:none}.pestanas a{padding:8px 10px}}
+.indice{position:fixed;top:var(--pest);left:0;right:0;z-index:100;display:flex;gap:4px;overflow-x:auto;padding:10px clamp(14px,4vw,48px);background:rgba(247,242,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--arena);scrollbar-width:none}
+.indice a{flex:none;text-decoration:none;font:600 12px/1 var(--sans);padding:8px 12px;border-radius:99px;color:var(--cacao)}
+.indice a.on{background:var(--espresso);color:var(--marfil)}
+.indice .barra{position:absolute;left:0;bottom:-1px;height:2px;background:var(--champan-o);width:0}
+main{padding-top:calc(var(--pest) + 46px)}
+.dia{min-height:calc(100vh - var(--pest) - 46px);padding:clamp(56px,8vw,110px) clamp(18px,6vw,96px);position:relative}
+.dia+.dia{border-top:1px solid var(--arena)}
+.ant{font:600 11px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--salvia-o);display:flex;gap:12px;align-items:center}
+.ant::before{content:"";width:34px;height:1px;background:var(--champan-o)}
+.dia h2{font-size:clamp(32px,4.4vw,58px);margin:14px 0 16px;max-width:980px}
+.dia .entra{font-size:18px;color:var(--cacao);max-width:760px;margin:0 0 40px}
+.oscura{background:var(--espresso);color:var(--marfil)}
+.oscura .entra,.oscura p{color:#D8CBBD}
+.oscura em{color:var(--champan)}
+.hueso{background:var(--hueso)}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rev.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}}
+
+/* Portada */
+.portada{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;background:radial-gradient(circle at 85% 20%,var(--hueso),var(--marfil) 60%)}
+.portada h1{font-size:clamp(44px,6vw,86px);margin:20px 0}
+.portada .para{font:400 clamp(34px,4vw,50px)/1 "Allura",cursive;color:var(--champan-o)}
+.portada p{font-size:18px;color:var(--cacao);max-width:600px}
+.portada .logo{justify-self:center;width:min(380px,80%);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 40px 80px -40px rgba(59,47,42,.45),inset 0 0 0 1px rgba(169,135,79,.35)}
+.portada .logo img{width:72%}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:15px 26px;font:600 13px/1 var(--sans);letter-spacing:.05em;text-decoration:none;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--espresso);color:var(--marfil)}
+.btn-s{box-shadow:inset 0 0 0 1px rgba(59,47,42,.35)}
+.btn-c{background:var(--champan);color:var(--espresso)}
+.resumen{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:36px;font-size:14px;color:var(--cacao)}
+.resumen b{display:block;font:400 28px var(--serif);color:var(--espresso)}
+@media(max-width:900px){.portada{grid-template-columns:1fr}.portada .logo{width:220px;order:-1}}
+
+/* Notas */
+.notas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.nota{background:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -50px rgba(59,47,42,.6)}
+.nota small{font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--cacao)}
+.nota .n{font:400 54px/1 var(--serif)}
+.nota .n span{font-size:20px;color:var(--cacao)}
+.nota .medidor{height:6px;border-radius:6px;background:var(--hueso);overflow:hidden}
+.nota .medidor i{display:block;height:100%;border-radius:6px;background:var(--salvia-o)}
+.nota.baja .medidor i{background:var(--champan-o)}
+.nota p{margin:0;font-size:14px;color:var(--cacao)}
+@media(max-width:1000px){.notas{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.notas{grid-template-columns:1fr}}
+
+/* Lista de bien */
+.bien{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bien div{border-top:1px solid var(--champan);padding-top:14px}
+.bien b{display:block;font:400 21px/1.2 var(--serif);margin-bottom:6px}
+.bien p{margin:0;font-size:14.5px;color:var(--cacao)}
+@media(max-width:900px){.bien{grid-template-columns:1fr}}
+
+/* Hallazgos */
+.hall{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:42px 0;border-bottom:1px solid var(--arena)}
+.hall:last-child{border:0}
+.hall:nth-child(even) .fig{order:2}
+.hall .fig{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(59,47,42,.6);background:#fff}
+.hall .fig.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:transparent;box-shadow:none}
+.hall .fig.duo img{border-radius:14px;box-shadow:0 20px 40px -30px rgba(59,47,42,.6)}
+.hall figcaption{font-size:12px;color:var(--cacao);padding:10px 14px;background:#fff}
+.hall h3{font-size:clamp(24px,2.6vw,34px);margin:10px 0 12px}
+.hall p{margin:0 0 12px;color:var(--cacao)}
+.etq{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 11px;border-radius:99px}
+.etq.alta{background:var(--rojo-c);color:var(--rojo)}
+.etq.media{background:#F1E6CF;color:#8A6A2F}
+.etq.facil{background:var(--salvia-c);color:var(--salvia-o)}
+.arreglo{background:var(--salvia-c);border-radius:14px;padding:12px 16px;font-size:14.5px}
+.arreglo b{color:var(--salvia-o)}
+.errores{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.errores li{background:#fff;border-radius:14px;padding:14px 16px;font-size:14.5px;border-left:3px solid var(--champan)}
+.errores li b{display:block;font:500 16px var(--serif);margin-bottom:2px}
+@media(max-width:900px){.hall{grid-template-columns:1fr}.hall:nth-child(even) .fig{order:0}}
+
+/* Gráfico competencia */
+.graf{background:#fff;border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 30px 60px -50px rgba(59,47,42,.6);position:relative}
+.graf h3{font-size:22px;margin-bottom:4px}
+.graf .sub{font-size:13px;color:var(--cacao);margin:0 0 20px}
+.fila{display:grid;grid-template-columns:minmax(150px,340px) 1fr 54px;gap:14px;align-items:center;padding:4px 0;font-size:13.5px;border-radius:8px}
+.fila:hover{background:var(--marfil)}
+.fila .nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fila .pista{position:relative;height:18px}
+.fila .pista i{position:absolute;left:0;top:3px;height:12px;border-radius:0 4px 4px 0;background:#CDBFB1;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.fila .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--cacao)}
+.fila.aysa .nom,.fila.aysa .val{font-weight:700;color:var(--espresso)}
+.fila.aysa .pista i{background:var(--salvia-o)}
+.fila.salon .pista i{background:repeating-linear-gradient(45deg,#CDBFB1 0 4px,#E4D9CD 4px 8px)}
+.tip{position:absolute;pointer-events:none;background:var(--espresso);color:var(--marfil);font-size:12.5px;padding:8px 11px;border-radius:10px;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:5}
+.graf details{margin-top:18px;font-size:13px}
+.graf table{border-collapse:collapse;margin-top:10px;width:100%;max-width:560px}
+.graf td,.graf th{text-align:left;padding:5px 8px;border-bottom:1px solid var(--hueso)}
+.graf td:nth-child(n+2),.graf th:nth-child(n+2){text-align:right}
+.conclu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.conclu div{background:rgba(255,255,255,.6);border-radius:16px;padding:16px 18px;font-size:14.5px;color:var(--cacao)}
+.conclu b{display:block;font:400 30px var(--serif);color:var(--espresso)}
+@media(max-width:700px){.fila{grid-template-columns:120px 1fr 40px;font-size:12px}.conclu{grid-template-columns:1fr}}
+
+/* Propuesta */
+.piezas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pieza{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.pieza .num{font:italic 400 15px var(--serif);color:var(--champan)}
+.pieza h3{font-size:30px}
+.pieza ul{margin:0;padding-left:18px;color:#D8CBBD;font-size:14.5px;display:grid;gap:6px}
+.pieza .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:1000px){.piezas{grid-template-columns:1fr}}
+
+/* Plan */
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:p}
+.etapa{background:#fff;border-radius:20px;padding:22px;position:relative}
+.etapa small{font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--salvia-o)}
+.etapa h3{font-size:22px;margin:8px 0 10px}
+.etapa ul{margin:0;padding-left:18px;font-size:14px;color:var(--cacao);display:grid;gap:6px}
+.etapa .meta{margin-top:12px;font-size:13px;background:var(--salvia-c);border-radius:10px;padding:8px 10px}
+@media(max-width:1000px){.plan{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.plan{grid-template-columns:1fr}}
+
+/* Revisar */
+.revisar{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.revisar div{background:#fff;border-radius:18px;padding:20px 22px;font-size:14.5px;color:var(--cacao)}
+.revisar b{display:block;font:500 18px var(--serif);color:var(--espresso);margin-bottom:6px}
+@media(max-width:900px){.revisar{grid-template-columns:1fr}}
+
+/* Petición */
+.peticion{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.uno{background:#fff;border-radius:28px;padding:34px;box-shadow:0 40px 80px -50px rgba(59,47,42,.6)}
+.uno .ic{font-size:40px}
+.uno h3{font-size:32px;margin:10px 0}
+.despues{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.despues li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--cacao)}
+.despues li span{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--champan);display:grid;place-items:center;font:500 14px var(--serif);color:var(--champan-o)}
+@media(max-width:900px){.peticion{grid-template-columns:1fr}}
+.ver-cap{display:none}
+.cierre{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.cierre .caja{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:28px}
+.cierre .caja b{display:block;font:400 26px var(--serif);color:var(--marfil);margin-bottom:6px}
+.ic-linea{width:40px;height:40px;fill:none;stroke:var(--champan-o);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.uno .uno-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--espresso);color:var(--marfil);font:500 14px var(--serif);margin-right:10px;vertical-align:middle}
+@media(max-width:700px){
+  .hall .fig{display:none}
+  .hall .fig.abierta{display:block}
+  .hall .fig.duo.abierta{display:grid}
+  .ver-cap{display:inline-flex;margin:4px 0 14px;border:1px solid var(--arena);background:#fff;border-radius:99px;padding:10px 16px;font:600 13px var(--sans);color:var(--espresso);cursor:pointer}
+  .fila{grid-template-columns:1fr 44px;row-gap:2px;padding:6px 6px}
+  .fila .nom{grid-column:1 / -1;white-space:normal;font-size:13px}
+  .fila .pista{grid-column:1}
+  .fila.aysa{background:var(--salvia-c)}
+  .portada .ant{padding-right:96px}
+  .portada .logo{width:84px;order:0;position:absolute;top:28px;right:18px;box-shadow:none}
+  .cierre{grid-template-columns:1fr}
+  .dia{min-height:0}
+}
+footer{background:#2A221E;color:#A99B8F;padding:30px clamp(18px,6vw,96px);font-size:13px}
+</style>
+</head>
+<body>
+<nav class="pestanas" aria-label="Partes de la propuesta">
+  <a href="./" aria-current="page">Presentación</a><a href="web/">Web</a><a href="trastienda/">Trastienda</a>
+  <span class="demo">Propuesta · diciembre 2026</span>
+</nav>
+<nav class="indice" id="indice" aria-label="Índice">
+  <a href="#inicio">Inicio</a><a href="#mirado">Lo que he mirado</a><a href="#bien">Lo que ya tienes</a><a href="#falla">Lo que frena</a><a href="#competencia">Motril</a><a href="#propuesta">La propuesta</a><a href="#plan">Plan 90 días</a><a href="#revisar">A revisar</a><a href="#siguiente">Siguiente paso</a><a href="#hablamos">¿Lo hablamos?</a>
+  <span class="barra" id="barra"></span>
+</nav>
+
+<main>
+<section class="dia portada" id="inicio">
+  <div class="rev">
+    <div class="ant">Propuesta de presencia digital</div>
+    <h1>Que Motril vea <em>lo bien que trabajas</em></h1>
+    <div class="para">Para Ángela Estévez</div>
+    <p>He revisado tu web, tu ficha de Google, tus redes y los centros de estética de Motril. Aquí tienes lo que he encontrado, lo que ya haces bien, lo que hoy frena a las clientas nuevas y cómo lo arreglaríamos. Al final puedes abrir la web nueva y la trastienda (tu panel privado para citas, mensajes y reseñas) que te he preparado.</p>
+    <div class="btns">
+      <a class="btn btn-p" href="#mirado">Empezar</a>
+      <a class="btn btn-s" href="web/">Ver la web nueva</a>
+      <a class="btn btn-s" href="trastienda/">Ver la trastienda</a>
+    </div>
+    <div class="resumen">
+      <div><b>+25</b>años de oficio</div>
+      <div><b>5,0 ★</b>en Google</div>
+      <div><b>3.980</b>seguidoras en Instagram</div>
+      <div><b>Puesto 14</b>de 16 en reseñas en Motril</div>
+    </div>
+  </div>
+  <div class="logo rev"><img src="media/logo-aysa.png" alt="Logotipo Ángela Estévez · Estética Avanzada Aysa"></div>
+</section>
+
+<section class="dia hueso" id="mirado">
+  <div class="ant">1 · Lo que he mirado</div>
+  <h2>Cuatro sitios donde te buscan, <em>cuatro notas</em></h2>
+  <p class="entra">Notas sobre 10, revisado el 16 de diciembre de 2026. No miden tu trabajo, que tus clientas puntúan con un 5, sino lo que ve alguien que aún no te conoce. Un 10 sería: tú en portada, 50 reseñas y una publicación cada semana.</p>
+  <div class="notas">
+    <div class="nota rev"><small>Tu web · lo que ve quien no te conoce</small><div class="n">6,5<span>/10</span></div><div class="medidor"><i style="width:65%"></i></div><p>Bien hecha por dentro: precios claros, una página por servicio, reserva y vales online. Pero no se te ve a ti y todas las fotos son de catálogo.</p></div>
+    <div class="nota baja rev"><small>Google · cuánto te encuentran</small><div class="n">4<span>/10</span></div><div class="medidor"><i style="width:40%"></i></div><p>Tu nota es perfecta (5,0), pero con 10 reseñas y en la categoría «Spa» casi no apareces. En la ficha del salón (94 reseñas, también de peluquería) hay reseñas tuyas que no suman en la tuya.</p></div>
+    <div class="nota baja rev"><small>Redes · cuánto te responden</small><div class="n">4,5<span>/10</span></div><div class="medidor"><i style="width:45%"></i></div><p>3.980 seguidores en Instagram, pero unos 10 «me gusta» por publicación y nada nuevo desde el 20 de octubre. El TikTok de tu web no existe.</p></div>
+    <div class="nota baja rev"><small>Frente a Motril</small><div class="n" style="font-size:44px">Puesto 14<span> de 16</span></div><div class="medidor"><i style="width:18%"></i></div><p>De los 16 centros de estética que salen en Google al buscar en Motril, solo dos tienen menos reseñas que tú. Y las reseñas pesan mucho en quién recibe la llamada.</p></div>
+  </div>
+</section>
+
+<section class="dia" id="bien">
+  <div class="ant">2 · Lo que ya tienes</div>
+  <h2>Hay mucho hecho, <em>y bien hecho</em></h2>
+  <p class="entra">No partimos de cero. Esto se queda y se aprovecha:</p>
+  <div class="bien">
+    <div class="rev"><b>Tu trabajo, de 5 estrellas</b><p>Todas las reseñas de tu ficha son de 5 estrellas: «Se nota el cariño y la profesionalidad con la que trabaja» (Cristina R., hace una semana).</p></div>
+    <div class="rev"><b>Precios a la vista</b><p>Tu carta completa está publicada con sus precios. Eso genera confianza y ahorra preguntas por WhatsApp.</p></div>
+    <div class="rev"><b>Antes y después reales</b><p>Tus cejas con microblading y PhiBrows y tus liftings son tu mejor anuncio. Ya los tienes hechos.</p></div>
+    <div class="rev"><b>Marcas profesionales</b><p>Toskani, Arkana, Mesoestetic y Germaine de Capuccini te colocan en la gama alta de la zona.</p></div>
+    <div class="rev"><b>Vales y reserva online</b><p>La tienda de vales con pago online y la reserva desde el móvil funcionan.</p></div>
+    <div class="rev"><b>Una web que Google entiende</b><p>Cada página tiene su título con «Motril, Granada», sus precios en formato que Google lee y un mapa del sitio. Esa base se conserva.</p></div>
+  </div>
+</section>
+
+<section class="dia hueso" id="falla">
+  <div class="ant">3 · Lo que hoy frena a las clientas nuevas</div>
+  <h2>Siete cosas, <em>casi todas fáciles de arreglar</em></h2>
+  <p class="entra">Ordenadas por lo que pesan en la decisión de alguien que te busca por primera vez.</p>
+
+  <div class="hall rev">
+    <button class="ver-cap" type="button">Ver la captura</button>
+    <figure class="fig duo" style="margin:0"><img src="media/analisis/google-estetica-ficha.jpg" alt="Ficha de Google de Estética Avanzada Aysa: 5,0 con 10 reseñas, categoría Spa"><img src="media/analisis/google-salon-ficha.jpg" alt="Ficha de Google de Salón Aysa: 4,7 con 94 reseñas"></figure>
+    <div>
+      <span class="etq alta">Urgente</span>
+      <h3>Tu ficha de Google tiene poco peso</h3>
+      <p>Tu ficha, <strong>«Estetica Avanzada Aysa»</strong>, tiene un 5,0 pero solo 10 reseñas y está en la categoría <strong>«Spa»</strong>. En la misma dirección está la del <strong>Salón Aysa</strong> (94 reseñas, sobre todo de peluquería), donde también hay reseñas tuyas, como la de Alba: «el mejor sitio de toda la costa para hacerte el lifting». Esas no suman en tu ficha.</p>
+      <p>Quien busca «estética Motril» ve primero centros con 100, 200 o 300 reseñas.</p>
+      <div class="arreglo"><b>Cómo se arregla:</b> poner tu ficha en la categoría «Centro de estética», añadir fotos reales y pedir la reseña al terminar cada cita (en la trastienda va el mensaje preparado y un QR para la cabina). Objetivo: 50 reseñas en 90 días.</div>
+    </div>
+  </div>
+
+  <div class="hall rev">
+    <button class="ver-cap" type="button">Ver la captura</button>
+    <figure class="fig" style="margin:0"><img src="media/analisis/web-fotos.jpg" alt="Todas las fotos de la web actual: imágenes de catálogo"><figcaption>Las 39 imágenes de tu web actual.</figcaption></figure>
+    <div>
+      <span class="etq alta">Urgente</span>
+      <h3>En tu web no sales tú</h3>
+      <p>Todas las fotos de la web parecen de banco de imágenes o hechas con IA: modelos, guantes azules o una jeringuilla. Ninguna es de tu cabina, de tus manos o de tus resultados. Y en Instagram tienes antes y después reales que nadie ve desde la web.</p>
+      <p>En estética, lo primero que mira una clienta nueva es quién la va a atender y qué resultados consigue.</p>
+      <div class="arreglo"><b>Cómo se arregla:</b> tú como protagonista, tus resultados reales con un comparador de antes y después, y las fotos de catálogo solo de apoyo. En la web nueva ya lo verás montado.</div>
+    </div>
+  </div>
+
+  <div class="hall rev">
+    <button class="ver-cap" type="button">Ver la captura</button>
+    <figure class="fig" style="margin:0"><img src="media/analisis/web-hoy.jpg" alt="Web actual con la ventana de vacaciones y el aviso de cookies tapando la portada"><figcaption>Lo que se ve hoy al entrar en esteticaaysa.com</figcaption></figure>
+    <div>
+      <span class="etq media">Importante</span>
+      <h3>Al entrar, dos ventanas tapan la web</h3>
+      <p>La ventana de «Nos vamos de vacaciones», del 10 al 24 de enero, sale en todas las páginas un mes antes, justo cuando la gente busca regalos de Navidad. Encima aparece el aviso de cookies. En el móvil, lo primero que ve la clienta es un aviso, no tu trabajo.</p>
+      <div class="arreglo"><b>Cómo se arregla:</b> una cinta fina arriba que cambia sola según la fecha: Navidad y vales hasta el 6 de enero, aviso de descanso solo del 10 al 24 y «vuelta de vacaciones» después.</div>
+    </div>
+  </div>
+
+  <div class="hall rev">
+    <button class="ver-cap" type="button">Ver la captura</button>
+    <figure class="fig" style="margin:0;padding:18px;background:#fff">
+      <ul class="errores">
+        <li><b>Manicura tradicional Masglo</b>Su descripción es el texto de la diatermia facial («energía térmica controlada»).</li>
+        <li><b>Láser por zonas</b>Los precios son idénticos a los de la cera: piernas completas con láser a 25 €, mientras que la sesión de cuerpo completo cuesta 99 €. Seguramente se copiaron por error.</li>
+        <li><b>Limpieza facial</b>70 € en la web y 55 € en Instagram («Antes 70 €, ahora 55 €»), sin fecha de fin.</li>
+        <li><b>Opiniones del inicio</b>La primera habla de «cuidado del cabello»: es del salón, no de la estética.</li>
+        <li><b>«Láser Total Aysa», primera sesión a 99 €</b>Se anuncia como oferta de bienvenida, pero en las preguntas frecuentes de tu web la sesión normal también cuesta 99 € (245 € el bono frente a 3 × 99 €). Conviene aclararlo para que no parezca una rebaja que no lo es.</li>
+      </ul>
+    </figure>
+    <div>
+      <span class="etq media">Importante</span>
+      <h3>Pequeños errores que restan confianza</h3>
+      <p>Por sí solos no espantan a nadie, pero juntos hacen dudar, sobre todo con los precios. Si alguien ve 25 € y le cobras otra cosa, la cita empieza mal.</p>
+      <div class="arreglo"><b>Cómo se arregla:</b> una sola carta con un solo precio por servicio, revisada contigo línea a línea, y que la web, Google e Instagram la usen igual.</div>
+    </div>
+  </div>
+
+  <div class="hall rev">
+    <button class="ver-cap" type="button">Ver la captura</button>
+    <figure class="fig" style="margin:0"><img src="media/analisis/instagram-ultimas.jpg" alt="Últimas 12 publicaciones de Instagram"><figcaption>Tus 12 últimas publicaciones (del 7 de julio al 20 de octubre).</figcaption></figure>
+    <div>
+      <span class="etq media">Importante</span>
+      <h3>Instagram tiene público, pero no lo mueve</h3>
+      <p>Tienes 3.980 seguidores y 735 publicaciones. En las 12 últimas, la media es de unos 10 «me gusta»: de cada 400 seguidoras, una da «me gusta». Y desde el 20 de octubre no hay nada nuevo, en plena campaña de Navidad. Lo que mejor funciona: tu reel con el testimonio de una clienta (21) y el post de «lo más vendido» (16).</p>
+      <div class="arreglo"><b>Cómo se arregla:</b> 3 publicaciones a la semana que se repiten (un antes y después, tú explicando algo, una clienta contenta), siempre con una palabra para escribirte por WhatsApp. Así sabes de dónde viene cada clienta. La trastienda las prepara contigo.</div>
+    </div>
+  </div>
+
+  <div class="hall rev">
+    <button class="ver-cap" type="button">Ver la captura</button>
+    <figure class="fig" style="margin:0"><img src="media/analisis/tiktok.jpg" alt="TikTok: no se pudo encontrar esta cuenta"><figcaption>tiktok.com/@esteticaaysa, enlazado en tu web.</figcaption></figure>
+    <div>
+      <span class="etq facil">Rápido de arreglar</span>
+      <h3>El botón de TikTok lleva a una cuenta que no existe</h3>
+      <p>El icono de TikTok de la cabecera y del pie de tu web abre «No se pudo encontrar esta cuenta». Facebook, con 88 seguidores y sin opiniones, da el teléfono del salón y no el tuyo.</p>
+      <div class="arreglo"><b>Cómo se arregla:</b> abrir el TikTok con ese nombre y subir los mismos reels de Instagram, que cuesta cero, o quitar el botón. En Facebook, poner tu WhatsApp.</div>
+    </div>
+  </div>
+
+  <div class="hall rev">
+    <button class="ver-cap" type="button">Ver la captura</button>
+    <figure class="fig" style="margin:0"><img src="media/analisis/web-movil.jpg" alt="Web actual en el móvil" style="max-height:520px;margin:0 auto"><figcaption>Tu web actual en un móvil.</figcaption></figure>
+    <div>
+      <span class="etq facil">Rápido de arreglar</span>
+      <h3>Una web «correcta» que se parece a todas</h3>
+      <p>Tu web sigue el esquema típico de las webs de salones: portada, servicios, opiniones y contacto, con fotos de catálogo. Cumple, pero no te diferencia, y nada invita a quedarse: no hay nada que tocar, probar ni calcular.</p>
+      <div class="arreglo"><b>Cómo se arregla:</b> la web nueva tiene un test que orienta en tres toques, una calculadora de láser con tus precios, una carta con «Mi selección» que llega a tu WhatsApp y vales que se personalizan en pantalla.</div>
+    </div>
+  </div>
+</section>
+
+<section class="dia" id="competencia">
+  <div class="ant">4 · Motril, en reseñas de Google</div>
+  <h2>Tu trabajo es de 5 estrellas; <em>tu ficha, de las más pequeñas</em></h2>
+  <p class="entra">Los centros que salen en Google Maps al buscar «centro de estética Motril» (16, más la ficha del salón), ordenados por número de reseñas.</p>
+  <div class="graf rev" id="graf">
+    <h3>Número de reseñas en Google</h3>
+    <p class="sub">Entre paréntesis, la nota media. La barra rayada es la ficha de Salón Aysa, que comparte dirección contigo.</p>
+    <div id="filas"></div>
+    <div class="tip" id="tip" role="tooltip"></div>
+    <details><summary>Ver como tabla</summary><table id="tabla"><thead><tr><th>Centro</th><th>Nota</th><th>Reseñas</th></tr></thead><tbody></tbody></table></details>
+  </div>
+  <div class="conclu">
+    <div class="rev"><b>336</b>reseñas tiene Violeta Carvajal, el centro con más reseñas de la búsqueda.</div>
+    <div class="rev"><b>5,0</b>Tu nota ya es la más alta posible: lo único que te falta es volumen.</div>
+    <div class="rev"><b>50</b>reseñas en 90 días te ponen al nivel de Mairo (54), con tu nota de 5,0.</div>
+  </div>
+</section>
+
+<section class="dia oscura" id="propuesta">
+  <div class="ant" style="color:var(--champan)">5 · La propuesta</div>
+  <h2>Tres piezas que <em>trabajan juntas</em></h2>
+  <p class="entra">La web atrae, la trastienda te ahorra tiempo y Google e Instagram traen a quien aún no te conoce. Las dos primeras las puedes abrir ahora mismo.</p>
+  <div class="piezas">
+    <div class="pieza rev"><span class="num">I.</span><h3>Una web donde sales tú</h3>
+      <ul><li>Tú en portada: 25 años de oficio y tu firma.</li><li>Antes y después reales que se comparan deslizando.</li><li>Un test de 3 preguntas que recomienda tratamiento y precio.</li><li>Calculadora de láser con tus precios y tu calendario de sesiones.</li><li>Carta con buscador y «Mi selección», que llega a tu WhatsApp.</li><li>Vale de regalo que se personaliza en pantalla.</li><li>Cambia sola por temporadas: Navidad, descanso, San Valentín y láser de primavera.</li><li>Horario en vivo: «Abierto ahora, cierra a las 18:00».</li><li>La idea es que vaya en tu dominio, esteticaaysa.com, y que la tienda de vales y la reserva online sigan enlazadas. Antes hay que confirmar con tu proveedor actual cómo se hace el cambio sin perder lo que tienes en Google.</li></ul>
+      <a class="btn btn-c" href="web/">Abrir la web</a></div>
+    <div class="pieza rev"><span class="num">II.</span><h3>Tu trastienda</h3>
+      <ul><li>Tu día de un vistazo: citas, mensajes y tareas.</li><li>Respuestas de WhatsApp preparadas con IA en tu tono. Tú revisas y envías; la IA no envía nada sola.</li><li>Clientas con su historial y su próximo repaso.</li><li>De dónde viene cada clienta, gracias a una palabra que escribe al contactarte: CEJAS, LASER o REGALO.</li><li>Ideas de vídeo y campañas del año.</li><li>Reseñas: mensaje y QR para llegar a 50.</li></ul>
+      <a class="btn btn-c" href="trastienda/">Abrir la trastienda</a></div>
+    <div class="pieza rev"><span class="num">III.</span><h3>Google e Instagram</h3>
+      <ul><li>Ficha de Google con la categoría buena, fotos reales y una publicación cada semana.</li><li>Una carta y un precio iguales en todas partes.</li><li>3 publicaciones a la semana con un patrón que ya funciona.</li><li>TikTok abierto con tus mismos reels.</li><li>En primavera, anuncios de láser solo para Motril y alrededores.</li></ul></div>
+  </div>
+</section>
+
+<section class="dia hueso" id="plan">
+  <div class="ant">6 · Plan de 90 días</div>
+  <h2>Primero lo que <em>no cuesta nada</em></h2>
+  <p class="entra">Con fechas que respetan tu Navidad y tu descanso del 10 al 24 de enero. Una cosa cada vez, sin agobios.</p>
+  <div class="plan">
+    <div class="etapa rev"><small>Hasta el 9 de enero</small><h3>Arreglos rápidos</h3><ul><li>Ficha de Google como «Centro de estética».</li><li>La ventana de vacaciones, solo como aviso discreto.</li><li>Corregir los textos y precios del apartado 3.</li><li>Abrir TikTok o quitar el botón.</li></ul><div class="meta">Coste: tu tiempo, unas 2 horas.</div></div>
+    <div class="etapa rev"><small>Del 25 de enero al 14 de febrero</small><h3>Reseñas, fotos y San Valentín</h3><ul><li>QR en la cabina y mensaje después de cada cita.</li><li>10 fotos reales tuyas: cabina, manos y resultados.</li><li>Lifting + laminado para San Valentín.</li></ul><div class="meta">Meta: de 10 a 20 reseñas.</div></div>
+    <div class="etapa rev"><small>Del 15 de febrero al 31 de marzo</small><h3>Web nueva e Instagram</h3><ul><li>Web nueva publicada.</li><li>3 publicaciones a la semana, preparadas en la trastienda.</li><li>Empieza la campaña «llega al verano con 3 sesiones de láser».</li></ul><div class="meta">Meta: saber de dónde viene cada clienta nueva.</div></div>
+    <div class="etapa rev"><small>Abril</small><h3>Láser de primavera</h3><ul><li>Anuncio pequeño, solo en Motril y alrededores.</li><li>Seguir pidiendo reseñas en cada cita.</li></ul><div class="meta">Anuncio: lo que tú decidas, al día. Meta: 50 reseñas.</div></div>
+  </div>
+</section>
+
+<section class="dia" id="revisar">
+  <div class="ant">7 · Para revisar con calma</div>
+  <h2>Antes de anunciar más, <em>conviene confirmarlo</em></h2>
+  <p class="entra">No es un problema que yo haya detectado, sino una lista de comprobación. Cuando un servicio se anuncia con fuerza, conviene tener a mano los papeles que lo respaldan. Lo ideal es repasarlo con tu gestoría o con la Delegación de Salud en Granada. Mientras tanto, la web nueva no destaca el láser de manchas ni el Dermapen.</p>
+  <div class="revisar">
+    <div class="rev"><b>Microblading y micropigmentación</b>En Andalucía, la micropigmentación (también el microblading) exige que el local tenga autorización sanitaria y que quien la hace tenga la formación higiénico-sanitaria acreditada (Decreto 286/2002; hay que comprobar la versión vigente). Si ya lo tienes, ponemos el número en la web, junto a tus cejas.</div>
+    <div class="rev"><b>Técnicas con agujas o láser</b>Dermapen, las biomicroagujas, el láser de manchas o quitar pigmento y tatuajes con pico láser están en el límite entre la estética y lo sanitario. Conviene confirmar qué puede anunciar un centro de estética.</div>
+    <div class="rev"><b>Fotos</b>Una de las imágenes de catálogo de tu web muestra una jeringuilla. Da a entender que hay inyecciones, y no es lo que haces. En la web nueva no aparece.</div>
+    <div class="rev"><b>Palabras</b>Una reseña te llama «clínica de medicina estética». Agradece la reseña, pero nunca uses esa expresión tú. En la web nueva se habla de «estética avanzada» y de «aspecto», sin prometer resultados.</div>
+  </div>
+</section>
+
+<section class="dia hueso" id="siguiente">
+  <div class="ant">8 · El siguiente paso</div>
+  <h2>De momento, <em>solo una cosa</em></h2>
+  <div class="peticion">
+    <div class="uno rev"><svg class="ic-linea" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3><span class="uno-n">1</span>Una foto tuya en la cabina</h3><p>Con el móvil y con luz de día, sonriendo, con tus manos trabajando o junto a la camilla. Es lo que más cambia la web: el hueco que verás en «Ángela» espera esa foto. Si puedes, esta semana: así la ves puesta antes de Navidad.</p>
+      <div class="btns"><a class="btn btn-p" href="web/#angela">Ver dónde va</a><a class="btn btn-s" href="web/">Recorrer la web</a></div></div>
+    <div class="rev"><p style="color:var(--cacao);margin-top:0">Y más adelante, sin prisa y de una en una:</p>
+      <ul class="despues">
+        <li><span>2</span>Tu permiso para usar en la web los antes y después que ya publicas en Instagram.</li>
+        <li><span>3</span>Que me des permiso para editar tu ficha de Google, para cambiar la categoría y subir fotos.</li>
+        <li><span>4</span>Revisar juntas la carta: un precio por servicio, sobre todo en el láser.</li>
+        <li><span>5</span>Pedir al salón que su ficha mencione tu cabina y enlace a la tuya.</li>
+      </ul></div>
+  </div>
+</section>
+<section class="dia oscura" id="hablamos">
+  <div class="cierre">
+    <div class="rev">
+      <div class="ant" style="color:var(--champan)">9 · ¿Lo hablamos?</div>
+      <h2>Lo vemos <em>juntas, con calma</em></h2>
+      <p class="entra">Recorre la web y la trastienda a tu ritmo, desde el móvil o el ordenador. El presupuesto y las dudas los vemos en persona: así te enseño cada parte funcionando y decidimos qué hacer primero.</p>
+      <div class="btns"><a class="btn btn-c" href="web/">Abrir la web</a><a class="btn btn-s" style="color:var(--marfil);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)" href="trastienda/">Abrir la trastienda</a></div>
+    </div>
+    <div class="caja rev"><b>Lo que te llevas ya, sin compromiso</b><p style="margin:0">Este análisis es tuyo: aunque no sigamos, los arreglos rápidos del apartado 6 los puedes hacer tú misma esta semana.</p></div>
+  </div>
+</section>
+</main>
+<footer>Presentación preparada a partir de información pública (web, Google Maps, Instagram, Facebook y TikTok) consultada el 16 de diciembre de 2026. La web y la trastienda son demostraciones: los datos de clientas son inventados.</footer>
+
+<script>
+/* Capturas plegadas en móvil */
+document.querySelectorAll('.ver-cap').forEach(b => b.onclick = () => { const f = b.nextElementSibling; const ab = f.classList.toggle('abierta'); b.textContent = ab ? 'Ocultar la captura' : 'Ver la captura'; });
+/* Aparición */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.rev').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+
+/* Índice activo + barra de progreso */
+const links = [...document.querySelectorAll('#indice a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+function marcar() {
+  const y = scrollY + innerHeight * .35;
+  let k = 0; secs.forEach((s, i) => { if (s.offsetTop <= y) k = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === k));
+  const h = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById('barra').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  const act = links[k]; if (act && act.parentElement.scrollWidth > act.parentElement.clientWidth) act.parentElement.scrollTo({ left: act.offsetLeft - 20, behavior: 'smooth' });
+}
+addEventListener('scroll', marcar, { passive: true }); marcar();
+
+/* Gráfico de reseñas (datos: Google Maps, 16-12-2026) */
+const D = [
+  ['Violeta Carvajal Centro de Maquillaje y Estética', 4.8, 336],
+  ['Centro de Belleza Peluquería y Estética Dori', 4.4, 277],
+  ['MUSG Belleza y Agua', 5.0, 205],
+  ['Estética Avanzada María Ángeles Herrera', 4.9, 167],
+  ['Flavia Domínguez Estética', 5.0, 100],
+  ['Salón Aysa (la ficha del salón)', 4.7, 94, 'salon'],
+  ['Centro de Estética Natursthetic', 4.9, 92],
+  ['LUMAR Beauty Center', 4.9, 84],
+  ['Fernanda Martín Estética Avanzada', 4.7, 63],
+  ['Manoli Molina', 4.6, 62],
+  ['Mairo Estética Avanzada', 5.0, 54],
+  ['Sivana Valle Centro de Estética', 4.8, 29],
+  ['Centro de Estética Avanzada Aloe Vera', 4.9, 28],
+  ['Marga Centro de Belleza', 5.0, 21],
+  ['Estética Avanzada Aysa (tu ficha)', 5.0, 10, 'aysa'],
+  ['11:11 Studio', 5.0, 9],
+  ['Instituto de Belleza Mª Eugenia', 4.8, 6],
+];
+const max = 336, coma = n => String(n).replace('.', ',');
+const filas = document.getElementById('filas'), tip = document.getElementById('tip'), graf = document.getElementById('graf');
+filas.innerHTML = D.map(d => `<div class="fila ${d[3] || ''}" data-t="${d[0]} · ${coma(d[1].toFixed(1))} ★ · ${d[2]} reseñas"><span class="nom">${d[0]} <span style="color:var(--cacao);font-weight:400">(${coma(d[1].toFixed(1))})</span></span><span class="pista"><i data-w="${d[2] / max * 100}"></i></span><span class="val">${d[2]}</span></div>`).join('');
+document.querySelector('#tabla tbody').innerHTML = D.map(d => `<tr><td>${d[0]}</td><td>${coma(d[1].toFixed(1))}</td><td>${d[2]}</td></tr>`).join('');
+const ioG = new IntersectionObserver(es => { if (es[0].isIntersecting) { filas.querySelectorAll('i').forEach(i => i.style.width = i.dataset.w + '%'); ioG.disconnect(); } }, { threshold: .2 });
+ioG.observe(filas);
+filas.addEventListener('pointermove', e => {
+  const f = e.target.closest('.fila'); if (!f) { tip.style.opacity = 0; return; }
+  const r = graf.getBoundingClientRect();
+  tip.textContent = f.dataset.t; tip.style.opacity = 1;
+  tip.style.left = Math.min(e.clientX - r.left + 14, r.width - tip.offsetWidth - 10) + 'px'; tip.style.top = (e.clientY - r.top - 40) + 'px';
+});
+filas.addEventListener('pointerleave', () => tip.style.opacity = 0);
+</script>
+</body>
+</html>
